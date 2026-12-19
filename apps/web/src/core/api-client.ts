@@ -1,5 +1,6 @@
 import { api, ApiError, DEVICE_ID_HEADER, type ApiEndpoint } from '@trading/contracts';
 import type { z } from 'zod';
+import { deviceNameFromUserAgent } from './device-name';
 import { preferences } from './preferences';
 import { getTransport } from './transport';
 
@@ -36,7 +37,49 @@ function toQuery(query: object | undefined): Record<string, string> | undefined 
   return out;
 }
 
-/** Typed call to an endpoint from `packages/contracts`; validates the response. */
+/** Endpoints that send `X-Device-Id`; they wait for this device's registration. */
+const DEVICE_ENDPOINTS: ReadonlySet<ApiEndpoint> = new Set<ApiEndpoint>([
+  'getWatchlist',
+  'addWatchlistItem',
+  'removeWatchlistItem',
+  'listDevices',
+  'linkDevice',
+  'unlinkDevice',
+]);
+
+let registering: Promise<string | null> | null = null;
+
+/**
+ * Registers this device once and keeps its ID in preferences. Every caller shares one
+ * in-flight registration; after a failure the next call tries again.
+ */
+export function ensureDeviceId(): Promise<string | null> {
+  registering ??= registerOnce().then((id) => {
+    if (id === null) registering = null;
+    return id;
+  });
+  return registering;
+}
+
+async function registerOnce(): Promise<string | null> {
+  await preferences.ready();
+  const existing = preferences.get('deviceId');
+  if (existing) return existing;
+  try {
+    const { deviceId } = await send('registerDevice', {
+      body: { deviceName: deviceNameFromUserAgent(navigator.userAgent), platform: 'web' },
+    });
+    preferences.set('deviceId', deviceId);
+    return deviceId;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Typed call to an endpoint from `packages/contracts`; validates the response.
+ * Device endpoints wait for registration first, so they always carry the device ID.
+ */
 export async function apiRequest<K extends ApiEndpoint>(
   name: K,
   ...[options]: PathParams<Endpoints[K]['path']> extends never
@@ -45,6 +88,11 @@ export async function apiRequest<K extends ApiEndpoint>(
       : [Options<K>?]
     : [Options<K>]
 ): Promise<ApiResponse<K>> {
+  if (DEVICE_ENDPOINTS.has(name)) await ensureDeviceId();
+  return send(name, options as Options<K> | undefined);
+}
+
+async function send<K extends ApiEndpoint>(name: K, options?: Options<K>): Promise<ApiResponse<K>> {
   const endpoint: (typeof api)[ApiEndpoint] = api[name];
   const opts = (options ?? {}) as {
     params?: Record<string, string>;

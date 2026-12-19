@@ -1,27 +1,9 @@
 import { App } from '@capacitor/app';
 import { Network } from '@capacitor/network';
 import { usePriceStore } from '@/stores/price-store';
-import { apiRequest } from './api-client';
-import { deviceNameFromUserAgent } from './device-name';
+import { ensureDeviceId } from './api-client';
 import { isNative } from './native';
-import { preferences } from './preferences';
 import { wsClient } from './ws-client';
-
-/** Registers this device once and keeps its ID in preferences. */
-export async function ensureDeviceId(): Promise<string | null> {
-  await preferences.ready();
-  const existing = preferences.get('deviceId');
-  if (existing) return existing;
-  try {
-    const { deviceId } = await apiRequest('registerDevice', {
-      body: { deviceName: deviceNameFromUserAgent(navigator.userAgent), platform: 'web' },
-    });
-    preferences.set('deviceId', deviceId);
-    return deviceId;
-  } catch {
-    return null;
-  }
-}
 
 /** The socket closes only if the app stays hidden this long. */
 const HIDDEN_GRACE_MS = 10_000;
