@@ -62,19 +62,25 @@ export function VirtualList<T>({
   const lastEndCount = useRef(-1);
   const [scrollMargin, setScrollMargin] = useState(0);
 
+  // The outer scroll element's ref is attached after this list's layout effects when both
+  // mount in the same commit, so pick it up once refs are set (passive effect).
+  const [outerEl, setOuterEl] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setOuterEl(scrollElementRef?.current ?? null);
+  }, [scrollElementRef]);
+
   // Distance from the top of the outer scroll element to the list.
   useLayoutEffect(() => {
-    const outer = scrollElementRef?.current;
     const list = listRef.current;
-    if (!outer || !list) return;
+    if (!outerEl || !list) return;
     const margin =
-      list.getBoundingClientRect().top - outer.getBoundingClientRect().top + outer.scrollTop;
+      list.getBoundingClientRect().top - outerEl.getBoundingClientRect().top + outerEl.scrollTop;
     if (Math.abs(margin - scrollMargin) >= 1) setScrollMargin(margin);
-  }, [scrollElementRef, scrollMargin, items.length]);
+  }, [outerEl, scrollMargin, items.length]);
 
   const virtualizer = useVirtualizer({
     count: items.length,
-    getScrollElement: () => scrollElementRef?.current ?? ownScrollRef.current,
+    getScrollElement: () => (scrollElementRef ? outerEl : ownScrollRef.current),
     estimateSize: () => estimateSize,
     getItemKey: (i) => getKey(items[i]!, i),
     overscan,
