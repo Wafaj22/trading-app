@@ -1,9 +1,16 @@
+import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import type { StockRowVM } from '@/view-models';
 import { PriceChangeChip } from './PriceChangeChip';
 import { StarButton } from './StarButton';
 import { SymbolAvatar } from './SymbolAvatar';
+
+const changeAbsVariants = cva('mt-px text-caption font-medium tabular-nums', {
+  variants: {
+    tone: { gain: 'text-gain', loss: 'text-loss', flat: 'text-fg-tertiary' },
+  },
+});
 
 export type PriceFlash = 'up' | 'down';
 
@@ -72,6 +79,13 @@ export function StockRow({
           </div>
           <div>
             <PriceChangeChip text={row.changeText} tone={row.tone} className="mt-0.5" />
+          </div>
+          <div
+            data-part="change"
+            aria-label={row.changeAbsText.ariaLabel}
+            className={changeAbsVariants({ tone: row.tone })}
+          >
+            {row.changeAbsText.text}
           </div>
         </div>
       </a>

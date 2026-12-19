@@ -9,6 +9,7 @@ describe('toStockRowVM', () => {
       exchange: 'NASDAQ',
       priceText: { text: '328.73' },
       changeText: { text: '+0.66%' },
+      changeAbsText: { text: '+2.16' },
       tone: 'gain',
       metaText: 'Vol 48.2M',
       avatarIndex: 3,
@@ -19,12 +20,18 @@ describe('toStockRowVM', () => {
     const vm = toStockRowVM(appleStock, { ...applePrice, changePercent: -3.43 }, 'CLOSED');
     expect(vm.metaText).toBe('Last close · Wed, Dec 17 · Vol 48.2M');
     expect(vm.tone).toBe('loss');
+    expect(
+      toStockRowVM(appleStock, { ...applePrice, change: -4.35 }, 'OPEN').changeAbsText,
+    ).toEqual({
+      text: '−4.35',
+    });
     expect(vm.priceLabel).toBe('Apple Inc., 328.73 dollars, down 3.43%');
   });
   it('shows — and flat when the price is missing', () => {
     const vm = toStockRowVM(appleStock, { ...applePrice, price: null, volume: null }, 'OPEN');
     expect(vm.priceText).toEqual({ text: '—', ariaLabel: 'Not available' });
     expect(vm.changeText).toEqual({ text: '—', ariaLabel: 'Not available' });
+    expect(vm.changeAbsText).toEqual({ text: '—', ariaLabel: 'Not available' });
     expect(vm.tone).toBe('flat');
     expect(vm.metaText).toBe('Vol —');
     expect(toStockRowVM(appleStock, null, 'OPEN').priceLabel).toBe(

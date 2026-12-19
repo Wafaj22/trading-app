@@ -6,6 +6,7 @@ import {
   formatLastClose,
   formatPrice,
   formatSignedPercent,
+  formatSignedPrice,
   isPresent,
   type Tone,
 } from '@trading/shared-domain';
@@ -17,6 +18,8 @@ export type StockRowVM = {
   exchange: string;
   priceText: DisplayText;
   changeText: DisplayText;
+  /** Signed dollar change: "+2.16", "−4.35" or "—". */
+  changeAbsText: DisplayText;
   tone: Tone;
   /** "Vol 48.2M", or when closed "Last close · Wed, Dec 17 · Vol 48.2M". */
   metaText: string;
@@ -35,6 +38,7 @@ export function toStockRowVM(
   const pct = hasPrice ? price?.changePercent : null;
   const priceText = display(formatPrice(price?.price));
   const changeText = display(formatSignedPercent(pct));
+  const changeAbsText = display(formatSignedPrice(hasPrice ? price?.change : null, price?.price));
   const tone = changeTone(pct);
 
   const vol = `Vol ${formatCompact(price?.volume)}`;
@@ -57,6 +61,7 @@ export function toStockRowVM(
     exchange: stock.exchange,
     priceText,
     changeText,
+    changeAbsText,
     tone,
     metaText,
     avatarIndex: avatarTintIndex(stock.symbol),
