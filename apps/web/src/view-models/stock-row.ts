@@ -1,0 +1,65 @@
+import type { MarketPhase, Stock, StockPrice } from '@trading/contracts';
+import {
+  avatarTintIndex,
+  changeTone,
+  formatCompact,
+  formatLastClose,
+  formatPrice,
+  formatSignedPercent,
+  isPresent,
+  type Tone,
+} from '@trading/shared-domain';
+import { display, type DisplayText } from './display';
+
+export type StockRowVM = {
+  symbol: string;
+  name: string;
+  exchange: string;
+  priceText: DisplayText;
+  changeText: DisplayText;
+  tone: Tone;
+  /** "Vol 48.2M", or when closed "Last close · Wed, Dec 17 · Vol 48.2M". */
+  metaText: string;
+  avatarIndex: number;
+  /** Full row label for screen readers. */
+  priceLabel: string;
+};
+
+export function toStockRowVM(
+  stock: Stock,
+  price: StockPrice | null,
+  market: MarketPhase,
+): StockRowVM {
+  const hasPrice = isPresent(price?.price);
+  // Without a price the change means nothing: show "—" and stay flat.
+  const pct = hasPrice ? price?.changePercent : null;
+  const priceText = display(formatPrice(price?.price));
+  const changeText = display(formatSignedPercent(pct));
+  const tone = changeTone(pct);
+
+  const vol = `Vol ${formatCompact(price?.volume)}`;
+  const metaText =
+    market === 'CLOSED' && isPresent(price?.lastCloseAt)
+      ? `${formatLastClose(price.lastCloseAt)} · ${vol}`
+      : vol;
+
+  const priceLabel = hasPrice
+    ? `${stock.name}, ${priceText.text} dollars, ${
+        tone === 'flat'
+          ? 'unchanged'
+          : `${tone === 'gain' ? 'up' : 'down'} ${changeText.text.slice(1)}`
+      }`
+    : `${stock.name}, price not available`;
+
+  return {
+    symbol: stock.symbol,
+    name: stock.name,
+    exchange: stock.exchange,
+    priceText,
+    changeText,
+    tone,
+    metaText,
+    avatarIndex: avatarTintIndex(stock.symbol),
+    priceLabel,
+  };
+}
