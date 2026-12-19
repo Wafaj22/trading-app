@@ -6,7 +6,7 @@ export type ListFooterState = 'loading' | 'end' | 'error';
 
 type ListFooterProps = {
   state: ListFooterState;
-  /** "Loading more…", "You’ve seen all 120 stocks", "Couldn’t load more stocks". */
+  /** "Loading more…", "End of list", "Couldn’t load more." */
   text: string;
   onRetry?: () => void;
   className?: string;
@@ -28,7 +28,7 @@ export function ListFooter({ state, text, onRetry, className }: ListFooterProps)
       <span>{text}</span>
       {state === 'error' && onRetry && (
         <Button variant="text" size="sm" onClick={onRetry}>
-          Retry
+          Try again
         </Button>
       )}
     </div>

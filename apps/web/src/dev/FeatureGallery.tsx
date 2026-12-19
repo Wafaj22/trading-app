@@ -196,8 +196,8 @@ export function FeatureGallery() {
 
       <Section title="ListFooter (loading, end, error)">
         <ListFooter state="loading" text="Loading more…" />
-        <ListFooter state="end" text="You’ve seen all 120 stocks" />
-        <ListFooter state="error" text="Couldn’t load more stocks." onRetry={() => {}} />
+        <ListFooter state="end" text="End of list" />
+        <ListFooter state="error" text="Couldn’t load more." onRetry={() => {}} />
       </Section>
 
       <Section title="VirtualList (200 rows)">
