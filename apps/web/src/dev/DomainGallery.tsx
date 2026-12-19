@@ -94,7 +94,7 @@ export function DomainGallery() {
 
       <Section title="ConnectionBanner">
         <ConnectionBanner state="connecting" />
-        <ConnectionBanner state="offline" asOfText="3:42 PM ET" />
+        <ConnectionBanner state="offline" lastUpdatedText="3:42 PM ET" />
       </Section>
 
       <Section title="SymbolAvatar">
