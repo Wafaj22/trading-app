@@ -92,7 +92,7 @@ export function StockListView() {
               item={item}
               market={market}
               starred={watchlist.has(item.symbol)}
-              starDisabled={connection === 'offline' || toggle.isPending}
+              starDisabled={connection === 'offline'}
               onToggleStar={(item, add) => toggle.mutate({ item, add })}
             />
           )}
