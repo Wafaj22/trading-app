@@ -49,3 +49,40 @@ export function formatMarketWeekday(ms: Maybe<number>): string {
   if (!isPresent(ms)) return MISSING;
   return weekdayFmt.format(ms);
 }
+
+const shortDateFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: MARKET_TIME_ZONE,
+  month: 'short',
+  day: 'numeric',
+});
+const clockFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: MARKET_TIME_ZONE,
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+const monthFmt = new Intl.DateTimeFormat('en-US', { timeZone: MARKET_TIME_ZONE, month: 'short' });
+const yearFmt = new Intl.DateTimeFormat('en-US', { timeZone: MARKET_TIME_ZONE, year: 'numeric' });
+
+/** "Dec 16". */
+export function formatShortDate(ms: Maybe<number>): string {
+  if (!isPresent(ms)) return MISSING;
+  return shortDateFmt.format(ms);
+}
+
+export type ChartTickUnit = 'time' | 'day' | 'month' | 'year';
+
+/** Chart axis tick: "9:30" (time), "Dec 17" (day), "Dec" (month), "2025" (year). */
+export function formatChartTick(ms: Maybe<number>, unit: ChartTickUnit): string {
+  if (!isPresent(ms)) return MISSING;
+  switch (unit) {
+    case 'time':
+      return clockFmt.format(ms).replace(/\s?[AP]M$/, '');
+    case 'day':
+      return shortDateFmt.format(ms);
+    case 'month':
+      return monthFmt.format(ms);
+    case 'year':
+      return yearFmt.format(ms);
+  }
+}

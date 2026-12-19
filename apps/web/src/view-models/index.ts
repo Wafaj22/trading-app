@@ -2,3 +2,8 @@ export * from './display';
 export * from './stock-row';
 export * from './price-summary';
 export * from './market-status';
+export * from './key-stats';
+export * from './range-bar';
+export * from './chart';
+export * from './search';
+export * from './devices';

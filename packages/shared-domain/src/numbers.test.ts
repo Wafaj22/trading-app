@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   changeTone,
   formatCompact,
+  formatDecimal,
   formatPercent,
   formatPrice,
   formatSignedPercent,
@@ -60,5 +61,18 @@ describe('price formatters', () => {
     expect(changeTone(-1)).toBe('loss');
     expect(changeTone(0)).toBe('flat');
     expect(changeTone(null)).toBe('flat');
+  });
+});
+
+describe('digits options', () => {
+  it('formats percents with chosen decimals', () => {
+    expect(formatSignedPercent(58.43, 1)).toBe('+58.4%');
+    expect(formatPercent(55.84, 1)).toBe('55.8%');
+    expect(formatPercent(null, 1)).toBe(M);
+  });
+  it('formatDecimal', () => {
+    expect(formatDecimal(54.23, 1)).toBe('54.2');
+    expect(formatDecimal(-0.8, 2)).toBe('−0.80');
+    expect(formatDecimal(Number.NaN, 1)).toBe(M);
   });
 });

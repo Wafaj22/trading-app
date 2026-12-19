@@ -26,17 +26,23 @@ export function formatSignedPrice(v: Maybe<number>, reference?: Maybe<number>): 
   return sign(v, fixed(Math.abs(v), digits));
 }
 
-/** Signed percent, value already in percent: "+0.66%", "−3.43%", "0.00%". */
-export function formatSignedPercent(v: Maybe<number>): string {
+/** Signed percent, value already in percent: "+0.66%", "−3.43%", "0.00%"; `digits` defaults to 2. */
+export function formatSignedPercent(v: Maybe<number>, digits = 2): string {
   if (!isPresent(v)) return MISSING;
-  const text = `${fixed(Math.abs(v), 2)}%`;
+  const text = `${fixed(Math.abs(v), digits)}%`;
   return Number(text.slice(0, -1)) === 0 ? text : sign(v, text);
 }
 
-/** Unsigned percent: "0.44%". */
-export function formatPercent(v: Maybe<number>): string {
+/** Unsigned percent: "0.44%"; `digits` defaults to 2. */
+export function formatPercent(v: Maybe<number>, digits = 2): string {
   if (!isPresent(v)) return MISSING;
-  return `${v < 0 ? MINUS : ''}${fixed(Math.abs(v), 2)}%`;
+  return `${v < 0 ? MINUS : ''}${fixed(Math.abs(v), digits)}%`;
+}
+
+/** Plain decimal with a true minus: "54.2", "1.71", "−0.80". */
+export function formatDecimal(v: Maybe<number>, digits: number): string {
+  if (!isPresent(v)) return MISSING;
+  return `${v < 0 ? MINUS : ''}${fixed(Math.abs(v), digits)}`;
 }
 
 // Decimals per unit follow the design: 48.2M, 257B, 3.31T.

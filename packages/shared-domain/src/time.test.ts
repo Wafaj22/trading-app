@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatAsOf,
+  formatChartTick,
+  formatShortDate,
   formatLastClose,
   formatMarketDate,
   formatMarketTime,
@@ -26,5 +28,21 @@ describe('time formatters', () => {
     expect(formatMarketTime(NaN)).toBe('—');
     expect(formatMarketDate(null)).toBe('—');
     expect(formatMarketWeekday(null)).toBe('—');
+  });
+});
+
+describe('short dates and chart ticks', () => {
+  const t930 = Date.UTC(2025, 11, 17, 14, 30);
+  it('formatShortDate', () => {
+    expect(formatShortDate(t342)).toBe('Dec 17');
+    expect(formatShortDate(null)).toBe('—');
+  });
+  it('formatChartTick', () => {
+    expect(formatChartTick(t930, 'time')).toBe('9:30');
+    expect(formatChartTick(t400, 'time')).toBe('4:00');
+    expect(formatChartTick(t342, 'day')).toBe('Dec 17');
+    expect(formatChartTick(t342, 'month')).toBe('Dec');
+    expect(formatChartTick(t342, 'year')).toBe('2025');
+    expect(formatChartTick(undefined, 'day')).toBe('—');
   });
 });
