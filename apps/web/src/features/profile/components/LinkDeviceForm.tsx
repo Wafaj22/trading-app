@@ -6,8 +6,8 @@ import {
   DEVICE_ID_LENGTH,
   isDeviceIdComplete,
   maskDeviceId,
-  type LinkDeviceError,
-} from '@/view-models';
+} from '@/features/profile/device-id-mask';
+import type { LinkDeviceError } from '@/view-models';
 
 type LinkDeviceFormProps = {
   value: string;

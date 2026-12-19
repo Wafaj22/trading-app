@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isDeviceIdComplete, maskDeviceId } from './devices';
+import { isDeviceIdComplete, maskDeviceId } from './device-id-mask';
 
 /** Simulates typing one character at a time into the masked field. */
 const type = (text: string, start = '') =>
