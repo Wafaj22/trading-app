@@ -362,6 +362,10 @@
 @utility max-h-sheet {
   max-height: 90dvh;
 }
+/* Full-height sheet (search), so it does not jump as results change. */
+@utility h-sheet {
+  height: 90dvh;
+}
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }

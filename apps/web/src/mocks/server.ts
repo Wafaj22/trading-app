@@ -1,6 +1,7 @@
 import {
   api,
   DEVICE_ID_HEADER,
+  isValidSearchQuery,
   LinkDeviceRequest,
   RegisterDeviceRequest,
   TimeRange,
@@ -16,8 +17,6 @@ import { DESIGN_DEVICE_ID, mockStorage } from './storage';
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 100;
-/** Same rule as the search sheet: letters, digits and a few punctuation marks. */
-const VALID_QUERY = /^[a-z0-9 .,&'-]*$/i;
 
 type Params = Record<string, string>;
 type Handler = (req: HttpRequest, params: Params) => HttpResponse;
@@ -49,7 +48,7 @@ function boolParam(value: string | undefined): boolean | undefined {
 
 const listStocks: Handler = ({ query = {} }) => {
   const q = (query.q ?? '').trim();
-  if (!VALID_QUERY.test(q)) throw new MockHttpError(400, 'INVALID_QUERY');
+  if (!isValidSearchQuery(q)) throw new MockHttpError(400, 'INVALID_QUERY');
   const limit = Math.min(MAX_LIMIT, Number(query.limit) || DEFAULT_LIMIT);
   const offset = Number(query.cursor) || 0;
   const flags = (['tradable', 'fractionable', 'shortable', 'marginable'] as const).flatMap((k) => {

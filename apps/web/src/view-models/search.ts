@@ -64,3 +64,55 @@ export function toSearchFiltersVM(state: SearchFilterState): SearchFiltersVM {
     activeCount: (state.exchange === ALL_EXCHANGES ? 0 : 1) + state.flags.length,
   };
 }
+
+export const SEARCH_COPY = {
+  sheetTitle: 'Search stocks',
+  fieldLabel: 'Search stocks',
+  placeholder: 'Search symbol or company',
+  cancel: 'Cancel',
+  exchangeLabel: 'Exchange',
+  hint: 'Search by symbol or company name',
+  resultsLabel: 'Search results',
+  loadingLabel: 'Searching',
+  errorTitle: 'Couldn’t search stocks',
+  errorDescription: 'Check your connection and try again.',
+  clear: 'Clear search & filters',
+  watchlistError: 'Couldn’t update your watchlist.',
+} as const;
+
+/** "1 result", "12 results", "50+ results" (more than one page). */
+export function toSearchResultsTitle(count: number, hasMore: boolean): string {
+  if (hasMore) return `${count}+ results`;
+  return `${count} ${count === 1 ? 'result' : 'results'}`;
+}
+
+export type SearchEmptyVM = { title: string; description: string };
+
+/** Empty state for an invalid query, no match with filters, or no match. */
+export function toSearchEmptyVM(
+  query: string,
+  filters: SearchFilterState,
+  invalid: boolean,
+): SearchEmptyVM {
+  const q = query.trim();
+  if (invalid) {
+    return {
+      title: `“${q}” isn’t a valid symbol`,
+      description: 'Symbols use letters, numbers and dots, like AAPL or BRK.B.',
+    };
+  }
+  const active = [
+    ...(filters.exchange === ALL_EXCHANGES ? [] : [filters.exchange]),
+    ...FLAG_ORDER.filter((f) => filters.flags.includes(f)).map((f) => FLAG_LABELS[f]),
+  ];
+  if (active.length) {
+    return {
+      title: 'No stocks match these filters',
+      description: `${q ? `Nothing for “${q}” with ` : 'Nothing with '}${active.join(' + ')}. Remove a filter to see more.`,
+    };
+  }
+  return {
+    title: `No results for “${q}”`,
+    description: 'Check the spelling, or search by company name.',
+  };
+}

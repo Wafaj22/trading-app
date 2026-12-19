@@ -2714,5 +2714,69 @@
     "fractionable": true,
     "shortable": true,
     "marginable": true
+  },
+  {
+    "symbol": "IMO",
+    "name": "Imperial Oil Limited",
+    "exchange": "AMEX",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 74.8,
+      "change": 0.62,
+      "changePercent": 0.84,
+      "volume": 610000.0,
+      "marketCap": 38500000000.0
+    }
+  },
+  {
+    "symbol": "BTG",
+    "name": "B2Gold Corp.",
+    "exchange": "AMEX",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 3.12,
+      "change": -0.05,
+      "changePercent": -1.58,
+      "volume": 21400000.0,
+      "marketCap": 4100000000.0
+    }
+  },
+  {
+    "symbol": "SEB",
+    "name": "Seaboard Corporation",
+    "exchange": "AMEX",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 2715.0,
+      "change": -18.4,
+      "changePercent": -0.67,
+      "volume": 3100.0,
+      "marketCap": 2630000000.0
+    }
+  },
+  {
+    "symbol": "URG",
+    "name": "Ur-Energy Inc.",
+    "exchange": "AMEX",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false,
+    "sample": {
+      "price": 1.21,
+      "change": 0.03,
+      "changePercent": 2.54,
+      "volume": 4800000.0,
+      "marketCap": 440000000.0
+    }
   }
 ]

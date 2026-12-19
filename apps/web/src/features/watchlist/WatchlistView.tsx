@@ -10,6 +10,7 @@ import { useStockListSubscriptions } from '@/features/stocks/hooks/useStockListS
 import { StockRowView } from '@/features/stocks/StockRowView';
 import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
+import { useOpenSearchSheet } from '@/hooks/useSearchSheet';
 import { useToggleWatchlist, useWatchlist } from '@/hooks/useWatchlist';
 import {
   WATCHLIST_COPY as COPY,
@@ -34,8 +35,7 @@ export function WatchlistView() {
   const symbols = useMemo(() => items.map((i) => i.symbol), [items]);
   const onRangeChange = useStockListSubscriptions(symbols);
   const market = status?.phase ?? 'OPEN';
-  // TODO(step 13): open the SearchSheet.
-  const openSearch = () => {};
+  const openSearch = useOpenSearchSheet();
 
   return (
     <WatchlistLayout

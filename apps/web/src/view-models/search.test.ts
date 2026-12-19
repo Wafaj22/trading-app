@@ -1,5 +1,10 @@
 import { applePrice, appleStock } from './fixtures.test-utils';
-import { toSearchFiltersVM, toSearchResultVM } from './search';
+import {
+  toSearchEmptyVM,
+  toSearchFiltersVM,
+  toSearchResultsTitle,
+  toSearchResultVM,
+} from './search';
 
 describe('toSearchResultVM', () => {
   it('maps a result with plain-text flags', () => {
@@ -24,5 +29,28 @@ describe('toSearchFiltersVM', () => {
     expect(vm.flags.filter((f) => f.pressed).map((f) => f.label)).toEqual(['Shortable']);
     expect(vm.activeCount).toBe(2);
     expect(toSearchFiltersVM({ exchange: 'All', flags: [] }).activeCount).toBe(0);
+  });
+});
+
+describe('toSearchResultsTitle', () => {
+  it('counts, pluralises and marks more pages', () => {
+    expect(toSearchResultsTitle(1, false)).toBe('1 result');
+    expect(toSearchResultsTitle(3, false)).toBe('3 results');
+    expect(toSearchResultsTitle(50, true)).toBe('50+ results');
+  });
+});
+
+describe('toSearchEmptyVM', () => {
+  const none = { exchange: 'All', flags: [] };
+  it('invalid query', () => {
+    expect(toSearchEmptyVM(' $#@! ', none, true).title).toBe('“$#@!” isn’t a valid symbol');
+  });
+  it('no match with filters (SearchNoMatch)', () => {
+    expect(
+      toSearchEmptyVM('KO', { exchange: 'NASDAQ', flags: ['shortable'] }, false).description,
+    ).toBe('Nothing for “KO” with NASDAQ + Shortable. Remove a filter to see more.');
+  });
+  it('no match without filters', () => {
+    expect(toSearchEmptyVM('zzz', none, false).title).toBe('No results for “zzz”');
   });
 });

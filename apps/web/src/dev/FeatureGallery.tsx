@@ -21,6 +21,8 @@ import { LinkDeviceForm } from '@/features/profile/components/LinkDeviceForm';
 import { LinkedDeviceRow } from '@/features/profile/components/LinkedDeviceRow';
 import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
 import { SearchFilters } from '@/features/search/components/SearchFilters';
+import { SearchEmpty } from '@/features/search/components/SearchEmpty';
+import { SearchHint } from '@/features/search/components/SearchHint';
 import { SearchResultRow } from '@/features/search/components/SearchResultRow';
 import { LoadingBar } from '@/features/splash/components/LoadingBar';
 import { SplashLogo } from '@/features/splash/components/SplashLogo';
@@ -36,6 +38,7 @@ import {
   toPriceSummaryVM,
   toProfileHeaderVM,
   toRangeBarVM,
+  toSearchEmptyVM,
   toSearchFiltersVM,
   toSearchResultVM,
   type LinkDeviceError,
@@ -330,6 +333,26 @@ export function FeatureGallery() {
         />
       </Section>
 
+      <Section title="SearchHint">
+        <SearchHint text="Search by symbol or company name" />
+      </Section>
+      <Section title="EmptyState (search: invalid, filters, no match)">
+        <SearchEmpty
+          empty={toSearchEmptyVM('$#@!', { exchange: 'All', flags: [] }, true)}
+          clearLabel="Clear search & filters"
+          onClear={() => {}}
+        />
+        <SearchEmpty
+          empty={toSearchEmptyVM('KO', { exchange: 'NASDAQ', flags: ['shortable'] }, false)}
+          clearLabel="Clear search & filters"
+          onClear={() => {}}
+        />
+        <SearchEmpty
+          empty={toSearchEmptyVM('zzz', { exchange: 'All', flags: [] }, false)}
+          clearLabel="Clear search & filters"
+          onClear={() => {}}
+        />
+      </Section>
       <Section title="SearchResultRow (added, not added, no price)">
         <div>
           {results.map((r) => (

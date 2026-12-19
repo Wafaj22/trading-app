@@ -26,6 +26,8 @@ type SearchResultRowProps = {
   added: boolean;
   toggleDisabled?: boolean;
   onToggle: () => void;
+  /** Called when the row link is followed (e.g. to close the sheet). */
+  onNavigate?: () => void;
   className?: string;
 };
 
@@ -37,6 +39,7 @@ export function SearchResultRow({
   added,
   toggleDisabled,
   onToggle,
+  onNavigate,
   className,
 }: SearchResultRowProps) {
   return (
@@ -46,6 +49,7 @@ export function SearchResultRow({
     >
       <Link
         href={href}
+        onClick={onNavigate}
         className="flex min-w-0 flex-1 items-center gap-3 text-fg-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <SymbolAvatar symbol={result.symbol} colorIndex={result.avatarIndex} />

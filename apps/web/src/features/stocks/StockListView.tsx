@@ -8,6 +8,7 @@ import { showToast } from '@/components/shared/showToast';
 import { VirtualList } from '@/components/shared/VirtualList';
 import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
+import { useOpenSearchSheet } from '@/hooks/useSearchSheet';
 import { useToggleWatchlist, useWatchlistSymbols } from '@/hooks/useWatchlist';
 import { STOCK_LIST_COPY as COPY, STOCK_LIST_EXCHANGES } from '@/view-models/stock-list';
 import { ListFooter } from './components/ListFooter';
@@ -30,6 +31,7 @@ export function StockListView() {
   const toggle = useToggleWatchlist({ onError: () => showToast.error(COPY.watchlistError) });
   const symbols = useMemo(() => list.items.map((i) => i.symbol), [list.items]);
   const onRangeChange = useStockListSubscriptions(symbols);
+  const openSearch = useOpenSearchSheet();
   const market = status?.phase ?? 'OPEN';
 
   const footer = list.loadMoreError ? (
@@ -44,8 +46,7 @@ export function StockListView() {
     <StockListLayout
       title={COPY.title}
       searchLabel={COPY.searchLabel}
-      // TODO(step 13): open the SearchSheet.
-      onSearch={() => {}}
+      onSearch={openSearch}
       market={status}
       connection={connection}
       lastUpdatedText={lastUpdatedText}
