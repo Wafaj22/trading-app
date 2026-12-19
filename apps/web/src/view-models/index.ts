@@ -9,4 +9,5 @@ export * from './search';
 export * from './devices';
 export * from './connection';
 export * from './stock-list';
+export * from './watchlist';
 export * from './stock-detail';

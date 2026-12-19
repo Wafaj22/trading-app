@@ -26,6 +26,7 @@ import { LoadingBar } from '@/features/splash/components/LoadingBar';
 import { SplashLogo } from '@/features/splash/components/SplashLogo';
 import { ExchangeFilter } from '@/features/stocks/components/ExchangeFilter';
 import { ListFooter } from '@/features/stocks/components/ListFooter';
+import { WatchlistEmpty } from '@/features/watchlist/components/WatchlistEmpty';
 import {
   linkDeviceErrorText,
   toChartVM,
@@ -197,6 +198,14 @@ export function FeatureGallery() {
         <ExchangeFilter options={EXCHANGES} value={exchange} onValueChange={setExchange} />
       </Section>
 
+      <Section title="EmptyState (watchlist)">
+        <WatchlistEmpty
+          title="Your watchlist is empty"
+          description="Tap the star on any stock to follow its price here. Your list syncs to linked devices."
+          actionLabel="Search stocks"
+          onAction={() => {}}
+        />
+      </Section>
       <Section title="ListFooter (loading, end, error)">
         <ListFooter state="loading" text="Loading more…" />
         <ListFooter state="end" text="End of list" />
