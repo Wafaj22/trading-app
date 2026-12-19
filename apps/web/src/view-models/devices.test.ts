@@ -1,9 +1,21 @@
-import { linkDeviceErrorText, toDeviceIdVM, toLinkedDevicesVM, toProfileHeaderVM } from './devices';
+import {
+  linkDeviceErrorText,
+  PROFILE_COPY,
+  toDeviceIdVM,
+  toLinkedDevicesVM,
+  toProfileHeaderVM,
+  toUnlinkToastText,
+} from './devices';
 import { iPad } from './fixtures.test-utils';
 
 const thisDevice = { ...iPad, deviceId: '7F3K-92QD', deviceName: 'iPhone' };
 
 describe('device view models', () => {
+  it('toast texts', () => {
+    expect(PROFILE_COPY.linkSuccess).toBe('Linked. You now share one watchlist.');
+    expect(toUnlinkToastText('iPad')).toBe('iPad unlinked');
+  });
+
   it('toProfileHeaderVM', () => {
     expect(toProfileHeaderVM({ thisDevice, linked: [], watchlistCount: 3 })).toEqual({
       name: 'Trader',

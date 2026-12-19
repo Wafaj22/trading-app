@@ -10,11 +10,10 @@ import {
   PROFILE_COPY as COPY,
   linkDeviceErrorText,
   toDeviceIdVM,
-  toDeviceToastText,
   toLinkedDevicesVM,
-  toLinkedDeviceVM,
   toProfileHeaderVM,
   toUnlinkTitle,
+  toUnlinkToastText,
   type LinkDeviceError,
   type LinkedDeviceVM,
 } from '@/view-models/devices';
@@ -49,10 +48,9 @@ export function ProfileView() {
     if (!data) return;
     if (idInput === data.thisDevice.deviceId) return setLinkError('own-id');
     link.mutate(idInput, {
-      onSuccess: (res) => {
-        const added = res.linked.find((d) => d.deviceId === idInput);
+      onSuccess: () => {
         setIdInput('');
-        if (added) showToast.success(toDeviceToastText(toLinkedDeviceVM(added).name, 'linked'));
+        showToast.success(COPY.linkSuccess);
       },
       onError: (err) =>
         isDeviceNotFound(err) ? setLinkError('not-found') : showToast.error(COPY.linkError),
@@ -69,7 +67,7 @@ export function ProfileView() {
     unlink.mutate(target.id, {
       onSuccess: () => {
         sheet.hide();
-        showToast.success(toDeviceToastText(target.name, 'unlinked'));
+        showToast.success(toUnlinkToastText(target.name));
       },
       onError: () => showToast.error(COPY.unlinkError),
     });

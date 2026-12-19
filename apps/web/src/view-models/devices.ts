@@ -90,6 +90,7 @@ export const PROFILE_COPY = {
   unlinkConfirm: 'Unlink device',
   unlinkCancel: 'Cancel',
   unlinkWarning: 'It will stop sharing your watchlist. You can link it again with its device ID.',
+  linkSuccess: 'Linked. You now share one watchlist.',
   linkError: 'Couldn’t link the device.',
   unlinkError: 'Couldn’t unlink the device.',
 } as const;
@@ -99,7 +100,7 @@ export function toUnlinkTitle(device: LinkedDeviceVM): string {
   return `Unlink ${device.name}?`;
 }
 
-/** "iPad linked", "iPad unlinked". */
-export function toDeviceToastText(name: string, action: 'linked' | 'unlinked'): string {
-  return `${name} ${action}`;
+/** "iPad unlinked". */
+export function toUnlinkToastText(name: string): string {
+  return `${name} unlinked`;
 }
