@@ -14,7 +14,7 @@ export function ConnectionBanner({ state, lastUpdatedText, className }: Connecti
     state === 'connecting'
       ? 'Connection lost. Trying to reconnect to the price stream…'
       : lastUpdatedText
-        ? `You’re offline. Prices shown are from ${lastUpdatedText} and won’t update.`
+        ? `You’re offline. Prices are from ${lastUpdatedText} and won’t update.`
         : 'You’re offline. Prices won’t update.';
   return (
     <Banner tone={state === 'connecting' ? 'warning' : 'danger'} className={className}>

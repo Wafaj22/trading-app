@@ -62,7 +62,6 @@ const changeVariants = cva('text-body font-semibold tabular-nums', {
 
 type PriceSummaryPriceProps = {
   price: PriceSummaryVM;
-  currency: string;
   market: Pick<MarketStatusVM, 'phase' | 'label'>;
   connection: ConnectionState;
   className?: string;
@@ -71,7 +70,6 @@ type PriceSummaryPriceProps = {
 /** Part `price`: big price, change, market pill, connection badge, time and source. */
 export function PriceSummaryPrice({
   price,
-  currency,
   market,
   connection,
   className,
@@ -84,7 +82,9 @@ export function PriceSummaryPrice({
     >
       <div className="text-price font-bold tracking-tight tabular-nums">
         <span aria-label={price.priceText.ariaLabel}>{price.priceText.text}</span>{' '}
-        <span className="text-body font-medium tracking-normal text-fg-secondary">{currency}</span>
+        <span className="text-body font-medium tracking-normal text-fg-secondary">
+          {price.currency}
+        </span>
       </div>
       <div className="mt-0.5 flex flex-wrap items-center gap-3">
         <span className={changeVariants({ tone: price.tone })}>

@@ -1,45 +1,47 @@
-import { useQuery } from '@tanstack/react-query';
 import { TimeRange } from '@trading/contracts';
-import { useEffect } from 'react';
-import { useParams, useSearchParams } from 'react-router';
-import { ApiClientError, apiRequest } from '@/core/api-client';
+import { useCallback, useEffect } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { routes } from '@/features/shell/routes';
 
 const DEFAULT_RANGE: TimeRange = '1D';
 
 /**
- * Symbol and range from `/stocks/:symbol?range=`. An invalid range is replaced with 1D;
- * `notFound` is true when the API answers 404 for the symbol.
+ * Symbol and range from `/stocks/:symbol?range=`. An invalid range is replaced with 1D.
+ * `setRange` updates the URL in place; `goBack` returns to the previous screen, or Stocks.
  */
 export function useStockRoute(): {
   symbol: string;
   range: TimeRange;
-  notFound: boolean;
-  isLoading: boolean;
+  setRange: (range: TimeRange) => void;
+  goBack: () => void;
 } {
   const { symbol = '' } = useParams();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const parsed = TimeRange.safeParse(params.get('range'));
-  const range = parsed.success ? parsed.data : DEFAULT_RANGE;
   const rawRange = params.get('range');
+  const parsed = TimeRange.safeParse(rawRange);
+  const range = parsed.success ? parsed.data : DEFAULT_RANGE;
 
-  useEffect(() => {
-    if (rawRange !== null && !TimeRange.safeParse(rawRange).success) {
+  const setRange = useCallback(
+    (next: TimeRange) =>
       setParams(
         (p) => {
-          p.set('range', DEFAULT_RANGE);
+          p.set('range', next);
           return p;
         },
         { replace: true },
-      );
-    }
-  }, [rawRange, setParams]);
+      ),
+    [setParams],
+  );
 
-  const stock = useQuery({
-    queryKey: ['stock', symbol],
-    queryFn: () => apiRequest('getStock', { params: { symbol } }),
-    retry: (count, error) =>
-      !(error instanceof ApiClientError && error.status === 404) && count < 1,
-  });
-  const notFound = stock.error instanceof ApiClientError && stock.error.status === 404;
-  return { symbol, range, notFound, isLoading: stock.isLoading };
+  useEffect(() => {
+    if (rawRange !== null && !TimeRange.safeParse(rawRange).success) setRange(DEFAULT_RANGE);
+  }, [rawRange, setRange]);
+
+  const goBack = useCallback(() => {
+    if ((window.history.state as { idx?: number } | null)?.idx) void navigate(-1);
+    else void navigate(routes.stocks, { replace: true });
+  }, [navigate]);
+
+  return { symbol, range, setRange, goBack };
 }

@@ -13,6 +13,9 @@ import { LightweightPriceChart } from '@/features/detail/components/LightweightP
 import { PriceSummaryHeader, PriceSummaryPrice } from '@/features/detail/components/PriceSummary';
 import { RangeBar } from '@/features/detail/components/RangeBar';
 import { RangeSelector } from '@/features/detail/components/RangeSelector';
+import { ChartMessage } from '@/features/detail/components/ChartMessage';
+import { ChartSkeleton, KeyStatsSkeleton } from '@/features/detail/components/StockDetailSkeleton';
+import { StockNotFound } from '@/features/detail/components/StockNotFound';
 import { DeviceIdCard } from '@/features/profile/components/DeviceIdCard';
 import { LinkDeviceForm } from '@/features/profile/components/LinkDeviceForm';
 import { LinkedDeviceRow } from '@/features/profile/components/LinkedDeviceRow';
@@ -225,7 +228,6 @@ export function FeatureGallery() {
           />
           <PriceSummaryPrice
             price={toPriceSummaryVM(nvdaPrice, 'OPEN')}
-            currency="USD"
             market={{ phase: 'OPEN', label: 'Market open' }}
             connection="live"
           />
@@ -235,14 +237,12 @@ export function FeatureGallery() {
               { ...nvdaPrice, change: -4.35, changePercent: -3.06 },
               'CLOSED',
             )}
-            currency="USD"
             market={{ phase: 'CLOSED', label: 'Market closed' }}
             connection="offline"
           />
           <Label>no price</Label>
           <PriceSummaryPrice
             price={toPriceSummaryVM(null, 'OPEN')}
-            currency="USD"
             market={{ phase: 'PRE', label: 'Pre-market' }}
             connection="connecting"
           />
@@ -252,6 +252,41 @@ export function FeatureGallery() {
       <Section title="LightweightPriceChart (gain, loss)">
         <LightweightPriceChart chart={charts.gain} />
         <LightweightPriceChart chart={charts.loss} />
+      </Section>
+
+      <Section title="ChartMessage (empty, error), ChartSkeleton">
+        <ChartMessage
+          variant="empty"
+          title="No price history for this range"
+          description="There isn’t enough trading history to draw this range yet."
+        />
+        <ChartMessage
+          variant="error"
+          title="Couldn’t load the chart"
+          description="Check your connection and try again."
+          retryLabel="Try again"
+          onRetry={() => {}}
+        />
+        <ChartSkeleton />
+      </Section>
+
+      <Section title="KeyStatsSkeleton">
+        <KeyStatsSkeleton label="Loading key stats" />
+      </Section>
+
+      <Section title="StockNotFound">
+        <div className="h-120 overflow-hidden rounded-lg border border-border">
+          <StockNotFound
+            symbol="ZZQX"
+            title="Stock not found"
+            before="We couldn’t find "
+            after=". Check the symbol, or search the stock list."
+            actionLabel="Back to Stocks"
+            actionHref="#"
+            backLabel="Back"
+            onBack={() => {}}
+          />
+        </div>
       </Section>
 
       <Section title="RangeSelector">
