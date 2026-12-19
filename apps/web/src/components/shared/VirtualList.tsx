@@ -1,6 +1,21 @@
-import { useRef, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { cn } from '@/lib/utils';
+
+export type VisibleRange = {
+  /** First row on screen. */
+  start: number;
+  /** Last row on screen (inclusive). */
+  end: number;
+  isScrolling: boolean;
+};
 
 type VirtualListProps<T> = {
   items: readonly T[];
@@ -16,11 +31,18 @@ type VirtualListProps<T> = {
   /** How many rows before the end to call onEndReached. */
   endThreshold?: number;
   overscan?: number;
+  /**
+   * Scroll inside this ancestor instead of an own scroll container,
+   * so content above the list (headers, filters) scrolls with it.
+   */
+  scrollElementRef?: RefObject<HTMLElement | null>;
+  /** Rows on screen (without overscan) and whether the user is scrolling. */
+  onRangeChange?: (range: VisibleRange) => void;
   'aria-label'?: string;
   className?: string;
 };
 
-/** Windowed list in its own scroll container. Knows nothing about what it lists. */
+/** Windowed list. Knows nothing about what it lists. */
 export function VirtualList<T>({
   items,
   getKey,
@@ -30,19 +52,36 @@ export function VirtualList<T>({
   onEndReached,
   endThreshold = 5,
   overscan = 6,
+  scrollElementRef,
+  onRangeChange,
   className,
   ...props
 }: VirtualListProps<T>) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const ownScrollRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const lastEndCount = useRef(-1);
+  const [scrollMargin, setScrollMargin] = useState(0);
+
+  // Distance from the top of the outer scroll element to the list.
+  useLayoutEffect(() => {
+    const outer = scrollElementRef?.current;
+    const list = listRef.current;
+    if (!outer || !list) return;
+    const margin =
+      list.getBoundingClientRect().top - outer.getBoundingClientRect().top + outer.scrollTop;
+    if (Math.abs(margin - scrollMargin) >= 1) setScrollMargin(margin);
+  }, [scrollElementRef, scrollMargin, items.length]);
+
   const virtualizer = useVirtualizer({
     count: items.length,
-    getScrollElement: () => scrollRef.current,
+    getScrollElement: () => scrollElementRef?.current ?? ownScrollRef.current,
     estimateSize: () => estimateSize,
     getItemKey: (i) => getKey(items[i]!, i),
     overscan,
+    scrollMargin: scrollElementRef ? scrollMargin : 0,
   });
   const rows = virtualizer.getVirtualItems();
+  const margin = scrollElementRef ? scrollMargin : 0;
 
   const last = rows.at(-1);
   if (
@@ -55,31 +94,55 @@ export function VirtualList<T>({
     queueMicrotask(onEndReached);
   }
 
+  const start = virtualizer.range?.startIndex ?? -1;
+  const end = virtualizer.range?.endIndex ?? -1;
+  const isScrolling = virtualizer.isScrolling;
+  const onRangeChangeRef = useRef(onRangeChange);
+  onRangeChangeRef.current = onRangeChange;
+  useEffect(() => {
+    if (start < 0 || end < 0) return;
+    onRangeChangeRef.current?.({ start, end, isScrolling });
+  }, [start, end, isScrolling]);
+
+  const list = (
+    <div
+      ref={listRef}
+      role="list"
+      aria-label={props['aria-label']}
+      className="relative w-full"
+      style={{ height: virtualizer.getTotalSize() }}
+    >
+      {rows.map((row) => (
+        <div
+          key={row.key}
+          role="listitem"
+          data-index={row.index}
+          ref={virtualizer.measureElement}
+          className="absolute top-0 left-0 w-full"
+          style={{ transform: `translateY(${row.start - margin}px)` }}
+        >
+          {renderItem(items[row.index]!, row.index)}
+        </div>
+      ))}
+    </div>
+  );
+
+  if (scrollElementRef) {
+    return (
+      <div data-component="VirtualList" className={className}>
+        {list}
+        {footer}
+      </div>
+    );
+  }
+
   return (
     <div
-      ref={scrollRef}
+      ref={ownScrollRef}
       data-component="VirtualList"
       className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain', className)}
     >
-      <div
-        role="list"
-        aria-label={props['aria-label']}
-        className="relative w-full"
-        style={{ height: virtualizer.getTotalSize() }}
-      >
-        {rows.map((row) => (
-          <div
-            key={row.key}
-            role="listitem"
-            data-index={row.index}
-            ref={virtualizer.measureElement}
-            className="absolute top-0 left-0 w-full"
-            style={{ transform: `translateY(${row.start}px)` }}
-          >
-            {renderItem(items[row.index]!, row.index)}
-          </div>
-        ))}
-      </div>
+      {list}
       {footer}
     </div>
   );

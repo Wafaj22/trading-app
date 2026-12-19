@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { cn } from '@/lib/utils';
 
 type ScreenScaffoldProps = {
@@ -8,6 +8,8 @@ type ScreenScaffoldProps = {
   /** Fixed overlays above content (banners, floating back button). */
   overlay?: ReactNode;
   children: ReactNode;
+  /** The scrolling content element (e.g. for a virtual list inside the screen). */
+  scrollRef?: Ref<HTMLDivElement>;
   className?: string;
 };
 
@@ -17,6 +19,7 @@ export function ScreenScaffold({
   tabBarSpace,
   overlay,
   children,
+  scrollRef,
   className,
 }: ScreenScaffoldProps) {
   return (
@@ -27,7 +30,7 @@ export function ScreenScaffold({
         className,
       )}
     >
-      <div className={cn('flex-1 overflow-y-auto', tabBarSpace && 'pb-tab-bar')}>
+      <div ref={scrollRef} className={cn('flex-1 overflow-y-auto', tabBarSpace && 'pb-tab-bar')}>
         {topBar}
         <main>{children}</main>
       </div>

@@ -324,6 +324,27 @@ export function SharedGallery() {
         />
       </Section>
 
+      <Section title="TopBar align=start">
+        <TopBar
+          align="start"
+          title={
+            <h1 className="flex items-center gap-2 text-heading font-bold">
+              <Logo />
+              <span>Stocks</span>
+            </h1>
+          }
+          trailing={
+            <IconButton aria-label="Search stocks">
+              <Search aria-hidden="true" />
+            </IconButton>
+          }
+        >
+          <StatusPill tone="success" glass>
+            Market open
+          </StatusPill>
+        </TopBar>
+      </Section>
+
       <Section title="ScreenScaffold + TopBar + TabBar">
         <ScreenScaffold
           className="h-120 rounded-lg border border-border"

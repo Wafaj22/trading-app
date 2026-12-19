@@ -369,6 +369,10 @@
 @utility pb-tab-bar {
   padding-bottom: calc(--spacing(24) + env(safe-area-inset-bottom));
 }
+/* Floating banners sit just above the tab bar (Main.dc.html .toast: 92px), plus the home indicator. */
+@utility bottom-tab-bar {
+  bottom: calc(--spacing(23) + env(safe-area-inset-bottom));
+}
 /* Splash loading bar: 72px above the bottom edge, plus the home indicator. */
 @utility bottom-splash-bar {
   bottom: calc(--spacing(18) + env(safe-area-inset-bottom));

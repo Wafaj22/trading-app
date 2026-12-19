@@ -8,3 +8,4 @@ export * from './chart';
 export * from './search';
 export * from './devices';
 export * from './connection';
+export * from './stock-list';

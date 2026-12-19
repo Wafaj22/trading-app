@@ -1,4 +1,4 @@
-import { toConnectionState } from './connection';
+import { toConnectionState, toLastUpdatedText } from './connection';
 
 describe('toConnectionState', () => {
   it('is offline when the device is offline, whatever the socket says', () => {
@@ -24,4 +24,14 @@ describe('toConnectionState', () => {
       );
     },
   );
+});
+
+describe('toLastUpdatedText', () => {
+  it('formats the newest price time in market time', () => {
+    // 2026-12-17 15:42 ET = 20:42 UTC
+    expect(toLastUpdatedText(Date.UTC(2026, 11, 17, 20, 42))).toBe('3:42 PM ET');
+  });
+  it('is undefined before any price arrives', () => {
+    expect(toLastUpdatedText(null)).toBeUndefined();
+  });
 });
