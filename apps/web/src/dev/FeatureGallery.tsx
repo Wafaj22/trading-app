@@ -8,6 +8,7 @@ import type {
   TimeRange,
 } from '@trading/contracts';
 import { VirtualList } from '@/components/shared/VirtualList';
+import { Button } from '@/components/ui/button';
 import { KeyStats } from '@/features/detail/components/KeyStats';
 import { LightweightPriceChart } from '@/features/detail/components/LightweightPriceChart';
 import { PriceSummaryHeader, PriceSummaryPrice } from '@/features/detail/components/PriceSummary';
@@ -19,6 +20,9 @@ import { StockNotFound } from '@/features/detail/components/StockNotFound';
 import { DeviceIdCard } from '@/features/profile/components/DeviceIdCard';
 import { LinkDeviceForm } from '@/features/profile/components/LinkDeviceForm';
 import { LinkedDeviceRow } from '@/features/profile/components/LinkedDeviceRow';
+import { LinkedDevicesSection } from '@/features/profile/components/LinkedDevicesSection';
+import { UnlinkSheet } from '@/features/profile/components/UnlinkSheet';
+import { ProfileCard } from '@/features/profile/components/ProfileCard';
 import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
 import { SearchFilters } from '@/features/search/components/SearchFilters';
 import { SearchEmpty } from '@/features/search/components/SearchEmpty';
@@ -367,8 +371,8 @@ export function FeatureGallery() {
         </div>
       </Section>
 
-      <Section title="ProfileHeader + DeviceIdCard">
-        <div className="rounded-lg bg-surface p-4">
+      <Section title="ProfileCard (ProfileHeader + DeviceIdCard)">
+        <ProfileCard>
           <ProfileHeader profile={toProfileHeaderVM(devices)} />
           <DeviceIdCard
             device={toDeviceIdVM(devices.thisDevice.deviceId)}
@@ -378,7 +382,7 @@ export function FeatureGallery() {
               setTimeout(() => setCopied(false), 2000);
             }}
           />
-        </div>
+        </ProfileCard>
       </Section>
 
       <Section title="LinkDeviceForm (default, empty, not-found, own-id)">
@@ -394,6 +398,39 @@ export function FeatureGallery() {
         ))}
       </Section>
 
+      <Section title="LinkedDevicesSection (devices, empty, offline)">
+        <LinkedDevicesSection
+          title="Linked devices"
+          devices={toLinkedDevicesVM(devices)}
+          empty={{
+            title: 'No other devices yet',
+            description: 'Link one below to sync your watchlist.',
+          }}
+          onUnlink={() => {}}
+        />
+        <LinkedDevicesSection
+          title="Linked devices"
+          devices={toLinkedDevicesVM({ ...devices, linked: [] })}
+          empty={{
+            title: 'No other devices yet',
+            description: 'Link one below to sync your watchlist.',
+          }}
+          onUnlink={() => {}}
+        />
+        <LinkedDevicesSection
+          title="Linked devices"
+          devices={toLinkedDevicesVM(devices)}
+          empty={{
+            title: 'No other devices yet',
+            description: 'Link one below to sync your watchlist.',
+          }}
+          onUnlink={() => {}}
+          disabled
+        />
+      </Section>
+      <Section title="UnlinkSheet">
+        <UnlinkSheetDemo />
+      </Section>
       <Section title="LinkedDeviceRow">
         <div>
           {toLinkedDevicesVM(devices).rows.map((d) => (
@@ -418,6 +455,29 @@ export function FeatureGallery() {
           <LoadingBar className="absolute bottom-8" />
         </div>
       </Section>
+    </>
+  );
+}
+
+function UnlinkSheetDemo() {
+  const [open, setOpen] = useState(false);
+  const target = toLinkedDevicesVM(devices).rows[0] ?? null;
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open UnlinkSheet
+      </Button>
+      <UnlinkSheet
+        open={open}
+        onOpenChange={setOpen}
+        device={target}
+        title={target ? `Unlink ${target.name}?` : ''}
+        warning="It will stop sharing your watchlist. You can link it again with its device ID."
+        confirmLabel="Unlink device"
+        cancelLabel="Cancel"
+        onConfirm={() => setOpen(false)}
+        pending={false}
+      />
     </>
   );
 }

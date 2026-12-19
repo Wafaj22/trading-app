@@ -16,6 +16,8 @@ type LinkDeviceFormProps = {
   /** Error variant and its message (from linkDeviceErrorText). */
   error?: { variant: LinkDeviceError; message: string };
   pending?: boolean;
+  /** Offline: the Link button is disabled; the field stays editable. */
+  disabled?: boolean;
   className?: string;
 };
 
@@ -26,13 +28,14 @@ export function LinkDeviceForm({
   onSubmit,
   error,
   pending,
+  disabled,
   className,
 }: LinkDeviceFormProps) {
   const id = useId();
   const errorId = `${id}-error`;
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!pending && isDeviceIdComplete(value)) onSubmit();
+    if (!pending && !disabled && isDeviceIdComplete(value)) onSubmit();
   };
   return (
     <form
@@ -73,7 +76,7 @@ export function LinkDeviceForm({
         </div>
         <Button
           type="submit"
-          disabled={pending || !isDeviceIdComplete(value)}
+          disabled={pending || disabled || !isDeviceIdComplete(value)}
           className="h-12 px-5"
         >
           Link

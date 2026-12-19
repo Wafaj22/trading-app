@@ -78,3 +78,28 @@ export function linkDeviceErrorText(error: LinkDeviceError, enteredId: string): 
       return `No device found with ID ${enteredId.trim().toUpperCase()}. Check the ID on the other device and try again.`;
   }
 }
+
+export const PROFILE_COPY = {
+  title: 'Profile',
+  linkedTitle: 'Linked devices',
+  loadingLabel: 'Loading devices',
+  errorTitle: 'Couldn’t load your devices',
+  errorDescription: 'Check your connection and try again.',
+  emptyTitle: 'No other devices yet',
+  emptyDescription: 'Link one below to sync your watchlist.',
+  unlinkConfirm: 'Unlink device',
+  unlinkCancel: 'Cancel',
+  unlinkWarning: 'It will stop sharing your watchlist. You can link it again with its device ID.',
+  linkError: 'Couldn’t link the device.',
+  unlinkError: 'Couldn’t unlink the device.',
+} as const;
+
+/** "Unlink iPad?" */
+export function toUnlinkTitle(device: LinkedDeviceVM): string {
+  return `Unlink ${device.name}?`;
+}
+
+/** "iPad linked", "iPad unlinked". */
+export function toDeviceToastText(name: string, action: 'linked' | 'unlinked'): string {
+  return `${name} ${action}`;
+}

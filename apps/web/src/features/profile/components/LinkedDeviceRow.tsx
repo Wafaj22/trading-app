@@ -6,11 +6,13 @@ import type { LinkedDeviceVM } from '@/view-models';
 type LinkedDeviceRowProps = {
   device: LinkedDeviceVM;
   onUnlink: () => void;
+  /** Offline: Unlink is disabled. */
+  disabled?: boolean;
   className?: string;
 };
 
 /** A linked device with an Unlink action (opens the confirm sheet). */
-export function LinkedDeviceRow({ device, onUnlink, className }: LinkedDeviceRowProps) {
+export function LinkedDeviceRow({ device, onUnlink, disabled, className }: LinkedDeviceRowProps) {
   return (
     <div
       data-component="LinkedDeviceRow"
@@ -27,6 +29,7 @@ export function LinkedDeviceRow({ device, onUnlink, className }: LinkedDeviceRow
         variant="outline"
         aria-label={device.unlinkLabel}
         onClick={onUnlink}
+        disabled={disabled}
         className="text-danger"
       >
         Unlink
