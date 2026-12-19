@@ -13,6 +13,7 @@ const buttonVariants = cva(
         text: 'bg-transparent text-fg-primary active:opacity-60',
         destructive: 'bg-danger text-fg-inverse shadow-highlight active:opacity-90',
         ghost: 'bg-transparent text-fg-primary active:bg-track',
+        outline: 'border border-border-strong bg-surface text-fg-primary active:bg-surface-muted',
       },
       size: {
         default: 'h-11 rounded-md px-4 text-body',

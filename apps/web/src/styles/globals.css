@@ -335,3 +335,16 @@
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* Glass blur for fixed chrome only (tab bar, top bar, sheets, toasts). */
+@utility glass-blur-m {
+  backdrop-filter: blur(var(--blur-m)) saturate(180%);
+}
+@utility glass-blur-l {
+  backdrop-filter: blur(var(--blur-l)) saturate(180%);
+}
+/* Top bar: fades from glass-3 to glass-2 (Main.dc.html .topbar). */
+@utility bg-topbar {
+  background: linear-gradient(var(--color-glass-3) 65%, var(--color-glass-2));
+  backdrop-filter: blur(var(--blur-m)) saturate(160%);
+}

@@ -49,7 +49,7 @@ function DrawerContent({
       >
         <div
           aria-hidden="true"
-          className="mx-auto mt-2 h-1.5 w-9 shrink-0 rounded-full bg-border-strong"
+          className="mx-auto mt-2.5 h-1.25 w-10 shrink-0 rounded-xs bg-border-strong"
         />
         {children}
       </DrawerPrimitive.Content>

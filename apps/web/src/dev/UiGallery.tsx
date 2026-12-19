@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/drawer';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
+import { SharedGallery } from './SharedGallery';
 
 const buttonVariants = ['default', 'secondary', 'text', 'destructive', 'ghost'] as const;
 const buttonSizes = ['sm', 'default', 'lg'] as const;
@@ -103,6 +104,8 @@ export function UiGallery() {
           Show toast
         </Button>
       </Section>
+
+      <SharedGallery />
 
       <Toaster />
     </main>
