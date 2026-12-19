@@ -94,6 +94,18 @@ describe('mock responses match their schema', () => {
   });
 });
 
+const symbols = async (h: Record<string, string> = headers) =>
+  api.getWatchlist.response
+    .parse((await run(req('GET', '/api/watchlist', { headers: h }))).body)
+    .items.map((i) => i.symbol);
+
+async function register(deviceName: string) {
+  const res = await run(
+    req('POST', '/api/devices', { body: { deviceName, platform: 'web' }, headers: {} }),
+  );
+  return { [DEVICE_ID_HEADER]: api.registerDevice.response.parse(res.body).deviceId };
+}
+
 describe('link device', () => {
   it('400 for the own device ID', async () => {
     const res = await run(
@@ -112,5 +124,63 @@ describe('link device', () => {
     expect(res.status).toBe(200);
     const body = api.linkDevice.response.parse(res.body);
     expect(body.linked.map((d) => d.deviceId)).toContain('H2NW-5RTA');
+  });
+
+  it("replaces the caller's watchlist with the target's and joins its devices", async () => {
+    await register('iPhone'); // Takes the design ID and the design's list.
+    expect(await symbols()).toEqual(['AAPL', 'NVDA', 'NFLX']);
+
+    const res = await run(req('POST', '/api/devices/link', { body: { deviceId: 'H2NW-5RTA' } }));
+    const body = api.linkDevice.response.parse(res.body);
+    // The caller left the design list; only the Pixel shares its new one.
+    expect(body.linked.map((d) => d.deviceId)).toEqual(['H2NW-5RTA']);
+    expect(body.watchlistCount).toBe(3);
+    expect(await symbols()).toEqual(['MSFT', 'AMZN', 'GOOGL']);
+
+    // A change on one device shows on the other.
+    await run(req('PUT', '/api/watchlist/items/TSLA'));
+    expect(await symbols({ [DEVICE_ID_HEADER]: 'H2NW-5RTA' })).toContain('TSLA');
+  });
+
+  it("deletes the caller's old watchlist only when no other device uses it", async () => {
+    const phone = await register('iPhone'); // Design ID, shares the design list.
+    const fresh = await register('Mac'); // Its own new empty list.
+    const freshList = () =>
+      mockStorage.getState().devices.find((d) => d.deviceId === fresh[DEVICE_ID_HEADER])!
+        .watchlistId;
+    const oldFreshList = freshList();
+
+    await run(
+      req('POST', '/api/devices/link', { body: { deviceId: 'H2NW-5RTA' }, headers: fresh }),
+    );
+    expect(mockStorage.getState().watchlists[oldFreshList]).toBeUndefined();
+
+    // The design device leaves its list, but the iPad and Web browser still use it.
+    await run(
+      req('POST', '/api/devices/link', { body: { deviceId: 'H2NW-5RTA' }, headers: phone }),
+    );
+    expect(await symbols({ [DEVICE_ID_HEADER]: 'B41M-X8TE' })).toEqual(['AAPL', 'NVDA', 'NFLX']);
+  });
+
+  it('linking a device that already shares the list changes nothing', async () => {
+    const res = await run(req('POST', '/api/devices/link', { body: { deviceId: 'B41M-X8TE' } }));
+    const body = api.linkDevice.response.parse(res.body);
+    expect(body.linked.map((d) => d.deviceId)).toEqual(['B41M-X8TE', 'Q9ZP-30LC']);
+    expect(await symbols()).toEqual(['AAPL', 'NVDA', 'NFLX']);
+  });
+});
+
+describe('unlink device', () => {
+  it('moves the device to a new empty watchlist', async () => {
+    const res = await run(req('DELETE', '/api/devices/B41M-X8TE'));
+    const body = api.unlinkDevice.response.parse(res.body);
+    expect(body.linked.map((d) => d.deviceId)).toEqual(['Q9ZP-30LC']);
+    expect(await symbols({ [DEVICE_ID_HEADER]: 'B41M-X8TE' })).toEqual([]);
+    expect(await symbols()).toEqual(['AAPL', 'NVDA', 'NFLX']);
+  });
+
+  it('404 for a device that does not share the watchlist', async () => {
+    const res = await run(req('DELETE', '/api/devices/H2NW-5RTA'));
+    expect(res).toMatchObject({ status: 404, body: { code: 'DEVICE_NOT_FOUND' } });
   });
 });

@@ -13,7 +13,13 @@ import {
 import type { HttpRequest, HttpResponse } from '@/core/transport';
 import { findStock, getHistory, getMetrics, getPrice, marketStatus, STOCKS } from './data';
 import { getScenario, type FailingEndpoint } from './scenarios';
-import { DESIGN_DEVICE_ID, mockStorage } from './storage';
+import {
+  DESIGN_DEVICE_ID,
+  DESIGN_WATCHLIST_ID,
+  mockStorage,
+  type MockDevice,
+  type MockState,
+} from './storage';
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 100;
@@ -100,97 +106,163 @@ const getStockHistory: Handler = ({ query = {} }, { symbol }) => {
   return ok('getStockHistory', getHistory(stock.symbol, range.data, getScenario().noHistory));
 };
 
-function watchlistBody(symbols: string[]) {
-  return { items: symbols.flatMap((s) => toItem(s) ?? []), updatedAt: Date.now() };
-}
+// ---- Devices and watchlists ----
+// Like the backend: each device points at one watchlist; linking moves the caller to
+// the target's list, unlinking moves the target to a new empty list.
 
-function currentWatchlist(): string[] {
-  return getScenario().emptyWatchlist ? [] : mockStorage.getWatchlist();
-}
-
-const getWatchlist: Handler = () => ok('getWatchlist', watchlistBody(currentWatchlist()));
-
-const addWatchlistItem: Handler = (_, { symbol }) => {
-  const stock = requireStock(symbol);
-  const list = currentWatchlist();
-  const next = list.includes(stock.symbol) ? list : [...list, stock.symbol];
-  mockStorage.setWatchlist(next);
-  return ok('addWatchlistItem', watchlistBody(next));
-};
-
-const removeWatchlistItem: Handler = (_, { symbol }) => {
-  const next = currentWatchlist().filter((s) => s !== symbol?.toUpperCase());
-  mockStorage.setWatchlist(next);
-  return ok('removeWatchlistItem', watchlistBody(next));
-};
-
-function randomDeviceId(): string {
+function randomId(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const pick = () =>
     Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]);
   return `${pick().join('')}-${pick().join('')}`;
 }
 
-const registerDevice: Handler = ({ body }) => {
-  const parsed = RegisterDeviceRequest.safeParse(body);
-  if (!parsed.success) throw new MockHttpError(400, 'INVALID_BODY');
-  const state = mockStorage.getDevices();
-  const taken = new Set(state.devices.map((d) => d.deviceId));
-  let deviceId = DESIGN_DEVICE_ID;
-  while (taken.has(deviceId)) deviceId = randomDeviceId();
-  state.devices.push({ deviceId, ...parsed.data, createdAt: Date.now() });
-  mockStorage.setDevices(state);
-  return ok('registerDevice', { deviceId });
-};
+/** A new empty watchlist in `state`; returns its ID. */
+function newWatchlist(state: MockState): string {
+  let id = `w-${randomId()}`;
+  while (state.watchlists[id]) id = `w-${randomId()}`;
+  state.watchlists[id] = [];
+  return id;
+}
 
-function thisDevice(req: HttpRequest): Device {
+/** Deletes a watchlist that no device uses any more. */
+function dropIfUnused(state: MockState, watchlistId: string): void {
+  if (!state.devices.some((d) => d.watchlistId === watchlistId)) {
+    delete state.watchlists[watchlistId];
+  }
+}
+
+/**
+ * The calling device, from the header. An unknown or missing header answers as the
+ * design's device, which is added to `state` (saved only if the handler writes it).
+ */
+function caller(state: MockState, req: HttpRequest): MockDevice {
   const id = req.headers[DEVICE_ID_HEADER];
-  const state = mockStorage.getDevices();
-  const found = state.devices.find((d) => d.deviceId === id);
+  const found =
+    state.devices.find((d) => d.deviceId === id) ??
+    state.devices.find((d) => d.deviceId === DESIGN_DEVICE_ID);
   if (found) return found;
-  // Unknown or missing header: answer as the design's device.
-  return {
+  const design: MockDevice = {
     deviceId: DESIGN_DEVICE_ID,
     deviceName: 'iPhone',
     platform: 'ios',
     createdAt: Date.now(),
+    watchlistId: DESIGN_WATCHLIST_ID,
   };
+  state.devices.push(design);
+  state.watchlists[DESIGN_WATCHLIST_ID] ??= [];
+  return design;
 }
 
-function devicesBody(req: HttpRequest): DevicesResponse {
-  const self = thisDevice(req);
-  const state = mockStorage.getDevices();
+function toDevice({ deviceId, deviceName, platform, createdAt }: MockDevice): Device {
+  return { deviceId, deviceName, platform, createdAt };
+}
+
+function callerWatchlist(state: MockState, self: MockDevice): string[] {
+  return getScenario().emptyWatchlist ? [] : (state.watchlists[self.watchlistId] ?? []);
+}
+
+function watchlistBody(symbols: string[]) {
+  return { items: symbols.flatMap((s) => toItem(s) ?? []), updatedAt: Date.now() };
+}
+
+const getWatchlist: Handler = (req) => {
+  const state = mockStorage.getState();
+  return ok('getWatchlist', watchlistBody(callerWatchlist(state, caller(state, req))));
+};
+
+function setCallerWatchlist(req: HttpRequest, update: (list: string[]) => string[]): string[] {
+  const state = mockStorage.getState();
+  const self = caller(state, req);
+  const next = update(callerWatchlist(state, self));
+  state.watchlists[self.watchlistId] = next;
+  mockStorage.setState(state);
+  return next;
+}
+
+const addWatchlistItem: Handler = (req, { symbol }) => {
+  const stock = requireStock(symbol);
+  const next = setCallerWatchlist(req, (list) =>
+    list.includes(stock.symbol) ? list : [...list, stock.symbol],
+  );
+  return ok('addWatchlistItem', watchlistBody(next));
+};
+
+const removeWatchlistItem: Handler = (req, { symbol }) => {
+  const next = setCallerWatchlist(req, (list) => list.filter((s) => s !== symbol?.toUpperCase()));
+  return ok('removeWatchlistItem', watchlistBody(next));
+};
+
+const registerDevice: Handler = ({ body }) => {
+  const parsed = RegisterDeviceRequest.safeParse(body);
+  if (!parsed.success) throw new MockHttpError(400, 'INVALID_BODY');
+  const state = mockStorage.getState();
+  const taken = new Set(state.devices.map((d) => d.deviceId));
+  // The first registration becomes the design's device and joins the design's list;
+  // later ones get a new empty list, like the backend.
+  const deviceId = taken.has(DESIGN_DEVICE_ID) ? randomFreeId(taken) : DESIGN_DEVICE_ID;
+  const watchlistId =
+    deviceId === DESIGN_DEVICE_ID && state.watchlists[DESIGN_WATCHLIST_ID]
+      ? DESIGN_WATCHLIST_ID
+      : newWatchlist(state);
+  state.devices.push({ deviceId, ...parsed.data, createdAt: Date.now(), watchlistId });
+  mockStorage.setState(state);
+  return ok('registerDevice', { deviceId });
+};
+
+function randomFreeId(taken: ReadonlySet<string>): string {
+  let id = randomId();
+  while (taken.has(id)) id = randomId();
+  return id;
+}
+
+function devicesBody(state: MockState, self: MockDevice): DevicesResponse {
   const linked = getScenario().noLinkedDevices
     ? []
     : state.devices.filter(
-        (d) => state.linked.includes(d.deviceId) && d.deviceId !== self.deviceId,
+        (d) => d.watchlistId === self.watchlistId && d.deviceId !== self.deviceId,
       );
-  return { thisDevice: self, linked, watchlistCount: currentWatchlist().length };
+  return {
+    thisDevice: toDevice(self),
+    linked: linked.map(toDevice),
+    watchlistCount: callerWatchlist(state, self).length,
+  };
 }
 
-const listDevices: Handler = (req) => ok('listDevices', devicesBody(req));
+const listDevices: Handler = (req) => {
+  const state = mockStorage.getState();
+  return ok('listDevices', devicesBody(state, caller(state, req)));
+};
 
 const linkDevice: Handler = (req) => {
   const parsed = LinkDeviceRequest.safeParse(req.body);
   if (!parsed.success) throw new MockHttpError(400, 'INVALID_BODY');
+  const state = mockStorage.getState();
+  const self = caller(state, req);
   const { deviceId } = parsed.data;
-  if (deviceId === thisDevice(req).deviceId) throw new MockHttpError(400, 'OWN_DEVICE_ID');
-  const state = mockStorage.getDevices();
-  if (!state.devices.some((d) => d.deviceId === deviceId)) {
-    throw new MockHttpError(404, 'DEVICE_NOT_FOUND');
+  if (deviceId === self.deviceId) throw new MockHttpError(400, 'OWN_DEVICE_ID');
+  const target = state.devices.find((d) => d.deviceId === deviceId);
+  if (!target) throw new MockHttpError(404, 'DEVICE_NOT_FOUND');
+  if (target.watchlistId !== self.watchlistId) {
+    const old = self.watchlistId;
+    self.watchlistId = target.watchlistId;
+    dropIfUnused(state, old);
+    mockStorage.setState(state);
   }
-  if (!state.linked.includes(deviceId)) state.linked.push(deviceId);
-  mockStorage.setDevices(state);
-  return ok('linkDevice', devicesBody(req));
+  return ok('linkDevice', devicesBody(state, self));
 };
 
 const unlinkDevice: Handler = (req, { deviceId }) => {
-  const state = mockStorage.getDevices();
-  if (!deviceId || !state.linked.includes(deviceId))
-    throw new MockHttpError(404, 'DEVICE_NOT_FOUND');
-  state.linked = state.linked.filter((id) => id !== deviceId);
-  mockStorage.setDevices(state);
-  return ok('unlinkDevice', devicesBody(req));
+  const state = mockStorage.getState();
+  const self = caller(state, req);
+  const target = state.devices.find(
+    (d) =>
+      d.deviceId === deviceId && d.deviceId !== self.deviceId && d.watchlistId === self.watchlistId,
+  );
+  if (!target) throw new MockHttpError(404, 'DEVICE_NOT_FOUND');
+  target.watchlistId = newWatchlist(state);
+  mockStorage.setState(state);
+  return ok('unlinkDevice', devicesBody(state, self));
 };
 
 const getMarketStatus: Handler = () => ok('getMarketStatus', marketStatus(getScenario().phase));
