@@ -8,7 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-brand text-fg-inverse shadow-highlight active:opacity-90',
+        default: 'bg-fg-primary text-fg-inverse active:opacity-90',
         secondary: 'bg-surface-subtle text-fg-primary active:bg-track-active',
         text: 'bg-transparent text-fg-primary active:opacity-60',
         destructive: 'bg-danger text-fg-inverse shadow-highlight active:opacity-90',

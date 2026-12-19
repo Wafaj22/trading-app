@@ -6,7 +6,7 @@ import { Spinner } from './Spinner';
 type StatusTone = 'success' | 'warning' | 'accent' | 'neutral' | 'danger';
 
 const pillVariants = cva(
-  'inline-flex h-7 shrink-0 items-center gap-2 rounded-full border border-glass-1 px-2.5 text-caption font-semibold whitespace-nowrap shadow-chip glass-blur-m',
+  'inline-flex h-7 shrink-0 items-center gap-2 rounded-full px-2.5 text-caption font-semibold whitespace-nowrap',
   {
     variants: {
       tone: {
@@ -16,7 +16,9 @@ const pillVariants = cva(
         neutral: 'bg-session-closed-tint text-session-closed',
         danger: 'bg-danger-tint text-danger',
       },
+      glass: { true: 'border border-glass-1 shadow-chip glass-blur-m', false: '' },
     },
+    defaultVariants: { glass: false },
   },
 );
 
@@ -26,15 +28,18 @@ type StatusPillProps = {
   indicator?: 'dot' | 'pulse' | 'spinner' | ReactNode;
   children: ReactNode;
   role?: 'status';
+  /** Glass blur; only when the pill sits in the top bar (fixed chrome). */
+  glass?: boolean;
   className?: string;
 };
 
-/** Generic base of MarketPill and ConnectionBadge. Sits in the top bar (fixed chrome). */
+/** Generic base of MarketPill and ConnectionBadge. */
 export function StatusPill({
   tone,
   indicator = 'dot',
   children,
   role,
+  glass = false,
   className,
 }: StatusPillProps) {
   let mark: ReactNode;
@@ -58,7 +63,7 @@ export function StatusPill({
     );
   }
   return (
-    <span role={role} className={cn(pillVariants({ tone }), className)}>
+    <span role={role} className={cn(pillVariants({ tone, glass }), className)}>
       {mark}
       {children}
     </span>

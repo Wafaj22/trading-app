@@ -203,6 +203,7 @@ export function SharedGallery() {
         />
         <SegmentedControl
           aria-label="Filter by exchange"
+          layout="fit"
           options={exchanges}
           value={exchange}
           onValueChange={setExchange}
@@ -259,7 +260,10 @@ export function SharedGallery() {
       </Section>
 
       <Section title="StatusPill">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 bg-surface-muted p-2">
+          <StatusPill tone="success" glass>
+            Market open (glass)
+          </StatusPill>
           <StatusPill tone="success">Market open</StatusPill>
           <StatusPill tone="warning">Pre-market</StatusPill>
           <StatusPill tone="accent">After hours</StatusPill>
@@ -335,7 +339,9 @@ export function SharedGallery() {
                 </IconButton>
               }
             >
-              <StatusPill tone="success">Market open</StatusPill>
+              <StatusPill tone="success" glass>
+                Market open
+              </StatusPill>
             </TopBar>
           }
           tabBar={
