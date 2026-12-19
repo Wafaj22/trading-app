@@ -5,9 +5,9 @@ import { Preferences } from '@capacitor/preferences';
  * (native storage on iOS/Android, localStorage on the web).
  * Reads are synchronous from a cache filled by `preferences.ready()`.
  */
-type PreferenceKey = 'deviceId';
+type PreferenceKey = 'deviceId' | 'mockDeviceId';
 
-const KEYS: readonly PreferenceKey[] = ['deviceId'];
+const KEYS: readonly PreferenceKey[] = ['deviceId', 'mockDeviceId'];
 /** Key prefix used before Capacitor Preferences (plain localStorage). */
 const LEGACY_PREFIX = 'trading:';
 

@@ -26,3 +26,8 @@ export function deviceNameFromUserAgent(userAgent: string): string {
   if (browser && system) return `${browser} on ${system}`;
   return browser ?? system ?? 'Web browser';
 }
+
+/** Device name for the native app: the system only ("iPhone", "Android"). */
+export function nativeDeviceName(userAgent: string): string {
+  return match(userAgent, SYSTEMS) ?? 'Phone';
+}

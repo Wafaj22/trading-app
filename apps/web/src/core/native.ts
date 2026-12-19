@@ -5,6 +5,9 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 
 export const isNative = Capacitor.isNativePlatform();
 
+/** 'ios', 'android' or 'web'. */
+export const platform = Capacitor.getPlatform() as 'ios' | 'android' | 'web';
+
 /** Status bar over the web view (safe areas pad the content), style follows the system theme. */
 export async function setupNativeChrome(): Promise<void> {
   if (!isNative) return;

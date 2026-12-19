@@ -1,6 +1,8 @@
 import { api, ApiError, DEVICE_ID_HEADER, type ApiEndpoint } from '@trading/contracts';
 import type { z } from 'zod';
-import { deviceNameFromUserAgent } from './device-name';
+import { deviceNameFromUserAgent, nativeDeviceName } from './device-name';
+import { env } from './env';
+import { isNative, platform } from './native';
 import { preferences } from './preferences';
 import { getTransport } from './transport';
 
@@ -61,15 +63,31 @@ export function ensureDeviceId(): Promise<string | null> {
   return registering;
 }
 
+/** Mock and real API devices are kept apart, so a mock ID never reaches the real API. */
+const ID_KEY = env.dataSource === 'mock' ? 'mockDeviceId' : 'deviceId';
+/** The mock's first device ID; builds before this split saved it under `deviceId`. */
+const LEGACY_MOCK_ID = '7F3K-92QD';
+
+/** The saved ID for this data source; a mock ID left in API mode counts as none. */
+function savedDeviceId(): string | null {
+  const id = preferences.get(ID_KEY);
+  return ID_KEY === 'deviceId' && id === LEGACY_MOCK_ID ? null : id;
+}
+
 async function registerOnce(): Promise<string | null> {
   await preferences.ready();
-  const existing = preferences.get('deviceId');
+  const existing = savedDeviceId();
   if (existing) return existing;
   try {
     const { deviceId } = await send('registerDevice', {
-      body: { deviceName: deviceNameFromUserAgent(navigator.userAgent), platform: 'web' },
+      body: {
+        deviceName: isNative
+          ? nativeDeviceName(navigator.userAgent)
+          : deviceNameFromUserAgent(navigator.userAgent),
+        platform,
+      },
     });
-    preferences.set('deviceId', deviceId);
+    preferences.set(ID_KEY, deviceId);
     return deviceId;
   } catch {
     return null;
@@ -103,7 +121,7 @@ async function send<K extends ApiEndpoint>(name: K, options?: Options<K>): Promi
     encodeURIComponent(opts.params?.[key] ?? ''),
   );
   await preferences.ready();
-  const deviceId = preferences.get('deviceId');
+  const deviceId = name === 'registerDevice' ? null : savedDeviceId();
   const res = await getTransport().http.request({
     method: endpoint.method,
     path,
