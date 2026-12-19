@@ -1,5 +1,14 @@
-import { appleStock, applePrice } from './fixtures.test-utils';
+import { appleStock, applePrice, T_400 } from './fixtures.test-utils';
 import { toStockRowVM } from './stock-row';
+
+// Fixtures are from Dec 2025; "now" is the next day so dates show without a year.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(T_400 + 24 * 60 * 60 * 1000);
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('toStockRowVM', () => {
   it('maps an open-market row', () => {

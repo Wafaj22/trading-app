@@ -13,6 +13,14 @@ const dateFmt = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
 });
+const dateWithYearFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: MARKET_TIME_ZONE,
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
+const yearFmt = new Intl.DateTimeFormat('en-US', { timeZone: MARKET_TIME_ZONE, year: 'numeric' });
 
 /** "3:42 PM ET". */
 export function formatMarketTime(ms: Maybe<number>): string {
@@ -20,10 +28,11 @@ export function formatMarketTime(ms: Maybe<number>): string {
   return `${timeFmt.format(ms)} ET`;
 }
 
-/** "Wed, Dec 17". */
+/** "Wed, Dec 17" this year; "Tue, Jan 11, 2022" in another year (market time zone). */
 export function formatMarketDate(ms: Maybe<number>): string {
   if (!isPresent(ms)) return MISSING;
-  return dateFmt.format(ms);
+  const sameYear = yearFmt.format(ms) === yearFmt.format(Date.now());
+  return (sameYear ? dateFmt : dateWithYearFmt).format(ms);
 }
 
 /** "As of 3:42 PM ET". */
@@ -62,7 +71,6 @@ const clockFmt = new Intl.DateTimeFormat('en-US', {
   hour12: true,
 });
 const monthFmt = new Intl.DateTimeFormat('en-US', { timeZone: MARKET_TIME_ZONE, month: 'short' });
-const yearFmt = new Intl.DateTimeFormat('en-US', { timeZone: MARKET_TIME_ZONE, year: 'numeric' });
 
 /** "Dec 16". */
 export function formatShortDate(ms: Maybe<number>): string {

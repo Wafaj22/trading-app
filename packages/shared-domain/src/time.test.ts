@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   formatAsOf,
   formatChartTick,
@@ -12,6 +12,17 @@ import {
 // Wed, Dec 17 2025, 3:42 PM and 4:00 PM ET (UTC−5).
 const t342 = Date.UTC(2025, 11, 17, 20, 42);
 const t400 = Date.UTC(2025, 11, 17, 21, 0);
+// Tue, Jan 11 2022, 4:00 PM ET.
+const t2022 = Date.UTC(2022, 0, 11, 21, 0);
+
+// "Now" is in December 2025, the same year as t342 and t400.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(Date.UTC(2025, 11, 18, 15, 0));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('time formatters', () => {
   it('formats in Eastern time', () => {
@@ -21,6 +32,22 @@ describe('time formatters', () => {
     expect(formatAsOf(t342)).toBe('As of 3:42 PM ET');
     expect(formatLastClose(t400)).toBe('Last close · Wed, Dec 17');
     expect(formatLastClose(t400, { withTime: true })).toBe('Last close · Wed, Dec 17, 4:00 PM ET');
+  });
+  it('leaves out the year for a date in the current year', () => {
+    expect(formatMarketDate(t400)).toBe('Wed, Dec 17');
+    expect(formatLastClose(t400)).toBe('Last close · Wed, Dec 17');
+  });
+  it('adds the year for a date from another year', () => {
+    expect(formatMarketDate(t2022)).toBe('Tue, Jan 11, 2022');
+    expect(formatLastClose(t2022)).toBe('Last close · Tue, Jan 11, 2022');
+    expect(formatLastClose(t2022, { withTime: true })).toBe(
+      'Last close · Tue, Jan 11, 2022, 4:00 PM ET',
+    );
+  });
+  it('compares years in market time, not UTC', () => {
+    // 2:00 AM UTC on Jan 1 2026 is still Dec 31 2025 in New York.
+    vi.setSystemTime(Date.UTC(2026, 0, 1, 2, 0));
+    expect(formatMarketDate(Date.UTC(2025, 11, 31, 20, 0))).toBe('Wed, Dec 31');
   });
   it('returns — for missing values', () => {
     expect(formatAsOf(null)).toBe('—');
