@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
+    "@radix-ui/react-slot": "^1.5.4",
+    "@radix-ui/react-switch": "^1.4.6",
     "@tanstack/react-query": "^5",
     "@tanstack/react-virtual": "^3",
     "@trading/contracts": "workspace:*",
@@ -22,7 +24,9 @@
     "lucide-react": "^1",
     "react": "^19",
     "react-dom": "^19",
+    "sonner": "^2.0.8",
     "tailwind-merge": "^3",
+    "vaul": "^1.1.2",
     "zod": "^4",
     "zustand": "^5"
   },

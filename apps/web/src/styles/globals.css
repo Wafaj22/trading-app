@@ -315,3 +315,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Skeleton shimmer band, used by components/ui/skeleton. */
+@utility bg-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-skeleton) 0%,
+    var(--color-skeleton-shine) 50%,
+    var(--color-skeleton) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Bottom sheet limits, used by components/ui/drawer. */
+@utility max-h-sheet {
+  max-height: 90dvh;
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
