@@ -1,6 +1,6 @@
 import { WifiOff } from 'lucide-react';
 import { StatusPill } from '@/components/shared/StatusPill';
-import type { ConnectionState } from './connection';
+import type { ConnectionState } from '@/view-models/connection';
 
 const CONFIG = {
   live: { tone: 'success', indicator: 'pulse', label: 'Live' },
