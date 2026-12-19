@@ -1,0 +1,14 @@
+{
+  "name": "@trading/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "tsx": "^4"
+  }
+}
