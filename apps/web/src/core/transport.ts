@@ -58,21 +58,36 @@ const browserSocketTransport: SocketTransport = {
   },
 };
 
-/** Placeholder until the mock transport lands (step 8): requests fail, the socket never opens. */
-const pendingMockTransport: Transport = {
-  http: {
-    request: async () => ({
-      status: 503,
-      body: { code: 'MOCK_UNAVAILABLE', message: 'Mock data source not built yet.' },
-    }),
+/** Mock source, loaded on first use so `api` builds leave `mocks/` out of the main chunk. */
+let mockModule: Promise<typeof import('@/mocks')> | null = null;
+const loadMocks = () => (mockModule ??= import('@/mocks'));
+
+const lazyMockTransport: Transport = {
+  http: { request: async (req) => (await loadMocks()).mockTransport.http.request(req) },
+  socket: {
+    connect(handlers) {
+      let conn: SocketConnection | null = null;
+      let closed = false;
+      void loadMocks().then(({ mockTransport }) => {
+        if (!closed) conn = mockTransport.socket.connect(handlers);
+      });
+      return {
+        send: (data) => conn?.send(data),
+        close: () => {
+          if (conn) return conn.close();
+          if (closed) return;
+          closed = true;
+          handlers.onClose();
+        },
+      };
+    },
   },
-  socket: { connect: () => ({ send: () => {}, close: () => {} }) },
 };
 
 let current: Transport =
   env.dataSource === 'api'
     ? { http: fetchTransport, socket: browserSocketTransport }
-    : pendingMockTransport;
+    : lazyMockTransport;
 
 export function getTransport(): Transport {
   return current;

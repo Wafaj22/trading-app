@@ -1,0 +1,2718 @@
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 328.73,
+      "change": 2.16,
+      "changePercent": 0.66,
+      "volume": 48200000.0,
+      "marketCap": 4860000000000.0
+    }
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 137.77,
+      "change": 14.49,
+      "changePercent": 11.75,
+      "volume": 391100000.0,
+      "marketCap": 3310000000000.0
+    }
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon.com, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 259.43,
+      "change": 9.14,
+      "changePercent": 3.65,
+      "volume": 52700000.0,
+      "marketCap": 2750000000000.0
+    }
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 279.92,
+      "change": 13.91,
+      "changePercent": 5.23,
+      "volume": 41300000.0,
+      "marketCap": 3390000000000.0
+    }
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 439.2,
+      "change": 16.89,
+      "changePercent": 4.0,
+      "volume": 28900000.0,
+      "marketCap": 3270000000000.0
+    }
+  },
+  {
+    "symbol": "TSLA",
+    "name": "Tesla, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 376.0,
+      "change": -13.35,
+      "changePercent": -3.43,
+      "volume": 96400000.0,
+      "marketCap": 1210000000000.0
+    }
+  },
+  {
+    "symbol": "NFLX",
+    "name": "Netflix, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 60.48,
+      "change": -0.91,
+      "changePercent": -1.48,
+      "volume": 38600000.0,
+      "marketCap": 257000000000.0
+    }
+  },
+  {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": null,
+      "change": null,
+      "changePercent": null,
+      "volume": null,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "META",
+    "name": "Meta Platforms, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 585.2,
+      "change": 10.91,
+      "changePercent": 1.9,
+      "volume": 14200000.0,
+      "marketCap": 1480000000000.0
+    }
+  },
+  {
+    "symbol": "AVGO",
+    "name": "Broadcom Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 341.1,
+      "change": 7.7,
+      "changePercent": 2.31,
+      "volume": 22800000.0,
+      "marketCap": 1600000000000.0
+    }
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase & Co.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 298.65,
+      "change": -1.26,
+      "changePercent": -0.42,
+      "volume": 9100000.0,
+      "marketCap": 822000000000.0
+    }
+  },
+  {
+    "symbol": "XOM",
+    "name": "Exxon Mobil Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 112.4,
+      "change": -2.51,
+      "changePercent": -2.18,
+      "volume": 17300000.0,
+      "marketCap": 487000000000.0
+    }
+  },
+  {
+    "symbol": "KO",
+    "name": "The Coca-Cola Company",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 70.12,
+      "change": 0.24,
+      "changePercent": 0.35,
+      "volume": 11800000.0,
+      "marketCap": 302000000000.0
+    }
+  },
+  {
+    "symbol": "SPY",
+    "name": "SPDR S&P 500 ETF Trust",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 601.32,
+      "change": 5.01,
+      "changePercent": 0.84,
+      "volume": 61200000.0,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "QQQ",
+    "name": "Invesco QQQ Trust",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 528.1,
+      "change": 7.08,
+      "changePercent": 1.36,
+      "volume": 38400000.0,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "DIA",
+    "name": "SPDR Dow Jones Industrial Avg ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 441.05,
+      "change": 0.92,
+      "changePercent": 0.21,
+      "volume": 3100000.0,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "IWM",
+    "name": "iShares Russell 2000 ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true,
+    "sample": {
+      "price": 228.4,
+      "change": -0.73,
+      "changePercent": -0.32,
+      "volume": 27900000.0,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "GME",
+    "name": "GameStop Corp.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": false,
+    "sample": {
+      "price": 24.1,
+      "change": null,
+      "changePercent": null,
+      "volume": null,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "BRK.A",
+    "name": "Berkshire Hathaway Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": false,
+    "marginable": false,
+    "sample": {
+      "price": 702310.0,
+      "change": null,
+      "changePercent": null,
+      "volume": null,
+      "marketCap": null
+    }
+  },
+  {
+    "symbol": "AAL",
+    "name": "American Airlines Group Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ABBV",
+    "name": "AbbVie Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ABNB",
+    "name": "Airbnb, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ABT",
+    "name": "Abbott Laboratories",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ACN",
+    "name": "Accenture plc",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "ADBE",
+    "name": "Adobe Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ADI",
+    "name": "Analog Devices, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ADP",
+    "name": "Automatic Data Processing, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ADSK",
+    "name": "Autodesk, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "AEP",
+    "name": "American Electric Power Company, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "AFRM",
+    "name": "Affirm Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "AIG",
+    "name": "American International Group, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ALGN",
+    "name": "Align Technology, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ALL",
+    "name": "The Allstate Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "AMAT",
+    "name": "Applied Materials, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "AMC",
+    "name": "AMC Entertainment Holdings, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "AMGN",
+    "name": "Amgen Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "AMT",
+    "name": "American Tower Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ANET",
+    "name": "Arista Networks, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ANSS",
+    "name": "ANSYS, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "APD",
+    "name": "Air Products and Chemicals, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ARKK",
+    "name": "ARK Innovation ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ARM",
+    "name": "Arm Holdings plc",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "ASML",
+    "name": "ASML Holding N.V.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "AXP",
+    "name": "American Express Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "AZN",
+    "name": "AstraZeneca PLC",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BA",
+    "name": "The Boeing Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BABA",
+    "name": "Alibaba Group Holding Limited",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BAC",
+    "name": "Bank of America Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BBY",
+    "name": "Best Buy Co., Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BDX",
+    "name": "Becton, Dickinson and Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BIDU",
+    "name": "Baidu, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BIIB",
+    "name": "Biogen Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "BK",
+    "name": "The Bank of New York Mellon Corporation",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BKNG",
+    "name": "Booking Holdings Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "BLK",
+    "name": "BlackRock, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BMY",
+    "name": "Bristol-Myers Squibb Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BRK.B",
+    "name": "Berkshire Hathaway Inc. Class B",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "BSX",
+    "name": "Boston Scientific Corporation",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "BX",
+    "name": "Blackstone Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "C",
+    "name": "Citigroup Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CAT",
+    "name": "Caterpillar Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CB",
+    "name": "Chubb Limited",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CCEP",
+    "name": "Coca-Cola Europacific Partners PLC",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CCL",
+    "name": "Carnival Corporation & plc",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CDNS",
+    "name": "Cadence Design Systems, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CEG",
+    "name": "Constellation Energy Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CHTR",
+    "name": "Charter Communications, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CHWY",
+    "name": "Chewy, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CI",
+    "name": "The Cigna Group",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CL",
+    "name": "Colgate-Palmolive Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CMCSA",
+    "name": "Comcast Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CMG",
+    "name": "Chipotle Mexican Grill, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "COF",
+    "name": "Capital One Financial Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "COIN",
+    "name": "Coinbase Global, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "COP",
+    "name": "ConocoPhillips",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "COST",
+    "name": "Costco Wholesale Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CPRT",
+    "name": "Copart, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CRM",
+    "name": "Salesforce, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CRWD",
+    "name": "CrowdStrike Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CSCO",
+    "name": "Cisco Systems, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CSX",
+    "name": "CSX Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": false,
+    "marginable": false
+  },
+  {
+    "symbol": "CTAS",
+    "name": "Cintas Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "CTSH",
+    "name": "Cognizant Technology Solutions Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CVS",
+    "name": "CVS Health Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "CVX",
+    "name": "Chevron Corporation",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "D",
+    "name": "Dominion Energy, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DAL",
+    "name": "Delta Air Lines, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DDOG",
+    "name": "Datadog, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DE",
+    "name": "Deere & Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DELL",
+    "name": "Dell Technologies Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "DHR",
+    "name": "Danaher Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DIS",
+    "name": "The Walt Disney Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DKNG",
+    "name": "DraftKings Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DLTR",
+    "name": "Dollar Tree, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DOCU",
+    "name": "DocuSign, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "DUK",
+    "name": "Duke Energy Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "DXCM",
+    "name": "DexCom, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EA",
+    "name": "Electronic Arts Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EBAY",
+    "name": "eBay Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "ECL",
+    "name": "Ecolab Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EEM",
+    "name": "iShares MSCI Emerging Markets ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EFA",
+    "name": "iShares MSCI EAFE ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EL",
+    "name": "The Estee Lauder Companies Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ELV",
+    "name": "Elevance Health, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EMR",
+    "name": "Emerson Electric Co.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ENPH",
+    "name": "Enphase Energy, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EOG",
+    "name": "EOG Resources, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "ETN",
+    "name": "Eaton Corporation plc",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "EXC",
+    "name": "Exelon Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "EXPE",
+    "name": "Expedia Group, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "F",
+    "name": "Ford Motor Company",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "FANG",
+    "name": "Diamondback Energy, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "FAST",
+    "name": "Fastenal Company",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "FCX",
+    "name": "Freeport-McMoRan Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "FDX",
+    "name": "FedEx Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "FITB",
+    "name": "Fifth Third Bancorp",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "FTNT",
+    "name": "Fortinet, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GD",
+    "name": "General Dynamics Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GE",
+    "name": "GE Aerospace",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GEHC",
+    "name": "GE HealthCare Technologies Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "GILD",
+    "name": "Gilead Sciences, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GIS",
+    "name": "General Mills, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GLD",
+    "name": "SPDR Gold Shares",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "GM",
+    "name": "General Motors Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GOOG",
+    "name": "Alphabet Inc. Class C",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "GS",
+    "name": "The Goldman Sachs Group, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HBAN",
+    "name": "Huntington Bancshares Incorporated",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HCA",
+    "name": "HCA Healthcare, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HD",
+    "name": "The Home Depot, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HON",
+    "name": "Honeywell International Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HOOD",
+    "name": "Robinhood Markets, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HPQ",
+    "name": "HP Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "HSY",
+    "name": "The Hershey Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "HYG",
+    "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "IBM",
+    "name": "International Business Machines Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ICE",
+    "name": "Intercontinental Exchange, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "IDXX",
+    "name": "IDEXX Laboratories, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "IJH",
+    "name": "iShares Core S&P Mid-Cap ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "IJR",
+    "name": "iShares Core S&P Small-Cap ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ILMN",
+    "name": "Illumina, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "INTC",
+    "name": "Intel Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "INTU",
+    "name": "Intuit Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ISRG",
+    "name": "Intuitive Surgical, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ITW",
+    "name": "Illinois Tool Works Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "IVV",
+    "name": "iShares Core S&P 500 ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "JD",
+    "name": "JD.com, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "JNJ",
+    "name": "Johnson & Johnson",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "KDP",
+    "name": "Keurig Dr Pepper Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "KHC",
+    "name": "The Kraft Heinz Company",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "KKR",
+    "name": "KKR & Co. Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "KLAC",
+    "name": "KLA Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "KMB",
+    "name": "Kimberly-Clark Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "KMI",
+    "name": "Kinder Morgan, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "KRE",
+    "name": "SPDR S&P Regional Banking ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "LCID",
+    "name": "Lucid Group, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "LLY",
+    "name": "Eli Lilly and Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "LMT",
+    "name": "Lockheed Martin Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "LOW",
+    "name": "Lowe's Companies, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "LQD",
+    "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "LRCX",
+    "name": "Lam Research Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "LULU",
+    "name": "Lululemon Athletica Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MA",
+    "name": "Mastercard Incorporated",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MAR",
+    "name": "Marriott International, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MARA",
+    "name": "MARA Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MCD",
+    "name": "McDonald's Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MCHP",
+    "name": "Microchip Technology Incorporated",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "MCK",
+    "name": "McKesson Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MCO",
+    "name": "Moody's Corporation",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MDLZ",
+    "name": "Mondelez International, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MDT",
+    "name": "Medtronic plc",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "MELI",
+    "name": "MercadoLibre, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "MET",
+    "name": "MetLife, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MMM",
+    "name": "3M Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": false
+  },
+  {
+    "symbol": "MNST",
+    "name": "Monster Beverage Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MO",
+    "name": "Altria Group, Inc.",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MPC",
+    "name": "Marathon Petroleum Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MRK",
+    "name": "Merck & Co., Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "MRNA",
+    "name": "Moderna, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MRVL",
+    "name": "Marvell Technology, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MS",
+    "name": "Morgan Stanley",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "MSTR",
+    "name": "MicroStrategy Incorporated",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "MU",
+    "name": "Micron Technology, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NEE",
+    "name": "NextEra Energy, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "NET",
+    "name": "Cloudflare, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NIO",
+    "name": "NIO Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NKE",
+    "name": "NIKE, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NOC",
+    "name": "Northrop Grumman Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NOW",
+    "name": "ServiceNow, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NU",
+    "name": "Nu Holdings Ltd.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "NXPI",
+    "name": "NXP Semiconductors N.V.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ODFL",
+    "name": "Old Dominion Freight Line, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "OKTA",
+    "name": "Okta, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "ON",
+    "name": "ON Semiconductor Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ORCL",
+    "name": "Oracle Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ORLY",
+    "name": "O'Reilly Automotive, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "OXY",
+    "name": "Occidental Petroleum Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PANW",
+    "name": "Palo Alto Networks, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PAYX",
+    "name": "Paychex, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": false,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "PCAR",
+    "name": "PACCAR Inc",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PDD",
+    "name": "PDD Holdings Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PEP",
+    "name": "PepsiCo, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PFE",
+    "name": "Pfizer Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PG",
+    "name": "The Procter & Gamble Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PGR",
+    "name": "The Progressive Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PINS",
+    "name": "Pinterest, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PLD",
+    "name": "Prologis, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PLTR",
+    "name": "Palantir Technologies Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PM",
+    "name": "Philip Morris International Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PNC",
+    "name": "The PNC Financial Services Group, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PSX",
+    "name": "Phillips 66",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "PYPL",
+    "name": "PayPal Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "QCOM",
+    "name": "QUALCOMM Incorporated",
+    "exchange": "NASDAQ",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "RBLX",
+    "name": "Roblox Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "REGN",
+    "name": "Regeneron Pharmaceuticals, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "RIOT",
+    "name": "Riot Platforms, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "RIVN",
+    "name": "Rivian Automotive, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ROKU",
+    "name": "Roku, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "ROP",
+    "name": "Roper Technologies, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ROST",
+    "name": "Ross Stores, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "RTX",
+    "name": "RTX Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SBUX",
+    "name": "Starbucks Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SCHD",
+    "name": "Schwab U.S. Dividend Equity ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "SCHW",
+    "name": "The Charles Schwab Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SHOP",
+    "name": "Shopify Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SHW",
+    "name": "The Sherwin-Williams Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SIRI",
+    "name": "Sirius XM Holdings Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SLB",
+    "name": "Schlumberger Limited",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SLV",
+    "name": "iShares Silver Trust",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SMCI",
+    "name": "Super Micro Computer, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SMH",
+    "name": "VanEck Semiconductor ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SNAP",
+    "name": "Snap Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "SNOW",
+    "name": "Snowflake Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "SNPS",
+    "name": "Synopsys, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SO",
+    "name": "The Southern Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SOFI",
+    "name": "SoFi Technologies, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SOXX",
+    "name": "iShares Semiconductor ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "SPGI",
+    "name": "S&P Global Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SPOT",
+    "name": "Spotify Technology S.A.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SQ",
+    "name": "Block, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "SYK",
+    "name": "Stryker Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "T",
+    "name": "AT&T Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TEAM",
+    "name": "Atlassian Corporation",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TGT",
+    "name": "Target Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TJX",
+    "name": "The TJX Companies, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "TLT",
+    "name": "iShares 20+ Year Treasury Bond ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "TM",
+    "name": "Toyota Motor Corporation",
+    "exchange": "NYSE",
+    "tradable": false,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TMO",
+    "name": "Thermo Fisher Scientific Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TMUS",
+    "name": "T-Mobile US, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TSM",
+    "name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TTD",
+    "name": "The Trade Desk, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TTWO",
+    "name": "Take-Two Interactive Software, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "TXN",
+    "name": "Texas Instruments Incorporated",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "U",
+    "name": "Unity Software Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "UAL",
+    "name": "United Airlines Holdings, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "UBER",
+    "name": "Uber Technologies, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "UNH",
+    "name": "UnitedHealth Group Incorporated",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "UNP",
+    "name": "Union Pacific Corporation",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "UPS",
+    "name": "United Parcel Service, Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "USB",
+    "name": "U.S. Bancorp",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "USO",
+    "name": "United States Oil Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "V",
+    "name": "Visa Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VEA",
+    "name": "Vanguard FTSE Developed Markets ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VNQ",
+    "name": "Vanguard Real Estate ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VOO",
+    "name": "Vanguard S&P 500 ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VRSK",
+    "name": "Verisk Analytics, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "VRTX",
+    "name": "Vertex Pharmaceuticals Incorporated",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VTI",
+    "name": "Vanguard Total Stock Market ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VWO",
+    "name": "Vanguard FTSE Emerging Markets ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "VZ",
+    "name": "Verizon Communications Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "WBA",
+    "name": "Walgreens Boots Alliance, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "WBD",
+    "name": "Warner Bros. Discovery, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "WDAY",
+    "name": "Workday, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "WFC",
+    "name": "Wells Fargo & Company",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "WMT",
+    "name": "Walmart Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "XBI",
+    "name": "SPDR S&P Biotech ETF",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": false,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "XEL",
+    "name": "Xcel Energy Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "XLE",
+    "name": "Energy Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "XLF",
+    "name": "Financial Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "XLI",
+    "name": "Industrial Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "XLK",
+    "name": "Technology Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "XLP",
+    "name": "Consumer Staples Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "XLU",
+    "name": "Utilities Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "XLV",
+    "name": "Health Care Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": false,
+    "marginable": true
+  },
+  {
+    "symbol": "XLY",
+    "name": "Consumer Discretionary Select Sector SPDR Fund",
+    "exchange": "ARCA",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ZM",
+    "name": "Zoom Communications, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  },
+  {
+    "symbol": "ZS",
+    "name": "Zscaler, Inc.",
+    "exchange": "NASDAQ",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": false
+  },
+  {
+    "symbol": "ZTS",
+    "name": "Zoetis Inc.",
+    "exchange": "NYSE",
+    "tradable": true,
+    "fractionable": true,
+    "shortable": true,
+    "marginable": true
+  }
+]

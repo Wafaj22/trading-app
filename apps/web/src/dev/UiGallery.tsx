@@ -18,6 +18,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
 import { DomainGallery } from './DomainGallery';
 import { FeatureGallery } from './FeatureGallery';
+import { ScenarioPanelView } from './ScenarioPanelView';
 import { SharedGallery } from './SharedGallery';
 
 const buttonVariants = ['default', 'secondary', 'text', 'destructive', 'ghost'] as const;
@@ -36,6 +37,10 @@ export function UiGallery() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-8 bg-background p-5 font-sans text-fg-primary">
       <h1 className="text-heading font-bold">UI primitives</h1>
+
+      <Section title="ScenarioPanel (live mock)">
+        <ScenarioPanelView />
+      </Section>
 
       <Section title="Button">
         {buttonSizes.map((size) => (
