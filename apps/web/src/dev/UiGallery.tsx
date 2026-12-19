@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/drawer';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
+import { DomainGallery } from './DomainGallery';
 import { SharedGallery } from './SharedGallery';
 
 const buttonVariants = ['default', 'secondary', 'text', 'destructive', 'ghost'] as const;
@@ -106,6 +107,8 @@ export function UiGallery() {
       </Section>
 
       <SharedGallery />
+
+      <DomainGallery />
 
       <Toaster />
     </main>
