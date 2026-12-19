@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
@@ -17,11 +16,9 @@ import {
 } from '@/components/ui/drawer';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Toaster } from '@/components/ui/sonner';
-import { Switch } from '@/components/ui/switch';
 
 const buttonVariants = ['default', 'secondary', 'text', 'destructive', 'ghost'] as const;
 const buttonSizes = ['sm', 'default', 'lg'] as const;
-const badgeVariants = ['default', 'secondary', 'destructive', 'warning'] as const;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -33,7 +30,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function UiGallery() {
-  const [on, setOn] = useState(true);
   return (
     <main className="mx-auto flex max-w-md flex-col gap-8 bg-background p-5 font-sans text-fg-primary">
       <h1 className="text-heading font-bold">UI primitives</h1>
@@ -65,11 +61,8 @@ export function UiGallery() {
 
       <Section title="Badge">
         <div className="flex gap-2">
-          {badgeVariants.map((variant) => (
-            <Badge key={variant} variant={variant}>
-              {variant}
-            </Badge>
-          ))}
+          <Badge>NYSE</Badge>
+          <Badge>NASDAQ</Badge>
         </div>
       </Section>
 
@@ -80,13 +73,6 @@ export function UiGallery() {
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-3 w-1/3" />
           </div>
-        </div>
-      </Section>
-
-      <Section title="Switch">
-        <div className="flex items-center gap-4">
-          <Switch checked={on} onCheckedChange={setOn} aria-label="Demo switch" />
-          <Switch disabled aria-label="Disabled switch" />
         </div>
       </Section>
 
