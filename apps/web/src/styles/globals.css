@@ -365,6 +365,17 @@
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* Space under screen content for the floating tab bar (height + gaps + home indicator). */
+@utility pb-tab-bar {
+  padding-bottom: calc(--spacing(24) + env(safe-area-inset-bottom));
+}
+/* Splash loading bar: 72px above the bottom edge, plus the home indicator. */
+@utility bottom-splash-bar {
+  bottom: calc(--spacing(18) + env(safe-area-inset-bottom));
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
 
 /* Glass blur for fixed chrome only (tab bar, top bar, sheets, toasts). */
 @utility glass-blur-m {

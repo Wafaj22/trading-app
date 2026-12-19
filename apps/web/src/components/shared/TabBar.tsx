@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { DefaultLink, type LinkComponent } from './link';
 
 type TabBarItem = { key: string; label: string; href: string; icon: ReactNode };
 
@@ -8,11 +9,20 @@ type TabBarProps = {
   activeKey: string;
   onNavigate?: (item: TabBarItem, event: MouseEvent<HTMLAnchorElement>) => void;
   'aria-label': string;
+  /** Router link; defaults to `<a>`. */
+  linkComponent?: LinkComponent;
   className?: string;
 };
 
 /** Floating glass dock with a sliding pill. */
-export function TabBar({ items, activeKey, onNavigate, className, ...props }: TabBarProps) {
+export function TabBar({
+  items,
+  activeKey,
+  onNavigate,
+  linkComponent: Link = DefaultLink,
+  className,
+  ...props
+}: TabBarProps) {
   const index = Math.max(
     0,
     items.findIndex((i) => i.key === activeKey),
@@ -35,7 +45,7 @@ export function TabBar({ items, activeKey, onNavigate, className, ...props }: Ta
         {items.map((item) => {
           const active = item.key === activeKey;
           return (
-            <a
+            <Link
               key={item.key}
               href={item.href}
               aria-current={active ? 'page' : undefined}
@@ -47,7 +57,7 @@ export function TabBar({ items, activeKey, onNavigate, className, ...props }: Ta
             >
               <span aria-hidden="true">{item.icon}</span>
               {item.label}
-            </a>
+            </Link>
           );
         })}
       </div>

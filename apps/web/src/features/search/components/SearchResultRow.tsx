@@ -3,6 +3,7 @@ import { cva } from 'class-variance-authority';
 import { SymbolAvatar } from '@/components/domain/SymbolAvatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { DefaultLink, type LinkComponent } from '@/components/shared/link';
 import type { SearchResultVM } from '@/view-models';
 
 const toggleVariants = cva(
@@ -20,6 +21,8 @@ const toggleVariants = cva(
 type SearchResultRowProps = {
   result: SearchResultVM;
   href: string;
+  /** Router link; defaults to `<a>`. */
+  linkComponent?: LinkComponent;
   added: boolean;
   toggleDisabled?: boolean;
   onToggle: () => void;
@@ -30,6 +33,7 @@ type SearchResultRowProps = {
 export function SearchResultRow({
   result,
   href,
+  linkComponent: Link = DefaultLink,
   added,
   toggleDisabled,
   onToggle,
@@ -40,7 +44,7 @@ export function SearchResultRow({
       data-component="SearchResultRow"
       className={cn('flex min-h-18 items-center gap-3 border-b border-border', className)}
     >
-      <a
+      <Link
         href={href}
         className="flex min-w-0 flex-1 items-center gap-3 text-fg-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
@@ -61,7 +65,7 @@ export function SearchResultRow({
         >
           {result.priceText.text}
         </span>
-      </a>
+      </Link>
       <button
         type="button"
         data-component="SearchResultRow"

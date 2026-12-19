@@ -3,17 +3,18 @@ import { cn } from '@/lib/utils';
 
 type ScreenScaffoldProps = {
   topBar?: ReactNode;
-  tabBar?: ReactNode;
+  /** Leave room at the bottom for the tab bar (rendered by the layout, see TabBarDock). */
+  tabBarSpace?: boolean;
   /** Fixed overlays above content (banners, floating back button). */
   overlay?: ReactNode;
   children: ReactNode;
   className?: string;
 };
 
-/** Full-height screen: scrolling content, sticky top bar, floating tab bar. */
+/** Full-height screen: scrolling content and sticky top bar. */
 export function ScreenScaffold({
   topBar,
-  tabBar,
+  tabBarSpace,
   overlay,
   children,
   className,
@@ -22,16 +23,15 @@ export function ScreenScaffold({
     <div
       data-component="ScreenScaffold"
       className={cn(
-        'relative flex h-dvh flex-col overflow-hidden bg-surface text-fg-primary',
+        'relative flex h-dvh flex-col overflow-hidden bg-surface pt-safe text-fg-primary',
         className,
       )}
     >
-      <div className={cn('flex-1 overflow-y-auto', tabBar && 'pb-24')}>
+      <div className={cn('flex-1 overflow-y-auto', tabBarSpace && 'pb-tab-bar')}>
         {topBar}
         <main>{children}</main>
       </div>
       {overlay}
-      {tabBar && <div className="absolute inset-x-5 bottom-4 z-20 pb-safe">{tabBar}</div>}
     </div>
   );
 }

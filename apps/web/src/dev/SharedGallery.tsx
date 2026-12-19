@@ -28,6 +28,7 @@ import { SegmentedControl } from '@/components/shared/SegmentedControl';
 import { SkeletonPrice, SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { Spinner } from '@/components/shared/Spinner';
 import { StatusPill } from '@/components/shared/StatusPill';
+import { TabBarDock } from '@/components/shared/TabBarDock';
 import { TabBar, type TabBarItem } from '@/components/shared/TabBar';
 import { TextField } from '@/components/shared/TextField';
 import { Toast } from '@/components/shared/Toast';
@@ -344,16 +345,19 @@ export function SharedGallery() {
               </StatusPill>
             </TopBar>
           }
-          tabBar={
-            <TabBar
-              aria-label="Main"
-              items={tabs}
-              activeKey={tab}
-              onNavigate={(item, e) => {
-                e.preventDefault();
-                setTab(item.key);
-              }}
-            />
+          tabBarSpace
+          overlay={
+            <TabBarDock className="absolute">
+              <TabBar
+                aria-label="Main"
+                items={tabs}
+                activeKey={tab}
+                onNavigate={(item, e) => {
+                  e.preventDefault();
+                  setTab(item.key);
+                }}
+              />
+            </TabBarDock>
           }
         >
           <SectionHeader title="All stocks" />

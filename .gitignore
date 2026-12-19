@@ -8,3 +8,20 @@ dist/
 CLAUDE.md
 .claude/
 docs/ui/
+# Capacitor native build outputs
+apps/web/ios/App/Pods/
+apps/web/ios/App/build/
+apps/web/ios/DerivedData/
+apps/web/ios/App/App/public/
+apps/web/ios/App/App/capacitor.config.json
+apps/web/ios/App/App/config.xml
+apps/web/android/.gradle/
+apps/web/android/build/
+apps/web/android/app/build/
+apps/web/android/capacitor-cordova-android-plugins/
+apps/web/android/app/src/main/assets/public/
+apps/web/android/app/src/main/assets/capacitor.config.json
+apps/web/android/app/src/main/assets/capacitor.plugins.json
+apps/web/android/local.properties
+*.xcuserstate
+xcuserdata/

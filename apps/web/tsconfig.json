@@ -11,5 +11,5 @@
       "@trading/shared-domain": ["packages/shared-domain/src/index.ts"]
     }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "vite.config.ts", "capacitor.config.ts"]
 }

@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
+import { DefaultLink, type LinkComponent } from '@/components/shared/link';
 import { Badge } from '@/components/ui/badge';
 import type { StockRowVM } from '@/view-models';
 import { PriceChangeChip } from './PriceChangeChip';
@@ -18,6 +19,8 @@ type StockRowProps = {
   row: StockRowVM;
   /** Link to the stock detail. */
   href: string;
+  /** Router link; defaults to `<a>`. */
+  linkComponent?: LinkComponent;
   starred: boolean;
   starDisabled?: boolean;
   onToggleStar: () => void;
@@ -30,6 +33,7 @@ type StockRowProps = {
 export function StockRow({
   row,
   href,
+  linkComponent: Link = DefaultLink,
   starred,
   starDisabled,
   onToggleStar,
@@ -45,7 +49,7 @@ export function StockRow({
         className,
       )}
     >
-      <a
+      <Link
         href={href}
         aria-label={row.priceLabel}
         className="flex min-w-0 flex-1 items-center gap-3 text-fg-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -88,7 +92,7 @@ export function StockRow({
             {row.changeAbsText.text}
           </div>
         </div>
-      </a>
+      </Link>
       <StarButton
         on={starred}
         name={row.name}

@@ -3,3 +3,5 @@ pnpm-lock.yaml
 CLAUDE.md
 .claude
 docs
+apps/web/ios
+apps/web/android

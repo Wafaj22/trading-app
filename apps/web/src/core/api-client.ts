@@ -54,6 +54,7 @@ export async function apiRequest<K extends ApiEndpoint>(
   const path = endpoint.path.replace(/:(\w+)/g, (_, key: string) =>
     encodeURIComponent(opts.params?.[key] ?? ''),
   );
+  await preferences.ready();
   const deviceId = preferences.get('deviceId');
   const res = await getTransport().http.request({
     method: endpoint.method,

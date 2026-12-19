@@ -1,11 +1,15 @@
+import { App } from '@capacitor/app';
+import { Network } from '@capacitor/network';
 import { usePriceStore } from '@/stores/price-store';
 import { apiRequest } from './api-client';
 import { deviceNameFromUserAgent } from './device-name';
+import { isNative } from './native';
 import { preferences } from './preferences';
 import { wsClient } from './ws-client';
 
 /** Registers this device once and keeps its ID in preferences. */
 export async function ensureDeviceId(): Promise<string | null> {
+  await preferences.ready();
   const existing = preferences.get('deviceId');
   if (existing) return existing;
   try {
@@ -19,13 +23,14 @@ export async function ensureDeviceId(): Promise<string | null> {
   }
 }
 
-/**
- * Starts the app: device ID, socket, online and visibility listeners.
- * `onResume` runs when the app comes back (visible or online), e.g. to refetch queries.
- */
 /** The socket closes only if the app stays hidden this long. */
 const HIDDEN_GRACE_MS = 10_000;
 
+/**
+ * Starts the app: device ID, socket, online and visibility listeners.
+ * `onResume` runs when the app comes back (visible or online), e.g. to refetch queries.
+ * Native: Capacitor Network and App state; web: window and document events.
+ */
 export function startLifecycle({ onResume }: { onResume?: () => void } = {}): () => void {
   const store = usePriceStore.getState;
   void ensureDeviceId();
@@ -42,8 +47,8 @@ export function startLifecycle({ onResume }: { onResume?: () => void } = {}): ()
     if (hiddenTimer) clearTimeout(hiddenTimer);
     hiddenTimer = null;
   };
-  const handleVisibility = () => {
-    if (document.visibilityState === 'hidden') {
+  const handleActive = (active: boolean) => {
+    if (!active) {
       clearHiddenTimer();
       hiddenTimer = setTimeout(() => {
         hiddenTimer = null;
@@ -56,6 +61,24 @@ export function startLifecycle({ onResume }: { onResume?: () => void } = {}): ()
     }
   };
 
+  if (isNative) {
+    const listeners = [
+      Network.addListener('networkStatusChange', ({ connected }) =>
+        connected ? handleOnline() : handleOffline(),
+      ),
+      App.addListener('appStateChange', ({ isActive }) => handleActive(isActive)),
+    ];
+    void Network.getStatus()
+      .then(({ connected }) => store().setOnline(connected))
+      .catch(() => undefined);
+    return () => {
+      listeners.forEach((l) => void l.then((h) => h.remove()));
+      clearHiddenTimer();
+      wsClient.stop();
+    };
+  }
+
+  const handleVisibility = () => handleActive(document.visibilityState !== 'hidden');
   window.addEventListener('online', handleOnline);
   window.addEventListener('offline', handleOffline);
   document.addEventListener('visibilitychange', handleVisibility);
