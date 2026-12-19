@@ -16,13 +16,6 @@ export function formatPrice(v: Maybe<number>): string {
   return fixed(v, priceDecimals(v));
 }
 
-/** "$328.73"; negative values as "−$1.20". */
-export function formatUsd(v: Maybe<number>): string {
-  if (!isPresent(v)) return MISSING;
-  const text = `$${fixed(Math.abs(v), priceDecimals(v))}`;
-  return v < 0 ? `${MINUS}${text}` : text;
-}
-
 /**
  * Signed price change: "+2.16", "−13.35", "0.00". Decimals follow the stock's
  * price (`reference`), so a $0.40 stock shows "+0.0123"; 2 when unknown.

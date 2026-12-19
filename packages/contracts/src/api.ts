@@ -20,11 +20,9 @@ type Endpoint = {
   path: string;
   query?: z.ZodType;
   body?: z.ZodType;
-  response: z.ZodType | null;
+  response: z.ZodType;
   errors: Record<number, string>;
 };
-
-const NoContent = null;
 
 export const api = {
   listStocks: {
@@ -94,13 +92,13 @@ export const api = {
     method: 'POST',
     path: '/api/devices/link',
     body: LinkDeviceRequest,
-    response: NoContent,
+    response: DevicesResponse,
     errors: { 400: 'OWN_DEVICE_ID', 404: 'DEVICE_NOT_FOUND' },
   },
   unlinkDevice: {
     method: 'DELETE',
     path: '/api/devices/:deviceId',
-    response: NoContent,
+    response: DevicesResponse,
     errors: { 404: 'DEVICE_NOT_FOUND' },
   },
 } as const satisfies Record<string, Endpoint>;

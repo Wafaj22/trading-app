@@ -6,7 +6,6 @@ import {
   formatPrice,
   formatSignedPercent,
   formatSignedPrice,
-  formatUsd,
   priceDecimals,
 } from './numbers';
 
@@ -19,8 +18,6 @@ describe('price formatters', () => {
     expect(formatPrice(328.73)).toBe('328.73');
     expect(formatPrice(1204.1)).toBe('1,204.10');
     expect(formatPrice(0.51234)).toBe('0.5123');
-    expect(formatUsd(60.48)).toBe('$60.48');
-    expect(formatUsd(-1.2)).toBe('−$1.20');
   });
   it('signs changes with + and −', () => {
     expect(formatSignedPrice(2.16)).toBe('+2.16');
@@ -48,7 +45,6 @@ describe('price formatters', () => {
   it('returns — for missing values', () => {
     for (const f of [
       formatPrice,
-      formatUsd,
       formatSignedPrice,
       formatSignedPercent,
       formatPercent,
