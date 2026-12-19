@@ -2,7 +2,12 @@ import { useId, type FormEvent } from 'react';
 import { InlineMessage } from '@/components/shared/InlineMessage';
 import { TextField } from '@/components/shared/TextField';
 import { Button } from '@/components/ui/button';
-import type { LinkDeviceError } from '@/view-models';
+import {
+  DEVICE_ID_LENGTH,
+  isDeviceIdComplete,
+  maskDeviceId,
+  type LinkDeviceError,
+} from '@/view-models';
 
 type LinkDeviceFormProps = {
   value: string;
@@ -27,7 +32,7 @@ export function LinkDeviceForm({
   const errorId = `${id}-error`;
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    onSubmit();
+    if (!pending && isDeviceIdComplete(value)) onSubmit();
   };
   return (
     <form
@@ -55,13 +60,22 @@ export function LinkDeviceForm({
             autoComplete="off"
             spellCheck={false}
             value={value}
-            onChange={(e) => onValueChange(e.target.value)}
+            maxLength={DEVICE_ID_LENGTH}
+            onChange={(e) => onValueChange(maskDeviceId(e.target.value))}
+            onPaste={(e) => {
+              e.preventDefault();
+              onValueChange(maskDeviceId(e.clipboardData.getData('text')));
+            }}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
             className="w-full uppercase tabular-nums"
           />
         </div>
-        <Button type="submit" disabled={pending} className="h-12 px-5">
+        <Button
+          type="submit"
+          disabled={pending || !isDeviceIdComplete(value)}
+          className="h-12 px-5"
+        >
           Link
         </Button>
       </div>
