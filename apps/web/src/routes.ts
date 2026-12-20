@@ -8,7 +8,6 @@ export const routes = {
   profile: '/profile',
   stock: (symbol: string, range?: TimeRange) =>
     `/stocks/${encodeURIComponent(symbol)}${range ? `?range=${range}` : ''}`,
-  devUi: '/dev/ui',
 } as const;
 
 export type TabKey = 'stocks' | 'watchlist' | 'profile';
