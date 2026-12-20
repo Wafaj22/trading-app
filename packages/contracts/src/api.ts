@@ -21,7 +21,8 @@ type Endpoint = {
   query?: z.ZodType;
   body?: z.ZodType;
   response: z.ZodType;
-  errors: Record<number, string>;
+  /** Error code(s) per HTTP status. */
+  errors: Record<number, string | readonly string[]>;
 };
 
 export const api = {
@@ -30,32 +31,32 @@ export const api = {
     path: '/api/stocks',
     query: StockQuery,
     response: StockPage,
-    errors: { 400: 'INVALID_QUERY' },
+    errors: { 400: 'INVALID_QUERY', 502: 'UPSTREAM_ERROR' },
   },
   getStock: {
     method: 'GET',
     path: '/api/stocks/:symbol',
     response: StockDetails,
-    errors: { 404: 'NOT_FOUND' },
+    errors: { 404: 'NOT_FOUND', 502: 'UPSTREAM_ERROR' },
   },
   getStockMetrics: {
     method: 'GET',
     path: '/api/stocks/:symbol/metrics',
     response: StockMetrics,
-    errors: { 404: 'NOT_FOUND' },
+    errors: { 404: 'NOT_FOUND', 502: 'UPSTREAM_ERROR' },
   },
   getStockHistory: {
     method: 'GET',
     path: '/api/stocks/:symbol/history',
     query: z.object({ range: TimeRange }),
     response: HistoryResponse,
-    errors: { 400: 'INVALID_RANGE', 404: 'NOT_FOUND' },
+    errors: { 400: 'INVALID_RANGE', 404: 'NOT_FOUND', 502: 'UPSTREAM_ERROR' },
   },
   getMarketStatus: {
     method: 'GET',
     path: '/api/market/status',
     response: MarketStatus,
-    errors: {},
+    errors: { 502: 'UPSTREAM_ERROR' },
   },
   getWatchlist: {
     method: 'GET',
@@ -67,13 +68,13 @@ export const api = {
     method: 'PUT',
     path: '/api/watchlist/items/:symbol',
     response: WatchlistResponse,
-    errors: { 404: 'NOT_FOUND' },
+    errors: { 400: 'INVALID_BODY', 404: 'NOT_FOUND' },
   },
   removeWatchlistItem: {
     method: 'DELETE',
     path: '/api/watchlist/items/:symbol',
     response: WatchlistResponse,
-    errors: {},
+    errors: { 400: 'INVALID_BODY' },
   },
   registerDevice: {
     method: 'POST',
@@ -86,20 +87,24 @@ export const api = {
     method: 'GET',
     path: '/api/devices',
     response: DevicesResponse,
-    errors: {},
+    errors: { 400: 'INVALID_BODY' },
   },
   linkDevice: {
     method: 'POST',
     path: '/api/devices/link',
     body: LinkDeviceRequest,
     response: DevicesResponse,
-    errors: { 400: 'OWN_DEVICE_ID', 404: 'DEVICE_NOT_FOUND' },
+    errors: {
+      400: ['INVALID_BODY', 'OWN_DEVICE_ID'],
+      404: 'DEVICE_NOT_FOUND',
+      429: 'TOO_MANY_ATTEMPTS',
+    },
   },
   unlinkDevice: {
     method: 'DELETE',
     path: '/api/devices/:deviceId',
     response: DevicesResponse,
-    errors: { 404: 'DEVICE_NOT_FOUND' },
+    errors: { 400: 'INVALID_BODY', 404: 'DEVICE_NOT_FOUND' },
   },
 } as const satisfies Record<string, Endpoint>;
 
