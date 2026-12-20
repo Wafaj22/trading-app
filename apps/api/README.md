@@ -1,6 +1,6 @@
 # Trading API (`apps/api`)
 
-REST and WebSocket backend for the trading app, built to `packages/contracts`. Node + TypeScript, Fastify, SQLite. 
+REST and WebSocket backend for the trading app, built to `packages/contracts`. Node + TypeScript, Fastify, SQLite.
 
 Market data comes from the free plans of Alpaca (prices, charts, live trades) and Finnhub (key stats). Design and decisions: `docs/api/BACKEND.md`.
 
