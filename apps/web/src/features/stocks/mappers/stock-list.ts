@@ -11,7 +11,7 @@ export type StockListExchange = (typeof STOCK_LIST_EXCHANGES)[number]['value'];
 export const STOCK_LIST_COPY = {
   title: 'Stocks',
   sectionTitle: 'All stocks',
-  sectionMeta: 'Active · tradable',
+  sectionMeta: 'Source: IEX',
   listLabel: 'Stocks',
   loadingLabel: 'Loading stocks',
   loadingMore: 'Loading more…',
