@@ -66,7 +66,7 @@ export function SearchSheetLayout({
   children,
 }: SearchSheetLayoutProps) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col px-5 pb-5">
+    <div className="flex min-h-0 flex-1 flex-col px-5 pt-4 pb-5">
       <TextField
         variant="search"
         aria-label={copy.fieldLabel}
