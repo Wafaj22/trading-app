@@ -386,6 +386,13 @@
   --toast-offset-top: calc(var(--spacing) * 4 + env(safe-area-inset-top));
   --toast-offset-x: calc(var(--spacing) * 5);
 }
+/* Screen height minus the on-screen keyboard (set by core/native in the native app). */
+:root {
+  --keyboard-height: 0px;
+}
+@utility h-screen-kb {
+  height: calc(100dvh - var(--keyboard-height));
+}
 @utility pt-safe {
   padding-top: env(safe-area-inset-top);
 }

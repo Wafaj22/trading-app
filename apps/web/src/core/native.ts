@@ -18,6 +18,26 @@ export async function setupNativeChrome(): Promise<void> {
   } catch {
     // Plugin missing on this platform; keep the defaults.
   }
+  setupKeyboardAvoidance();
+}
+
+/**
+ * The web view does not resize for the keyboard (resize: none), so screens shrink by
+ * `--keyboard-height` (see `h-screen-kb` in globals.css) and the focused field is scrolled into view.
+ */
+function setupKeyboardAvoidance(): void {
+  const root = document.documentElement;
+  void Keyboard.addListener('keyboardWillShow', ({ keyboardHeight }) =>
+    root.style.setProperty('--keyboard-height', `${keyboardHeight}px`),
+  );
+  void Keyboard.addListener('keyboardDidShow', () => {
+    const el = document.activeElement;
+    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  void Keyboard.addListener('keyboardWillHide', () =>
+    root.style.setProperty('--keyboard-height', '0px'),
+  );
 }
 
 const BROWSERS: [RegExp, string][] = [

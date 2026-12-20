@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
   appName: 'Atlas',
   webDir: 'dist',
   plugins: {
-    Keyboard: { resize: KeyboardResize.Native, resizeOnFullScreen: true },
+    Keyboard: { resize: KeyboardResize.None },
   },
 };
 

@@ -26,7 +26,7 @@ export function ScreenScaffold({
     <div
       data-component="ScreenScaffold"
       className={cn(
-        'relative flex h-dvh flex-col overflow-hidden bg-surface pt-safe text-fg-primary',
+        'relative flex h-screen-kb flex-col overflow-hidden bg-surface pt-safe text-fg-primary',
         className,
       )}
     >
