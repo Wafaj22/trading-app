@@ -5,7 +5,7 @@ import { getTransport, type SocketConnection } from './transport';
 const BASE_DELAY_MS = 1_000;
 const MAX_DELAY_MS = 30_000;
 
-export type Subscription = { detail: string | null; visible: string[] };
+type Subscription = { detail: string | null; visible: string[] };
 
 /** The app's single price socket: reconnects with backoff and re-sends the subscription. */
 class WsClient {

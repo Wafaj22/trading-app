@@ -1,4 +1,4 @@
-export type DataSource = 'mock' | 'api';
+type DataSource = 'mock' | 'api';
 
 /** `VITE_DATA_SOURCE` (default `mock`), `VITE_API_URL`, `VITE_WS_URL`. */
 export const env = {

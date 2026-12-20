@@ -10,9 +10,9 @@ export type HttpRequest = {
 };
 export type HttpResponse = { status: number; body: unknown };
 
-export type HttpTransport = { request(req: HttpRequest): Promise<HttpResponse> };
+type HttpTransport = { request(req: HttpRequest): Promise<HttpResponse> };
 
-export type SocketHandlers = {
+type SocketHandlers = {
   onOpen(): void;
   onMessage(data: unknown): void;
   onClose(): void;
@@ -84,16 +84,11 @@ const lazyMockTransport: Transport = {
   },
 };
 
-let current: Transport =
+const current: Transport =
   env.dataSource === 'api'
     ? { http: fetchTransport, socket: browserSocketTransport }
     : lazyMockTransport;
 
 export function getTransport(): Transport {
   return current;
-}
-
-/** Swap the transport (mock source, tests). */
-export function setTransport(transport: Transport): void {
-  current = transport;
 }

@@ -3,7 +3,7 @@ import type { MarketPhase } from '@trading/contracts';
 /** Endpoints a scenario can make fail with a 500. */
 export type FailingEndpoint = 'listStocks' | 'getStock' | 'getStockMetrics' | 'getStockHistory';
 
-export type Scenario = {
+type Scenario = {
   phase: MarketPhase;
   /** Upstream price feed connected (socket `upstream` message). */
   upstream: boolean;

@@ -9,7 +9,7 @@ import {
   type ScenarioId,
 } from '@/mocks';
 
-export type ScenarioOption = { id: ScenarioId; label: string };
+type ScenarioOption = { id: ScenarioId; label: string };
 
 const OPTIONS: ScenarioOption[] = SCENARIO_PRESETS.map(({ id, label }) => ({ id, label }));
 

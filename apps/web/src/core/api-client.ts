@@ -19,7 +19,7 @@ type Options<K extends ApiEndpoint> = (PathParams<Endpoints[K]['path']> extends 
   (Endpoints[K] extends { query: infer Q extends z.ZodType } ? { query?: z.input<Q> } : unknown) &
   (Endpoints[K] extends { body: infer B extends z.ZodType } ? { body: z.input<B> } : unknown);
 
-export type ApiResponse<K extends ApiEndpoint> = z.infer<Endpoints[K]['response']>;
+type ApiResponse<K extends ApiEndpoint> = z.infer<Endpoints[K]['response']>;
 
 export class ApiClientError extends Error {
   constructor(
