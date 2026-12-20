@@ -1,8 +1,7 @@
 import { api, ApiError, DEVICE_ID_HEADER, type ApiEndpoint } from '@trading/contracts';
 import type { z } from 'zod';
-import { deviceNameFromUserAgent, nativeDeviceName } from './device-name';
 import { env } from './env';
-import { isNative, platform } from './native';
+import { deviceNameFromUserAgent, isNative, nativeDeviceName, platform } from './native';
 import { preferences } from './preferences';
 import { getTransport } from './transport';
 
