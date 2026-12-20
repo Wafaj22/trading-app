@@ -1,4 +1,3 @@
-import { App, type BackButtonListenerEvent } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
 import { StatusBar, Style } from '@capacitor/status-bar';
@@ -19,18 +18,6 @@ export async function setupNativeChrome(): Promise<void> {
   } catch {
     // Plugin missing on this platform; keep the defaults.
   }
-}
-
-/** Android hardware back button; returns a cleanup. */
-export function onBackButton(handler: (event: BackButtonListenerEvent) => void): () => void {
-  if (!isNative) return () => undefined;
-  const listener = App.addListener('backButton', handler);
-  return () => void listener.then((l) => l.remove());
-}
-
-/** Sends the app to the background (Android). */
-export function minimizeApp(): void {
-  void App.minimizeApp().catch(() => undefined);
 }
 
 const BROWSERS: [RegExp, string][] = [

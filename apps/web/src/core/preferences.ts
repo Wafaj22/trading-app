@@ -8,36 +8,16 @@ import { Preferences } from '@capacitor/preferences';
 type PreferenceKey = 'deviceId' | 'mockDeviceId';
 
 const KEYS: readonly PreferenceKey[] = ['deviceId', 'mockDeviceId'];
-/** Key prefix used before Capacitor Preferences (plain localStorage). */
-const LEGACY_PREFIX = 'trading:';
 
 const cache = new Map<PreferenceKey, string>();
 let loading: Promise<void> | null = null;
-
-function readLegacy(key: PreferenceKey): string | null {
-  try {
-    const value = localStorage.getItem(LEGACY_PREFIX + key);
-    if (value !== null) localStorage.removeItem(LEGACY_PREFIX + key);
-    return value;
-  } catch {
-    return null;
-  }
-}
 
 async function load(): Promise<void> {
   await Promise.all(
     KEYS.map(async (key) => {
       try {
         const { value } = await Preferences.get({ key });
-        if (value !== null) {
-          cache.set(key, value);
-          return;
-        }
-        const legacy = readLegacy(key);
-        if (legacy !== null) {
-          cache.set(key, legacy);
-          await Preferences.set({ key, value: legacy });
-        }
+        if (value !== null) cache.set(key, value);
       } catch {
         // Storage unavailable; keep going without persistence.
       }

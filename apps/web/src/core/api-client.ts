@@ -64,18 +64,10 @@ export function ensureDeviceId(): Promise<string | null> {
 
 /** Mock and real API devices are kept apart, so a mock ID never reaches the real API. */
 const ID_KEY = env.dataSource === 'mock' ? 'mockDeviceId' : 'deviceId';
-/** The mock's first device ID; builds before this split saved it under `deviceId`. */
-const LEGACY_MOCK_ID = '7F3K-92QD';
-
-/** The saved ID for this data source; a mock ID left in API mode counts as none. */
-function savedDeviceId(): string | null {
-  const id = preferences.get(ID_KEY);
-  return ID_KEY === 'deviceId' && id === LEGACY_MOCK_ID ? null : id;
-}
 
 async function registerOnce(): Promise<string | null> {
   await preferences.ready();
-  const existing = savedDeviceId();
+  const existing = preferences.get(ID_KEY);
   if (existing) return existing;
   try {
     const { deviceId } = await send('registerDevice', {
@@ -120,7 +112,7 @@ async function send<K extends ApiEndpoint>(name: K, options?: Options<K>): Promi
     encodeURIComponent(opts.params?.[key] ?? ''),
   );
   await preferences.ready();
-  const deviceId = name === 'registerDevice' ? null : savedDeviceId();
+  const deviceId = name === 'registerDevice' ? null : preferences.get(ID_KEY);
   const res = await getTransport().http.request({
     method: endpoint.method,
     path,
