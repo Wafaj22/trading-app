@@ -4,7 +4,7 @@
     "baseUrl": "../..",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "types": ["vite/client", "vitest/globals"],
     "paths": {
       "@/*": ["apps/web/src/*"],
       "@trading/contracts": ["packages/contracts/src/index.ts"]
