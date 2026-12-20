@@ -59,8 +59,8 @@ const browserSocketTransport: SocketTransport = {
 };
 
 /** Mock source, loaded on first use so `api` builds leave `mocks/` out of the main chunk. */
-let mockModule: Promise<typeof import('@/mocks')> | null = null;
-const loadMocks = () => (mockModule ??= import('@/mocks'));
+let mockModule: Promise<typeof import('@/_mocks')> | null = null;
+const loadMocks = () => (mockModule ??= import('@/_mocks'));
 
 const lazyMockTransport: Transport = {
   http: { request: async (req) => (await loadMocks()).mockTransport.http.request(req) },

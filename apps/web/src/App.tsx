@@ -5,7 +5,11 @@ import { router } from './router';
 
 // Dev-only mock scenario overlay; dropped from production builds.
 const ScenarioOverlay = import.meta.env.DEV
-  ? lazy(() => import('./dev/ScenarioOverlay').then((m) => ({ default: m.ScenarioOverlay })))
+  ? lazy(() =>
+      import('./_mocks/scenario-panel/ScenarioOverlay').then((m) => ({
+        default: m.ScenarioOverlay,
+      })),
+    )
   : null;
 
 export function App() {

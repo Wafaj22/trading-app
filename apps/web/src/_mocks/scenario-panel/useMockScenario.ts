@@ -7,7 +7,7 @@ import {
   setScenario,
   subscribeScenario,
   type ScenarioId,
-} from '@/mocks';
+} from '@/_mocks';
 
 type ScenarioOption = { id: ScenarioId; label: string };
 

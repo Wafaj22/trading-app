@@ -5,8 +5,6 @@ import type { Device } from '@trading/contracts';
  * each device points at one watchlist; linked devices point at the same one.
  */
 const KEY = 'trading:mock:state:v2';
-/** Keys from the previous shape (one global watchlist plus a `linked` list). */
-const LEGACY_KEYS = ['trading:mock:watchlist', 'trading:mock:devices'];
 
 /** IDs from the Profile artboard; "this device" is the first one registered. */
 export const DESIGN_DEVICE_ID = '7F3K-92QD';
@@ -69,5 +67,5 @@ function write(state: MockState): void {
 export const mockStorage = {
   getState: read,
   setState: write,
-  reset: () => [KEY, ...LEGACY_KEYS].forEach((k) => localStorage.removeItem(k)),
+  reset: () => localStorage.removeItem(KEY),
 };
