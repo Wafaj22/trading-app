@@ -51,11 +51,10 @@ export function StockListLayout<T extends string>({
       scrollRef={scrollRef}
       topBar={
         <TopBar
-          align="start"
           title={
-            <h1 className="flex items-center gap-2 text-heading font-bold">
+            <h1>
               <Logo />
-              <span>{title}</span>
+              <span className="sr-only">{title}</span>
             </h1>
           }
           trailing={

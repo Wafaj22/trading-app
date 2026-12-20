@@ -16,7 +16,6 @@ export function ProfileLayout({ title, children }: ProfileLayoutProps) {
       tabBarSpace
       topBar={
         <TopBar
-          align="center"
           title={
             <h1>
               <Logo />

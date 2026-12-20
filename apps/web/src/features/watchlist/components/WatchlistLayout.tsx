@@ -39,7 +39,6 @@ export function WatchlistLayout({
       scrollRef={scrollRef}
       topBar={
         <TopBar
-          align="center"
           title={
             <h1>
               <Logo />
