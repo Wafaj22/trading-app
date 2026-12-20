@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiClientError, apiRequest } from '@/core/api-client';
 import { watchlistKey } from '@/hooks/useWatchlist';
 
-export const devicesKey = ['devices'] as const;
+const devicesKey = ['devices'] as const;
 
 /** This device, its linked devices and the shared watchlist count. */
 export function useDevices() {

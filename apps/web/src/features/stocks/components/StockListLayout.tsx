@@ -8,7 +8,7 @@ import { Logo } from '@/components/shared/Logo';
 import { ScreenScaffold } from '@/components/shared/ScreenScaffold';
 import { TopBar } from '@/components/shared/TopBar';
 import { SectionHeader } from '@/components/shared/SectionHeader';
-import type { ConnectionState, MarketStatusVM } from '@/view-models';
+import type { ConnectionState, MarketStatusVM } from '@/mappers';
 import { ExchangeFilter } from './ExchangeFilter';
 
 type StockListLayoutProps<T extends string> = {

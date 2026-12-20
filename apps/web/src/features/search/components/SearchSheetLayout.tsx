@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { BottomSheet } from '@/components/shared/BottomSheet';
 import { TextField } from '@/components/shared/TextField';
 import { Button } from '@/components/ui/button';
-import type { SearchFiltersVM, SearchFlag } from '@/view-models';
+import type { SearchFiltersVM, SearchFlag } from '../mappers/search';
 import { SearchFilters } from './SearchFilters';
 
 type SearchSheetFrameProps = {

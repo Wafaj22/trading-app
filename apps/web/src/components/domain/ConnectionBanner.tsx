@@ -1,5 +1,5 @@
 import { Banner } from '@/components/shared/Banner';
-import type { ConnectionState } from '@/view-models/connection';
+import type { ConnectionState } from '@/mappers';
 
 type ConnectionBannerProps = {
   state: Exclude<ConnectionState, 'live'>;

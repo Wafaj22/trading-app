@@ -1,4 +1,4 @@
-import { PRICE_SOURCE } from './price-summary';
+import { PRICE_SOURCE } from '@/mappers';
 
 export const WATCHLIST_COPY = {
   title: 'Watchlist',

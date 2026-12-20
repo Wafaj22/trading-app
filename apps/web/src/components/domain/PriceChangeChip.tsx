@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
-import type { Tone } from '@/view-models/format';
+import type { Tone } from '@/mappers/format';
+import type { DisplayText } from '@/mappers';
 import { cn } from '@/lib/utils';
-import type { DisplayText } from '@/view-models';
 
 const chipVariants = cva(
   'inline-block rounded-sm px-1.5 py-px text-caption font-semibold tabular-nums',

@@ -1,6 +1,6 @@
 import type { MarketPhase } from '@trading/contracts';
 import { StatusPill } from '@/components/shared/StatusPill';
-import type { MarketStatusVM } from '@/view-models';
+import type { MarketStatusVM } from '@/mappers';
 
 const TONE = {
   OPEN: 'success',

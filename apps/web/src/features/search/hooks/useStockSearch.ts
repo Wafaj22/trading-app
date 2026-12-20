@@ -3,9 +3,9 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { apiRequest } from '@/core/api-client';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { ALL_EXCHANGES, type SearchFilterState, type SearchFlag } from '@/view-models/search';
+import { ALL_EXCHANGES, type SearchFilterState, type SearchFlag } from '../mappers/search';
 
-export const SEARCH_LIMIT = 50;
+const SEARCH_LIMIT = 50;
 const DEBOUNCE_MS = 300;
 
 const NO_FILTERS: SearchFilterState = { exchange: ALL_EXCHANGES, flags: [] };

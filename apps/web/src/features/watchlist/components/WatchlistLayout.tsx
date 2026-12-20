@@ -7,7 +7,7 @@ import { IconButton } from '@/components/shared/IconButton';
 import { Logo } from '@/components/shared/Logo';
 import { ScreenScaffold } from '@/components/shared/ScreenScaffold';
 import { TopBar } from '@/components/shared/TopBar';
-import type { ConnectionState, MarketStatusVM } from '@/view-models';
+import type { ConnectionState, MarketStatusVM } from '@/mappers';
 
 type WatchlistLayoutProps = {
   title: string;

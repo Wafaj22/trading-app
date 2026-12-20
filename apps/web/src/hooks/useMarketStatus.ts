@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 import { apiRequest } from '@/core/api-client';
-import { toMarketStatusVM, type MarketStatusVM } from '@/view-models/market-status';
+import { toMarketStatusVM, type MarketStatusVM } from '@/mappers';
 
 const FALLBACK_REFETCH_MS = 60_000;
 /** setTimeout overflows past ~24.8 days. */
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
-export const marketStatusKey = ['market-status'] as const;
+const marketStatusKey = ['market-status'] as const;
 
 /** Market phase; refetches when `nextChangeAt` passes, and every 60 s as a fallback. */
 export function useMarketStatus(): {

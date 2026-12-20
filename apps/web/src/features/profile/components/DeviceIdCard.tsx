@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import type { DeviceIdVM } from '@/view-models';
+import type { DeviceIdVM } from '../mappers/devices';
 
 type DeviceIdCardProps = {
   device: DeviceIdVM;

@@ -2,7 +2,7 @@ import type { StockListItem } from '@trading/contracts';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { apiRequest } from '@/core/api-client';
-import type { StockListExchange } from '@/view-models/stock-list';
+import type { StockListExchange } from '../mappers/stock-list';
 
 const PAGE_SIZE = 30;
 

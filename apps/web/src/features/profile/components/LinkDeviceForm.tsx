@@ -2,12 +2,8 @@ import { useId, type FormEvent } from 'react';
 import { InlineMessage } from '@/components/shared/InlineMessage';
 import { TextField } from '@/components/shared/TextField';
 import { Button } from '@/components/ui/button';
-import {
-  DEVICE_ID_LENGTH,
-  isDeviceIdComplete,
-  maskDeviceId,
-} from '@/features/profile/device-id-mask';
-import type { LinkDeviceError } from '@/view-models';
+import { DEVICE_ID_LENGTH, isDeviceIdComplete, maskDeviceId } from './device-id-mask';
+import type { LinkDeviceError } from '../mappers/devices';
 
 type LinkDeviceFormProps = {
   value: string;

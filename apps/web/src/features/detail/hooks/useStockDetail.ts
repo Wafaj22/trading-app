@@ -4,16 +4,10 @@ import { useMemo } from 'react';
 import { ApiClientError, apiRequest } from '@/core/api-client';
 import { useVisibleSubscriptions } from '@/hooks/useVisibleSubscriptions';
 import { isNewer, usePrice } from '@/stores/price-store';
-import {
-  toChartVM,
-  toKeyStatsVM,
-  toPriceSummaryVM,
-  toRangeBarVM,
-  type ChartVM,
-  type KeyStatsVM,
-  type PriceSummaryVM,
-  type RangeBarVM,
-} from '@/view-models';
+import { toChartVM, type ChartVM } from '../mappers/chart';
+import { toKeyStatsVM, type KeyStatsVM } from '../mappers/key-stats';
+import { toPriceSummaryVM, type PriceSummaryVM } from '../mappers/price-summary';
+import { toRangeBarVM, type RangeBarVM } from '../mappers/range-bar';
 import type { MarketPhase } from '@trading/contracts';
 
 const isNotFound = (error: unknown) => error instanceof ApiClientError && error.status === 404;
@@ -26,7 +20,7 @@ type Section<T> = {
   refetch: () => void;
 };
 
-export type StockDetail = {
+type StockDetail = {
   isLoading: boolean;
   notFound: boolean;
   isError: boolean;

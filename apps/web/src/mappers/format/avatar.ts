@@ -1,5 +1,5 @@
 /** Number of `--avatar-*` tint tokens. */
-export const AVATAR_TINT_COUNT = 8;
+const AVATAR_TINT_COUNT = 8;
 
 /** Stable tint index for a symbol: FNV-1a of the uppercase symbol, as in the design. */
 export function avatarTintIndex(symbol: string): number {

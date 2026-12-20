@@ -1,7 +1,7 @@
 import { Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import type { LinkedDeviceVM } from '@/view-models';
+import type { LinkedDeviceVM } from '../mappers/devices';
 
 type LinkedDeviceRowProps = {
   device: LinkedDeviceVM;

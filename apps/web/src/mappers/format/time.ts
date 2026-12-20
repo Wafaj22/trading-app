@@ -1,6 +1,6 @@
 import { isPresent, MISSING, type Maybe } from './missing';
 
-export const MARKET_TIME_ZONE = 'America/New_York';
+const MARKET_TIME_ZONE = 'America/New_York';
 
 const timeFmt = new Intl.DateTimeFormat('en-US', {
   timeZone: MARKET_TIME_ZONE,

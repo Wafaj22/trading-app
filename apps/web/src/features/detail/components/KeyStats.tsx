@@ -2,7 +2,8 @@ import { cva } from 'class-variance-authority';
 import { MetricRow } from '@/components/domain/MetricRow';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import type { KeyStatsSectionVM, KeyStatsVM, RangeBarVM } from '@/view-models';
+import type { KeyStatsSectionVM, KeyStatsVM } from '../mappers/key-stats';
+import type { RangeBarVM } from '../mappers/range-bar';
 import { RangeBar } from './RangeBar';
 
 const toneVariants = cva('', {

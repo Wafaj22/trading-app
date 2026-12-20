@@ -1,12 +1,12 @@
 import { ChevronLeft } from 'lucide-react';
 import { cva } from 'class-variance-authority';
 import { ConnectionBadge } from '@/components/domain/ConnectionBadge';
-import type { ConnectionState } from '@/view-models/connection';
+import type { ConnectionState, MarketStatusVM } from '@/mappers';
+import type { PriceSummaryVM } from '../mappers/price-summary';
 import { MarketPill } from '@/components/domain/MarketPill';
 import { StarButton } from '@/components/domain/StarButton';
 import { IconButton } from '@/components/shared/IconButton';
 import { cn } from '@/lib/utils';
-import type { MarketStatusVM, PriceSummaryVM } from '@/view-models';
 
 type PriceSummaryHeaderProps = {
   symbol: string;

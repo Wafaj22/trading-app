@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import type { ProfileHeaderVM } from '@/view-models';
+import type { ProfileHeaderVM } from '../mappers/devices';
 
 type ProfileHeaderProps = { profile: ProfileHeaderVM; className?: string };
 

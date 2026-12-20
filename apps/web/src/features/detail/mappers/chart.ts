@@ -1,8 +1,8 @@
 import type { Candle, TimeRange } from '@trading/contracts';
-import { changeTone, formatChartTick, type ChartTickUnit, type Tone } from './format';
+import { changeTone, formatChartTick, type ChartTickUnit, type Tone } from '@/mappers/format';
 
 /** `time` is Unix seconds, as Lightweight Charts expects. */
-export type ChartPoint = { time: number; value: number };
+type ChartPoint = { time: number; value: number };
 
 export type ChartVM = {
   points: ChartPoint[];
@@ -13,7 +13,7 @@ export type ChartVM = {
   isEmpty: boolean;
 };
 
-export const RANGE_LABELS: Record<TimeRange, string> = {
+const RANGE_LABELS: Record<TimeRange, string> = {
   '1D': '1 day',
   '1W': '1 week',
   '1M': '1 month',

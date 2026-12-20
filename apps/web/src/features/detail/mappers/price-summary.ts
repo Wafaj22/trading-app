@@ -10,10 +10,8 @@ import {
   isPresent,
   MISSING,
   type Tone,
-} from './format';
-import { display, type DisplayText } from './display';
-
-export const PRICE_SOURCE = 'IEX';
+} from '@/mappers/format';
+import { display, PRICE_SOURCE, type DisplayText } from '@/mappers';
 
 function lastUpdated(ms: number | null | undefined): string {
   const time = formatMarketTime(ms);

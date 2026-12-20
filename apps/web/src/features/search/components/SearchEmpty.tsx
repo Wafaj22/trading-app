@@ -1,7 +1,7 @@
 import { ZoomOut } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Button } from '@/components/ui/button';
-import type { SearchEmptyVM } from '@/view-models';
+import type { SearchEmptyVM } from '../mappers/search';
 
 type SearchEmptyProps = {
   empty: SearchEmptyVM;

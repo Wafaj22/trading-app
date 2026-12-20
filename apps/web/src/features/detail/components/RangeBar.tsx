@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import type { RangeBarVM } from '@/view-models';
+import type { RangeBarVM } from '../mappers/range-bar';
 
 type RangeBarProps = { range: RangeBarVM; className?: string };
 

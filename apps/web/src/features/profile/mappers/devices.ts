@@ -1,5 +1,5 @@
 import type { Device, DevicesResponse } from '@trading/contracts';
-import { formatShortDate } from './format';
+import { formatShortDate } from '@/mappers/format';
 
 export type ProfileHeaderVM = {
   name: string;
@@ -8,7 +8,7 @@ export type ProfileHeaderVM = {
   watchlistText: string;
 };
 
-export const PROFILE_NAME = 'Trader';
+const PROFILE_NAME = 'Trader';
 
 export function toProfileHeaderVM(res: DevicesResponse): ProfileHeaderVM {
   return {
@@ -42,7 +42,7 @@ export type LinkedDeviceVM = {
   unlinkLabel: string;
 };
 
-export function toLinkedDeviceVM(d: Device): LinkedDeviceVM {
+function toLinkedDeviceVM(d: Device): LinkedDeviceVM {
   return {
     id: d.deviceId,
     name: d.deviceName,

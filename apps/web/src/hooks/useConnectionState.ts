@@ -1,9 +1,5 @@
 import { usePriceStore } from '@/stores/price-store';
-import {
-  toConnectionState,
-  toLastUpdatedText,
-  type ConnectionState,
-} from '@/view-models/connection';
+import { toConnectionState, toLastUpdatedText, type ConnectionState } from '@/mappers';
 
 export function useConnectionState(): ConnectionState {
   return usePriceStore((s) =>

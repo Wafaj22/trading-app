@@ -1,6 +1,6 @@
 import type { StockListItem } from '@trading/contracts';
-import { avatarTintIndex, formatPrice } from './format';
-import { display, type DisplayText } from './display';
+import { avatarTintIndex, formatPrice } from '@/mappers/format';
+import { display, type DisplayText } from '@/mappers';
 
 export type SearchFlag = 'fractionable' | 'shortable' | 'marginable' | 'tradable';
 
@@ -39,7 +39,7 @@ export function toSearchResultVM(item: StockListItem): SearchResultVM {
 }
 
 export const ALL_EXCHANGES = 'All';
-export const SEARCH_EXCHANGES = [ALL_EXCHANGES, 'NASDAQ', 'NYSE', 'ARCA', 'AMEX'] as const;
+const SEARCH_EXCHANGES = [ALL_EXCHANGES, 'NASDAQ', 'NYSE', 'ARCA', 'AMEX'] as const;
 
 export type SearchFilterState = { exchange: string; flags: SearchFlag[] };
 

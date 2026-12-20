@@ -4,7 +4,7 @@ import { SymbolAvatar } from '@/components/domain/SymbolAvatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { DefaultLink, type LinkComponent } from '@/components/shared/DefaultLink';
-import type { SearchResultVM } from '@/view-models';
+import type { SearchResultVM } from '../mappers/search';
 
 const toggleVariants = cva(
   'relative inline-flex h-9 min-w-19 shrink-0 items-center justify-center gap-1 rounded-full border px-3 text-label font-semibold outline-none transition-[background-color,color,transform] duration-fast ease-standard after:absolute after:inset-x-0 after:-inset-y-1 focus-visible:ring-2 focus-visible:ring-ring active:scale-97 disabled:opacity-50',

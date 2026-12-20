@@ -2,7 +2,7 @@ import type { MarketPhase, StockListItem } from '@trading/contracts';
 import { useMemo, useRef } from 'react';
 import type { PriceFlash } from '@/components/domain/StockRow';
 import { isNewer, usePrice } from '@/stores/price-store';
-import { toStockRowVM, type StockRowVM } from '@/view-models';
+import { toStockRowVM, type StockRowVM } from '@/mappers';
 
 /** Row view model from the list item and the latest live price; flashes on a live change. */
 export function useStockRow(

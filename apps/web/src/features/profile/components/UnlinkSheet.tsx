@@ -1,5 +1,5 @@
 import { ConfirmSheet } from '@/components/shared/ConfirmSheet';
-import type { LinkedDeviceVM } from '@/view-models';
+import type { LinkedDeviceVM } from '../mappers/devices';
 
 type UnlinkSheetProps = {
   open: boolean;

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import type { DisplayText } from '@/view-models';
+import type { DisplayText } from '@/mappers';
 
 type MetricRowProps = {
   label: string;

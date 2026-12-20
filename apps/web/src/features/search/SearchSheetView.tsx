@@ -2,7 +2,7 @@ import { AsyncStateView } from '@/components/shared/AsyncStateView';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
-import { RouterLink } from '@/features/shell/components/RouterLink';
+import { RouterLink } from '@/features/app/components/RouterLink';
 import { routes } from '@/routes';
 import { useConnectionState } from '@/hooks/useConnectionState';
 import { useSearchSheetState } from '@/hooks/useSearchSheet';
@@ -13,7 +13,7 @@ import {
   toSearchFiltersVM,
   toSearchResultsTitle,
   toSearchResultVM,
-} from '@/view-models/search';
+} from './mappers/search';
 import { SearchEmpty } from './components/SearchEmpty';
 import { SearchHint } from './components/SearchHint';
 import { SearchResultRow } from './components/SearchResultRow';

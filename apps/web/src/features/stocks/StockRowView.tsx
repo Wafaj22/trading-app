@@ -1,6 +1,6 @@
 import type { MarketPhase, StockListItem } from '@trading/contracts';
 import { StockRow } from '@/components/domain/StockRow';
-import { RouterLink } from '@/features/shell/components/RouterLink';
+import { RouterLink } from '@/features/app/components/RouterLink';
 import { routes } from '@/routes';
 import { useStockRow } from './hooks/useStockRow';
 

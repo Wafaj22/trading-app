@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { DefaultLink, type LinkComponent } from '@/components/shared/DefaultLink';
 import { Badge } from '@/components/ui/badge';
-import type { StockRowVM } from '@/view-models';
+import type { StockRowVM } from '@/mappers';
 import { PriceChangeChip } from './PriceChangeChip';
 import { StarButton } from './StarButton';
 import { SymbolAvatar } from './SymbolAvatar';

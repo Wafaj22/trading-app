@@ -1,5 +1,5 @@
 import { ToggleChip } from '@/components/shared/ToggleChip';
-import type { SearchFiltersVM, SearchFlag } from '@/view-models';
+import type { SearchFiltersVM, SearchFlag } from '../mappers/search';
 
 type SearchFiltersProps = {
   filters: SearchFiltersVM;

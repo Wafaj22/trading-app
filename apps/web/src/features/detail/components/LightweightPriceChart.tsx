@@ -7,9 +7,9 @@ import {
   type ISeriesApi,
   type UTCTimestamp,
 } from 'lightweight-charts';
-import type { Tone } from '@/view-models/format';
+import type { Tone } from '@/mappers/format';
+import type { ChartVM } from '../mappers/chart';
 import { cn } from '@/lib/utils';
-import type { ChartVM } from '@/view-models';
 
 // Lightweight Charts draws on canvas, so colours come from the theme tokens at runtime.
 const TONE_TOKEN: Record<Tone, string> = {

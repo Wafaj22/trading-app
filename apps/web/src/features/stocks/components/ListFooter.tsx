@@ -2,7 +2,7 @@ import { Spinner } from '@/components/shared/Spinner';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-export type ListFooterState = 'loading' | 'end' | 'error';
+type ListFooterState = 'loading' | 'end' | 'error';
 
 type ListFooterProps = {
   state: ListFooterState;

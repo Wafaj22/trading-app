@@ -3,7 +3,7 @@ import { formatMarketTime, isPresent } from './format';
 /** Price feed connection state, shown by ConnectionBadge and ConnectionBanner. */
 export type ConnectionState = 'live' | 'connecting' | 'offline';
 
-export type ConnectionInputs = {
+type ConnectionInputs = {
   online: boolean;
   socket: 'idle' | 'connecting' | 'open' | 'closed';
   upstreamConnected: boolean;

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Smartphone } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { SectionHeader } from '@/components/shared/SectionHeader';
-import type { LinkedDevicesVM, LinkedDeviceVM } from '@/view-models';
+import type { LinkedDevicesVM, LinkedDeviceVM } from '../mappers/devices';
 import { LinkedDeviceRow } from './LinkedDeviceRow';
 
 type LinkedDevicesSectionProps = {
