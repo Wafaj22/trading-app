@@ -26,6 +26,8 @@ const EMPTY: Subscription = { detail: null, visible: [] };
  */
 class WsClient {
   private conn: SocketConnection | null = null;
+  /** During a reconnect: the old socket, kept until the new one opens. */
+  private previous: SocketConnection | null = null;
   private open = false;
   /** The socket should be connected (leader with a visible tab, or within the grace time). */
   private running = false;
@@ -70,12 +72,15 @@ class WsClient {
     else postToTabs({ type: 'tab', state: this.own });
   }
 
-  /** Reconnect now (e.g. back online), skipping any pending backoff. */
+  /**
+   * Reconnect now (e.g. back online or resumed), skipping any pending backoff.
+   * An open socket stays in use until the new one opens, so a healthy connection
+   * never shows as connecting.
+   */
   reconnect(): void {
     if (!this.running) return;
     this.attempt = 0;
     this.clearRetry();
-    this.conn?.close();
     this.connect();
   }
 
@@ -150,9 +155,7 @@ class WsClient {
     this.running = false;
     this.clearRetry();
     this.clearHiddenTimer();
-    this.open = false;
-    this.conn?.close();
-    this.conn = null;
+    this.dropConnections();
     this.setSocket('idle');
   }
 
@@ -161,15 +164,45 @@ class WsClient {
     if (this.leader) postToTabs({ type: 'socket', state });
   }
 
+  /** Closes the current and the previous socket; their close handlers are ignored. */
+  private dropConnections(): void {
+    const { conn, previous } = this;
+    this.conn = null;
+    this.previous = null;
+    this.open = false;
+    conn?.close();
+    previous?.close();
+  }
+
+  /** Closes the old socket kept during a reconnect. */
+  private dropPrevious(): void {
+    const { previous } = this;
+    this.previous = null;
+    previous?.close();
+  }
+
   private connect(): void {
     if (!usePriceStore.getState().online) {
+      this.dropConnections();
       this.setSocket('closed');
       return;
     }
-    this.setSocket('connecting');
+    // Keep an open socket until the new one opens; drop one that never opened.
+    if (this.open && this.conn) {
+      this.dropPrevious();
+      this.previous = this.conn;
+      this.conn = null;
+      this.open = false;
+    } else {
+      const stale = this.conn;
+      this.conn = null;
+      stale?.close();
+    }
+    if (!this.previous) this.setSocket('connecting');
     const conn = getTransport().socket.connect({
       onOpen: () => {
         if (this.conn !== conn) return;
+        this.dropPrevious();
         this.open = true;
         this.attempt = 0;
         this.setSocket('open');
@@ -189,6 +222,7 @@ class WsClient {
       },
       onClose: () => {
         if (this.conn !== conn) return;
+        this.dropPrevious();
         this.open = false;
         this.conn = null;
         this.setSocket('closed');
