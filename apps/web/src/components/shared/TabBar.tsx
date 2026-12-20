@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { DefaultLink, type LinkComponent } from './link';
+import { DefaultLink, type LinkComponent } from './DefaultLink';
 
 type TabBarItem = { key: string; label: string; href: string; icon: ReactNode };
 

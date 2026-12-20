@@ -3,7 +3,7 @@ import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { StockDetailView } from '@/features/detail/StockDetailView';
 import { ProfileView } from '@/features/profile/ProfileView';
 import { AppShellView } from '@/features/shell/AppShellView';
-import { routes } from '@/features/shell/routes';
+import { routes } from '@/routes';
 import { TabLayoutView } from '@/features/shell/TabLayoutView';
 import { StocksRouteView } from '@/features/shell/StocksRouteView';
 import { SplashView } from '@/features/splash/SplashView';

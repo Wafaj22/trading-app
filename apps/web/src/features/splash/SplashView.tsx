@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { routes } from '@/features/shell/routes';
+import { routes } from '@/routes';
 import { SplashScreen } from './components/SplashScreen';
 import { useSplashReady } from './hooks/useSplashReady';
 

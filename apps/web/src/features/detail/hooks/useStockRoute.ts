@@ -1,7 +1,7 @@
 import { TimeRange } from '@trading/contracts';
 import { useCallback, useEffect } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { routes } from '@/features/shell/routes';
+import { routes } from '@/routes';
 
 const DEFAULT_RANGE: TimeRange = '1D';
 

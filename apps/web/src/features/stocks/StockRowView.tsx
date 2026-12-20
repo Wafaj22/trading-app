@@ -1,7 +1,7 @@
 import type { MarketPhase, StockListItem } from '@trading/contracts';
 import { StockRow } from '@/components/domain/StockRow';
-import { RouterLink } from '@/features/shell/RouterLink';
-import { routes } from '@/features/shell/routes';
+import { RouterLink } from '@/features/shell/components/RouterLink';
+import { routes } from '@/routes';
 import { useStockRow } from './hooks/useStockRow';
 
 type StockRowViewProps = {

@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 import { SymbolAvatar } from '@/components/domain/SymbolAvatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { DefaultLink, type LinkComponent } from '@/components/shared/link';
+import { DefaultLink, type LinkComponent } from '@/components/shared/DefaultLink';
 import type { SearchResultVM } from '@/view-models';
 
 const toggleVariants = cva(

@@ -2,7 +2,7 @@ import { ChevronLeft, SearchX } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { IconButton } from '@/components/shared/IconButton';
 import { ScreenScaffold } from '@/components/shared/ScreenScaffold';
-import { DefaultLink, type LinkComponent } from '@/components/shared/link';
+import { DefaultLink, type LinkComponent } from '@/components/shared/DefaultLink';
 import { Button } from '@/components/ui/button';
 
 type StockNotFoundProps = {

@@ -1,5 +1,5 @@
 import { useLocation, useSearchParams } from 'react-router';
-import type { TabKey } from '../routes';
+import type { TabKey } from '@/routes';
 
 /** Which tab the current URL belongs to (detail pages belong to Stocks). */
 export function useActiveTab(): TabKey {

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { backStack } from '@/core/back-stack';
 import { minimizeApp, onBackButton } from '@/core/native';
-import { routes } from '../routes';
+import { routes } from '@/routes';
 
 /**
  * Android back button: close the open sheet; on Stocks minimize the app;
