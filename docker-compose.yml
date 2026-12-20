@@ -1,0 +1,41 @@
+# Reviewer setup: cp .env.example .env (add keys), docker compose up --build, open http://localhost:8080
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    environment:
+      # Fixed inside the container: nginx proxies to api:8080, SQLite lives on the volume
+      PORT: '8080'
+      DB_PATH: /data/trading.db
+      TRUST_PROXY: 'true'
+    volumes:
+      - trading-data:/data
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 15s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - '8080:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  trading-data:

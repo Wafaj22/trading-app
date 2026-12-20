@@ -8,6 +8,8 @@
     "dev:api": "pnpm --filter @trading/api dev",
     "dev:web": "pnpm --filter @trading/web dev",
     "ios": "bash scripts/ios.sh",
+    "ios:mock": "VITE_DATA_SOURCE=mock pnpm --filter @trading/web exec vite build && pnpm --filter @trading/web exec cap sync ios && pnpm --filter @trading/web exec cap run ios",
+    "android:mock": "VITE_DATA_SOURCE=mock pnpm --filter @trading/web exec vite build && pnpm --filter @trading/web exec cap sync android && pnpm --filter @trading/web exec cap run android",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . && prettier --check .",
