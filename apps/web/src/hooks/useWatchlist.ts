@@ -2,6 +2,7 @@ import type { StockListItem, WatchlistResponse } from '@trading/contracts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { apiRequest } from '@/core/api-client';
+import { postToTabs } from '@/core/tab-leader';
 
 export const watchlistKey = ['watchlist'] as const;
 
@@ -66,6 +67,7 @@ export function useToggleWatchlist({ onError }: { onError?: () => void } = {}) {
       return { before: index >= 0 ? current.items[index]! : null, index };
     },
     onSuccess: (data) => {
+      postToTabs({ type: 'watchlist.changed' });
       // This mutation still counts as pending here; > 1 means newer taps are queued.
       if (pendingCount() <= 1) queryClient.setQueryData(watchlistKey, data);
     },

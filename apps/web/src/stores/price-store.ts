@@ -1,7 +1,7 @@
 import type { StockPrice } from '@trading/contracts';
 import { create } from 'zustand';
 
-type SocketState = 'idle' | 'connecting' | 'open' | 'closed';
+export type SocketState = 'idle' | 'connecting' | 'open' | 'closed';
 
 type PriceStore = {
   prices: Record<string, StockPrice>;

@@ -1,33 +1,73 @@
 import { MAX_VISIBLE_SYMBOLS, ServerMessage, type ClientMessage } from '@trading/contracts';
-import { usePriceStore } from '@/stores/price-store';
+import { usePriceStore, type SocketState } from '@/stores/price-store';
+import {
+  electLeader,
+  onTabMessage,
+  postToTabs,
+  tabId,
+  type Subscription,
+  type TabMessage,
+  type TabState,
+} from './tab-leader';
 import { getTransport, type SocketConnection } from './transport';
 
 const BASE_DELAY_MS = 1_000;
 const MAX_DELAY_MS = 30_000;
+/** The socket closes only if every tab stays hidden this long. */
+const HIDDEN_GRACE_MS = 10_000;
 
-type Subscription = { detail: string | null; visible: string[] };
+const EMPTY: Subscription = { detail: null, visible: [] };
 
-/** The app's single price socket: reconnects with backoff and re-sends the subscription. */
+/**
+ * The app's single price socket. Only the leader tab connects (reconnects with backoff,
+ * re-sends the subscription) and relays prices and socket state to the other tabs.
+ * Follower tabs send their subscription and visibility to the leader, which subscribes
+ * to the union (its own symbols first, ≤ 30) and closes only once every tab is hidden.
+ */
 class WsClient {
   private conn: SocketConnection | null = null;
   private open = false;
+  /** The socket should be connected (leader with a visible tab, or within the grace time). */
   private running = false;
+  private started = false;
+  private leader = false;
   private attempt = 0;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
-  private subscription: Subscription = { detail: null, visible: [] };
+  private hiddenTimer: ReturnType<typeof setTimeout> | null = null;
+  private own: TabState = { tabId, sub: EMPTY, visible: true };
+  private others = new Map<string, TabState>();
+  private election: { release(): void } | null = null;
+  private stopListening: (() => void) | null = null;
 
-  start(): void {
-    if (this.running) return;
-    this.running = true;
-    this.connect();
+  /** Joins the tabs: listens to the channel and waits to become leader. */
+  start(visible: boolean): void {
+    if (this.started) return;
+    this.started = true;
+    this.own = { ...this.own, visible };
+    this.stopListening = onTabMessage((msg) => this.handleTabMessage(msg));
+    this.election = electLeader(() => this.becomeLeader());
+    postToTabs({ type: 'tab', state: this.own });
   }
 
+  /** Leaves the tabs (e.g. on `pagehide`): closes the socket and hands the lead over. */
   stop(): void {
-    this.running = false;
-    this.clearRetry();
-    this.conn?.close();
-    this.conn = null;
-    usePriceStore.getState().setSocket('idle');
+    if (!this.started) return;
+    this.started = false;
+    postToTabs({ type: 'tab.gone', tabId });
+    this.stopListening?.();
+    this.stopListening = null;
+    this.disconnect();
+    this.leader = false;
+    this.others.clear();
+    this.election?.release();
+    this.election = null;
+  }
+
+  /** This tab became visible or hidden. */
+  setVisible(visible: boolean): void {
+    this.own = { ...this.own, visible };
+    if (this.leader) this.updateActivity();
+    else postToTabs({ type: 'tab', state: this.own });
   }
 
   /** Reconnect now (e.g. back online), skipping any pending backoff. */
@@ -40,23 +80,99 @@ class WsClient {
   }
 
   setSubscription(sub: Subscription): void {
-    this.subscription = { detail: sub.detail, visible: sub.visible.slice(0, MAX_VISIBLE_SYMBOLS) };
-    this.sendSubscription();
+    this.own = {
+      ...this.own,
+      sub: { detail: sub.detail, visible: sub.visible.slice(0, MAX_VISIBLE_SYMBOLS) },
+    };
+    if (this.leader) this.sendSubscription();
+    else postToTabs({ type: 'tab', state: this.own });
+  }
+
+  private becomeLeader(): void {
+    if (!this.started) return;
+    this.leader = true;
+    postToTabs({ type: 'leader.hello' });
+    this.updateActivity();
+  }
+
+  private handleTabMessage(msg: TabMessage): void {
+    const store = usePriceStore.getState();
+    switch (msg.type) {
+      case 'price':
+        if (!this.leader) store.upsertPrice(msg.price);
+        return;
+      case 'upstream':
+        if (!this.leader) store.setUpstream(msg.connected);
+        return;
+      case 'socket':
+        if (!this.leader) store.setSocket(msg.state);
+        return;
+      case 'leader.hello':
+        postToTabs({ type: 'tab', state: this.own });
+        return;
+      case 'tab':
+        if (!this.leader) return;
+        this.others.set(msg.state.tabId, msg.state);
+        postToTabs({ type: 'socket', state: store.socket });
+        postToTabs({ type: 'upstream', connected: store.upstreamConnected });
+        this.updateActivity();
+        this.sendSubscription();
+        return;
+      case 'tab.gone':
+        if (!this.leader) return;
+        this.others.delete(msg.tabId);
+        this.updateActivity();
+        this.sendSubscription();
+        return;
+      case 'watchlist.changed':
+        return;
+    }
+  }
+
+  /** Leader only: connect while any tab is visible; disconnect after every tab is hidden for a while. */
+  private updateActivity(): void {
+    const anyVisible = this.own.visible || [...this.others.values()].some((t) => t.visible);
+    if (anyVisible) {
+      this.clearHiddenTimer();
+      if (!this.running) {
+        this.running = true;
+        this.connect();
+      }
+    } else if (this.running && !this.hiddenTimer) {
+      this.hiddenTimer = setTimeout(() => {
+        this.hiddenTimer = null;
+        this.disconnect();
+      }, HIDDEN_GRACE_MS);
+    }
+  }
+
+  private disconnect(): void {
+    this.running = false;
+    this.clearRetry();
+    this.clearHiddenTimer();
+    this.open = false;
+    this.conn?.close();
+    this.conn = null;
+    this.setSocket('idle');
+  }
+
+  private setSocket(state: SocketState): void {
+    usePriceStore.getState().setSocket(state);
+    if (this.leader) postToTabs({ type: 'socket', state });
   }
 
   private connect(): void {
-    const store = usePriceStore.getState();
-    if (!store.online) {
-      store.setSocket('closed');
+    if (!usePriceStore.getState().online) {
+      this.setSocket('closed');
       return;
     }
-    store.setSocket('connecting');
+    this.setSocket('connecting');
     const conn = getTransport().socket.connect({
       onOpen: () => {
         if (this.conn !== conn) return;
         this.open = true;
         this.attempt = 0;
-        usePriceStore.getState().setSocket('open');
+        this.setSocket('open');
         this.sendSubscription();
       },
       onMessage: (data) => {
@@ -64,23 +180,38 @@ class WsClient {
         const msg = ServerMessage.safeParse(data);
         if (!msg.success) return;
         const s = usePriceStore.getState();
-        if (msg.data.type === 'price') s.upsertPrice(msg.data.price);
-        else s.setUpstream(msg.data.connected);
+        if (msg.data.type === 'price') {
+          if (s.upsertPrice(msg.data.price)) postToTabs({ type: 'price', price: msg.data.price });
+        } else {
+          s.setUpstream(msg.data.connected);
+          postToTabs({ type: 'upstream', connected: msg.data.connected });
+        }
       },
       onClose: () => {
         if (this.conn !== conn) return;
         this.open = false;
         this.conn = null;
-        usePriceStore.getState().setSocket('closed');
+        this.setSocket('closed');
         this.scheduleRetry();
       },
     });
     this.conn = conn;
   }
 
+  /** The union of every tab's symbols, this tab's first; other tabs' details count as visible. */
+  private mergedSubscription(): Subscription {
+    const symbols = new Set(this.own.sub.visible);
+    for (const t of this.others.values()) {
+      if (t.sub.detail) symbols.add(t.sub.detail);
+      t.sub.visible.forEach((s) => symbols.add(s));
+    }
+    if (this.own.sub.detail) symbols.delete(this.own.sub.detail);
+    return { detail: this.own.sub.detail, visible: [...symbols].slice(0, MAX_VISIBLE_SYMBOLS) };
+  }
+
   private sendSubscription(): void {
     if (!this.open || !this.conn) return;
-    const msg: ClientMessage = { type: 'subscribe.visible', ...this.subscription };
+    const msg: ClientMessage = { type: 'subscribe.visible', ...this.mergedSubscription() };
     this.conn.send(msg);
   }
 
@@ -94,6 +225,11 @@ class WsClient {
   private clearRetry(): void {
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = null;
+  }
+
+  private clearHiddenTimer(): void {
+    if (this.hiddenTimer) clearTimeout(this.hiddenTimer);
+    this.hiddenTimer = null;
   }
 }
 

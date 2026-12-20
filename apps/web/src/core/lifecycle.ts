@@ -3,20 +3,21 @@ import { Network } from '@capacitor/network';
 import { usePriceStore } from '@/stores/price-store';
 import { ensureDeviceId } from './api-client';
 import { isNative } from './native';
+import { onTabMessage } from './tab-leader';
 import { wsClient } from './ws-client';
 
-/** The socket closes only if the app stays hidden this long. */
-const HIDDEN_GRACE_MS = 10_000;
-
 /**
- * Starts the app: device ID, socket, online and visibility listeners.
+ * Starts the app: device ID, socket, online, visibility and page-close listeners.
  * `onResume` runs when the app comes back (visible or online), e.g. to refetch queries.
+ * `onWatchlistChanged` runs when another tab changed the watchlist.
  * Native: Capacitor Network and App state; web: window and document events.
  */
-export function startLifecycle({ onResume }: { onResume?: () => void } = {}): () => void {
+export function startLifecycle({
+  onResume,
+  onWatchlistChanged,
+}: { onResume?: () => void; onWatchlistChanged?: () => void } = {}): () => void {
   const store = usePriceStore.getState;
   void ensureDeviceId();
-  wsClient.start();
 
   const handleOnline = () => {
     store().setOnline(true);
@@ -24,26 +25,13 @@ export function startLifecycle({ onResume }: { onResume?: () => void } = {}): ()
     onResume?.();
   };
   const handleOffline = () => store().setOnline(false);
-  let hiddenTimer: ReturnType<typeof setTimeout> | null = null;
-  const clearHiddenTimer = () => {
-    if (hiddenTimer) clearTimeout(hiddenTimer);
-    hiddenTimer = null;
-  };
   const handleActive = (active: boolean) => {
-    if (!active) {
-      clearHiddenTimer();
-      hiddenTimer = setTimeout(() => {
-        hiddenTimer = null;
-        wsClient.stop();
-      }, HIDDEN_GRACE_MS);
-    } else {
-      clearHiddenTimer();
-      wsClient.start();
-      onResume?.();
-    }
+    wsClient.setVisible(active);
+    if (active) onResume?.();
   };
 
   if (isNative) {
+    wsClient.start(true);
     const listeners = [
       Network.addListener('networkStatusChange', ({ connected }) =>
         connected ? handleOnline() : handleOffline(),
@@ -55,20 +43,36 @@ export function startLifecycle({ onResume }: { onResume?: () => void } = {}): ()
       .catch(() => undefined);
     return () => {
       listeners.forEach((l) => void l.then((h) => h.remove()));
-      clearHiddenTimer();
       wsClient.stop();
     };
   }
 
-  const handleVisibility = () => handleActive(document.visibilityState !== 'hidden');
+  const isVisible = () => document.visibilityState !== 'hidden';
+  wsClient.start(isVisible());
+  const handleVisibility = () => handleActive(isVisible());
+  // Closing the tab (or putting it in the back-forward cache) closes the socket
+  // cleanly and hands the lead to another tab; coming back from the cache rejoins.
+  const handlePageHide = () => wsClient.stop();
+  const handlePageShow = (e: PageTransitionEvent) => {
+    if (!e.persisted) return;
+    wsClient.start(isVisible());
+    onResume?.();
+  };
+  const stopTabListener = onTabMessage((msg) => {
+    if (msg.type === 'watchlist.changed') onWatchlistChanged?.();
+  });
   window.addEventListener('online', handleOnline);
   window.addEventListener('offline', handleOffline);
+  window.addEventListener('pagehide', handlePageHide);
+  window.addEventListener('pageshow', handlePageShow);
   document.addEventListener('visibilitychange', handleVisibility);
   return () => {
     window.removeEventListener('online', handleOnline);
     window.removeEventListener('offline', handleOffline);
+    window.removeEventListener('pagehide', handlePageHide);
+    window.removeEventListener('pageshow', handlePageShow);
     document.removeEventListener('visibilitychange', handleVisibility);
-    clearHiddenTimer();
+    stopTabListener();
     wsClient.stop();
   };
 }
