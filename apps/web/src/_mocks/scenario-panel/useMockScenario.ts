@@ -8,8 +8,15 @@ import {
   subscribeScenario,
   type ScenarioId,
 } from '@/_mocks';
+import { useDevCrashStore, type DevCrashTarget } from '@/stores/dev-crash-store';
 
 type ScenarioOption = { id: ScenarioId; label: string };
+
+const CRASH_TARGETS: { id: DevCrashTarget; label: string }[] = [
+  { id: 'chart', label: 'Chart' },
+  { id: 'screen', label: 'Screen' },
+  { id: 'shell', label: 'App' },
+];
 
 const OPTIONS: ScenarioOption[] = SCENARIO_PRESETS.map(({ id, label }) => ({ id, label }));
 
@@ -19,6 +26,8 @@ export function useMockScenario(): {
   activeId: ScenarioId;
   select: (id: ScenarioId) => void;
   resetData: () => void;
+  crashTargets: typeof CRASH_TARGETS;
+  crash: (target: DevCrashTarget) => void;
 } {
   const queryClient = useQueryClient();
   const activeId = useSyncExternalStore(subscribeScenario, getScenarioId);
@@ -33,5 +42,6 @@ export function useMockScenario(): {
     mockStorage.reset();
     void queryClient.invalidateQueries();
   }, [queryClient]);
-  return { options: OPTIONS, activeId, select, resetData };
+  const crash = useDevCrashStore((s) => s.crash);
+  return { options: OPTIONS, activeId, select, resetData, crashTargets: CRASH_TARGETS, crash };
 }

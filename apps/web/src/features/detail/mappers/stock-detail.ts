@@ -5,6 +5,8 @@ export const STOCK_DETAIL_COPY = {
   loadingStats: 'Loading key stats',
   chartEmptyTitle: 'No price history for this range',
   chartEmptyDescription: 'There isn’t enough trading history to draw this range yet.',
+  sectionCrashTitle: 'Something went wrong',
+  sectionCrashDescription: 'This part of the app hit a problem.',
   chartErrorTitle: 'Couldn’t load the chart',
   chartErrorDescription: 'Check your connection and try again.',
   statsErrorTitle: 'Couldn’t load key stats',

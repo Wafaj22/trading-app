@@ -1,5 +1,6 @@
 import { ConnectionBanner } from '@/components/domain/ConnectionBanner';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { SkeletonPrice } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
 import { RouterLink } from '@/components/shared/RouterLink';
@@ -10,12 +11,12 @@ import { useToggleWatchlist, useWatchlistSymbols } from '@/hooks/useWatchlist';
 import { STOCK_DETAIL_COPY as COPY } from './mappers/stock-detail';
 import { ChartMessage } from './components/ChartMessage';
 import { KeyStats } from './components/KeyStats';
-import { LightweightPriceChart } from './components/LightweightPriceChart';
 import { PriceSummaryHeader, PriceSummaryPrice } from './components/PriceSummary';
 import { RangeSelector } from './components/RangeSelector';
 import { ChartSkeleton, KeyStatsSkeleton } from './components/StockDetailSkeleton';
 import { StockDetailLayout } from './components/StockDetailLayout';
 import { StockNotFound } from './components/StockNotFound';
+import { ChartView } from './ChartView';
 import { useStockDetail } from './hooks/useStockDetail';
 import { useStockRoute } from './hooks/useStockRoute';
 
@@ -97,40 +98,65 @@ export function StockDetailScreen() {
         )
       }
       chart={
-        chart.isLoading ? (
-          <ChartSkeleton />
-        ) : chart.isError ? (
-          <ChartMessage
-            variant="error"
-            title={COPY.chartErrorTitle}
-            description={COPY.chartErrorDescription}
-            retryLabel="Try again"
-            onRetry={chart.refetch}
-          />
-        ) : !chart.data || chart.data.isEmpty ? (
-          <ChartMessage
-            variant="empty"
-            title={COPY.chartEmptyTitle}
-            description={COPY.chartEmptyDescription}
-          />
-        ) : (
-          <LightweightPriceChart chart={chart.data} />
-        )
+        <ErrorBoundary
+          resetKeys={[symbol, range]}
+          fallback={(reset) => (
+            <ChartMessage
+              variant="error"
+              title={COPY.sectionCrashTitle}
+              description={COPY.sectionCrashDescription}
+              retryLabel="Try again"
+              onRetry={reset}
+            />
+          )}
+        >
+          {chart.isLoading ? (
+            <ChartSkeleton />
+          ) : chart.isError ? (
+            <ChartMessage
+              variant="error"
+              title={COPY.chartErrorTitle}
+              description={COPY.chartErrorDescription}
+              retryLabel="Try again"
+              onRetry={chart.refetch}
+            />
+          ) : !chart.data || chart.data.isEmpty ? (
+            <ChartMessage
+              variant="empty"
+              title={COPY.chartEmptyTitle}
+              description={COPY.chartEmptyDescription}
+            />
+          ) : (
+            <ChartView chart={chart.data} />
+          )}
+        </ErrorBoundary>
       }
       rangeSelector={<RangeSelector value={range} onValueChange={setRange} />}
       stats={
-        stats.isLoading ? (
-          <KeyStatsSkeleton label={COPY.loadingStats} />
-        ) : stats.data ? (
-          <KeyStats stats={stats.data.stats} range={stats.data.range} />
-        ) : (
-          <ErrorBlock
-            title={COPY.statsErrorTitle}
-            description={COPY.statsErrorDescription}
-            onRetry={stats.refetch}
-            className="mx-5 mt-4"
-          />
-        )
+        <ErrorBoundary
+          resetKeys={[symbol]}
+          fallback={(reset) => (
+            <ErrorBlock
+              title={COPY.sectionCrashTitle}
+              description={COPY.sectionCrashDescription}
+              onRetry={reset}
+              className="mx-5 mt-4"
+            />
+          )}
+        >
+          {stats.isLoading ? (
+            <KeyStatsSkeleton label={COPY.loadingStats} />
+          ) : stats.data ? (
+            <KeyStats stats={stats.data.stats} range={stats.data.range} />
+          ) : (
+            <ErrorBlock
+              title={COPY.statsErrorTitle}
+              description={COPY.statsErrorDescription}
+              onRetry={stats.refetch}
+              className="mx-5 mt-4"
+            />
+          )}
+        </ErrorBoundary>
       }
     />
   );

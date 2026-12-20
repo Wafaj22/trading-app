@@ -1,5 +1,6 @@
 import { AsyncStateView } from '@/components/shared/AsyncStateView';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
 import { RouterLink } from '@/components/shared/RouterLink';
@@ -25,7 +26,19 @@ export function SearchSheetView() {
   const { open, hide } = useSearchSheetState();
   return (
     <SearchSheetFrame open={open} onClose={hide} title={COPY.sheetTitle}>
-      <SearchSheetContent onClose={hide} />
+      {/* A crash stays inside the sheet; the content remounts on every open anyway. */}
+      <ErrorBoundary
+        fallback={(reset) => (
+          <ErrorBlock
+            title={COPY.crashTitle}
+            description={COPY.crashDescription}
+            onRetry={reset}
+            className="mx-5 mt-4"
+          />
+        )}
+      >
+        <SearchSheetContent onClose={hide} />
+      </ErrorBoundary>
     </SearchSheetFrame>
   );
 }

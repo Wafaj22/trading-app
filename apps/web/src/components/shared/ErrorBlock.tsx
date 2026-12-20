@@ -9,6 +9,9 @@ type ErrorBlockProps = {
   description?: ReactNode;
   retryLabel?: string;
   onRetry?: () => void;
+  /** Optional second, quieter action (e.g. "Back to stocks"). */
+  secondaryLabel?: string;
+  onSecondary?: () => void;
   className?: string;
 };
 
@@ -18,6 +21,8 @@ export function ErrorBlock({
   description,
   retryLabel = 'Try again',
   onRetry,
+  secondaryLabel,
+  onSecondary,
   className,
 }: ErrorBlockProps) {
   return (
@@ -36,6 +41,11 @@ export function ErrorBlock({
       {onRetry && (
         <Button variant="outline" className="mt-4" onClick={onRetry}>
           {retryLabel}
+        </Button>
+      )}
+      {onSecondary && secondaryLabel && (
+        <Button variant="text" className="mt-2" onClick={onSecondary}>
+          {secondaryLabel}
         </Button>
       )}
     </Card>

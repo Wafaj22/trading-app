@@ -73,6 +73,8 @@ export const SEARCH_COPY = {
   hint: 'Search by symbol or company name',
   resultsLabel: 'Search results',
   loadingLabel: 'Searching',
+  crashTitle: 'Something went wrong',
+  crashDescription: 'This part of the app hit a problem.',
   errorTitle: 'Couldn’t search stocks',
   errorDescription: 'Check your connection and try again.',
   clear: 'Clear search & filters',

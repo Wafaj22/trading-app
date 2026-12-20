@@ -6,19 +6,22 @@ import {
   useSearchParams,
   type RouteObject,
 } from 'react-router';
+import type { ReactNode } from 'react';
 import { TabBarDock } from '@/components/shared/TabBarDock';
-import { AppTabBarView, useBackButton } from '@/features/app';
+import { AppErrorView, AppTabBarView, ScreenErrorView, useBackButton } from '@/features/app';
 import { StockDetailScreen } from '@/features/detail';
 import { ProfileScreen } from '@/features/profile';
 import { SearchSheetView } from '@/features/search';
 import { SplashScreen } from '@/features/splash';
 import { StockListScreen } from '@/features/stocks';
 import { WatchlistScreen } from '@/features/watchlist';
+import { useDevCrash } from '@/hooks/useDevCrash';
 import { routes } from '@/routes';
 
 /** Root route: native back button handling around every screen. */
 function AppShell() {
   useBackButton();
+  useDevCrash('shell');
   return <Outlet />;
 }
 
@@ -39,6 +42,12 @@ function TabLayout() {
   );
 }
 
+/** Route wrapper for a tab layout screen (dev: lets the scenario panel crash the screen). */
+function Screen({ children }: { children: ReactNode }) {
+  useDevCrash('screen');
+  return children;
+}
+
 /** `/stocks` shows the list, or the watchlist with `?view=watchlist`. */
 function StocksRoute() {
   const [params] = useSearchParams();
@@ -48,15 +57,42 @@ function StocksRoute() {
 const appRoutes: RouteObject[] = [
   {
     element: <AppShell />,
+    // Last fallback: a render crash outside a screen (shell, tab bar).
+    errorElement: <AppErrorView />,
     children: [
       { path: routes.splash, element: <SplashScreen /> },
       {
         // Every screen with the tab bar in the design (lists, detail, not found, profile).
         element: <TabLayout />,
         children: [
-          { path: routes.stocks, element: <StocksRoute /> },
-          { path: '/stocks/:symbol', element: <StockDetailScreen /> },
-          { path: routes.profile, element: <ProfileScreen /> },
+          // A screen crash keeps the tab bar; only the screen shows the error.
+          {
+            path: routes.stocks,
+            element: (
+              <Screen>
+                <StocksRoute />
+              </Screen>
+            ),
+            errorElement: <ScreenErrorView />,
+          },
+          {
+            path: '/stocks/:symbol',
+            element: (
+              <Screen>
+                <StockDetailScreen />
+              </Screen>
+            ),
+            errorElement: <ScreenErrorView />,
+          },
+          {
+            path: routes.profile,
+            element: (
+              <Screen>
+                <ProfileScreen />
+              </Screen>
+            ),
+            errorElement: <ScreenErrorView />,
+          },
         ],
       },
       { path: '*', element: <Navigate to={routes.stocks} replace /> },
