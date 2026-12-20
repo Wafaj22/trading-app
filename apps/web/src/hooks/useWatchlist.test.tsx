@@ -2,7 +2,7 @@ import type { StockListItem, WatchlistResponse } from '@trading/contracts';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { appleStock, applePrice } from '@/view-models/fixtures.test-utils';
+import { appleStock, applePrice } from '@/test/fixtures';
 import { useToggleWatchlist, useWatchlistSymbols, watchlistKey } from './useWatchlist';
 
 type Call = { name: string; symbol: string; resolve: (v: WatchlistResponse) => void };

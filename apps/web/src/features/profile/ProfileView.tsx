@@ -4,8 +4,8 @@ import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
 import { useConnectionState } from '@/hooks/useConnectionState';
-import { useCopy } from '@/hooks/useCopy';
-import { useSheet } from '@/hooks/useSheet';
+import { useCopy } from './hooks/useCopy';
+import { useSheet } from './hooks/useSheet';
 import {
   PROFILE_COPY as COPY,
   linkDeviceErrorText,

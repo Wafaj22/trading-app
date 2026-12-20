@@ -1,4 +1,4 @@
-import { useMockScenario } from '@/hooks/useMockScenario';
+import { useMockScenario } from './useMockScenario';
 import { ScenarioPanel } from './ScenarioPanel';
 
 /** Connected ScenarioPanel (step 9 mounts it as a floating dev overlay). */
