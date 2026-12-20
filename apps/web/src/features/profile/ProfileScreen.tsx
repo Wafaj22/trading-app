@@ -16,7 +16,7 @@ import {
   toUnlinkToastText,
   type LinkDeviceError,
   type LinkedDeviceVM,
-} from '@/view-models/devices';
+} from './mappers/devices';
 import { DeviceIdCard } from './components/DeviceIdCard';
 import { LinkDeviceForm } from './components/LinkDeviceForm';
 import { LinkedDevicesSection } from './components/LinkedDevicesSection';
@@ -27,7 +27,7 @@ import { UnlinkSheet } from './components/UnlinkSheet';
 import { isDeviceNotFound, useDevices, useLinkDevice, useUnlinkDevice } from './hooks/useDevices';
 
 /** Profile screen (Profile.dc.html, ProfileEmpty.dc.html, ProfileIdStates.dc.html, UnlinkSheet.dc.html). */
-export function ProfileView() {
+export function ProfileScreen() {
   const devices = useDevices();
   const offline = useConnectionState() === 'offline';
   const { copy, copied } = useCopy();

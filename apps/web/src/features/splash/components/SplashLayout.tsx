@@ -3,7 +3,7 @@ import { LoadingBar } from './LoadingBar';
 import { SplashLogo } from './SplashLogo';
 
 /** Launch screen: centred logo, loading bar near the bottom. */
-export function SplashScreen({ className }: { className?: string }) {
+export function SplashLayout({ className }: { className?: string }) {
   return (
     <div
       data-screen="Splash"

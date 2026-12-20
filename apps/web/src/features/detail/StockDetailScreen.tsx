@@ -2,12 +2,12 @@ import { ConnectionBanner } from '@/components/domain/ConnectionBanner';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { SkeletonPrice } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
-import { RouterLink } from '@/features/shell/components/RouterLink';
+import { RouterLink } from '@/features/app/components/RouterLink';
 import { routes } from '@/routes';
 import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
 import { useToggleWatchlist, useWatchlistSymbols } from '@/hooks/useWatchlist';
-import { STOCK_DETAIL_COPY as COPY } from '@/view-models/stock-detail';
+import { STOCK_DETAIL_COPY as COPY } from './mappers/stock-detail';
 import { ChartMessage } from './components/ChartMessage';
 import { KeyStats } from './components/KeyStats';
 import { LightweightPriceChart } from './components/LightweightPriceChart';
@@ -22,7 +22,7 @@ import { useStockRoute } from './hooks/useStockRoute';
 const MARKET_FALLBACK = { phase: 'OPEN', label: 'Market open' } as const;
 
 /** Stock detail screen (Detail*.dc.html, NotFound.dc.html). */
-export function StockDetailView() {
+export function StockDetailScreen() {
   const { symbol, range, setRange, goBack } = useStockRoute();
   const { status } = useMarketStatus();
   const connection = useConnectionState();
