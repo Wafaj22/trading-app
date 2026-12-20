@@ -7,8 +7,9 @@ import {
   formatSignedPercent,
   isPresent,
   type Tone,
-} from '@/mappers/format';
-import { display, type DisplayText } from '@/mappers';
+  display,
+  type DisplayText,
+} from '@/mappers';
 
 type KeyStatVM = {
   label: string;

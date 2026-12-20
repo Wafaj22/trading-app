@@ -1,16 +1,15 @@
 import type { MarketPhase, Stock, StockPrice } from '@trading/contracts';
+import { avatarTintIndex } from './avatar';
+import { display, isPresent, type DisplayText } from './missing';
 import {
-  avatarTintIndex,
   changeTone,
   formatCompact,
-  formatLastClose,
   formatPrice,
   formatSignedPercent,
   formatSignedPrice,
-  isPresent,
   type Tone,
-} from './format';
-import { display, type DisplayText } from './display';
+} from './numbers';
+import { formatLastClose } from './time';
 
 export type StockRowVM = {
   symbol: string;
@@ -68,3 +67,6 @@ export function toStockRowVM(
     priceLabel,
   };
 }
+
+/** Where live prices come from; shown next to price times. */
+export const PRICE_SOURCE = 'IEX';

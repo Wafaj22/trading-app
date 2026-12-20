@@ -7,15 +7,14 @@ import {
   formatPrice,
   formatSignedPercent,
   formatSignedPrice,
-  priceDecimals,
 } from './numbers';
 
 const M = '—';
 
 describe('price formatters', () => {
   it('uses 2 decimals at or above $1, 4 below', () => {
-    expect(priceDecimals(1)).toBe(2);
-    expect(priceDecimals(0.99)).toBe(4);
+    expect(formatPrice(1)).toBe('1.00');
+    expect(formatPrice(0.99)).toBe('0.9900');
     expect(formatPrice(328.73)).toBe('328.73');
     expect(formatPrice(1204.1)).toBe('1,204.10');
     expect(formatPrice(0.51234)).toBe('0.5123');

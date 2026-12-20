@@ -1,6 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { Tone } from '@/mappers/format';
-import type { DisplayText } from '@/mappers';
+import type { Tone, DisplayText } from '@/mappers';
 import { cn } from '@/lib/utils';
 
 const chipVariants = cva(

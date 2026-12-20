@@ -8,7 +8,7 @@ const fixed = (v: number, digits: number) =>
 const sign = (v: number, text: string) => (v > 0 ? `+${text}` : v < 0 ? `${MINUS}${text}` : text);
 
 /** Number of decimals for a USD price: 2 at or above $1, 4 below. */
-export const priceDecimals = (v: number) => (v !== 0 && Math.abs(v) < 1 ? 4 : 2);
+const priceDecimals = (v: number) => (v !== 0 && Math.abs(v) < 1 ? 4 : 2);
 
 /** "328.73", "0.5123", "1,204.10". */
 export function formatPrice(v: Maybe<number>): string {

@@ -1,5 +1,5 @@
 import type { Candle, TimeRange } from '@trading/contracts';
-import { changeTone, formatChartTick, type ChartTickUnit, type Tone } from '@/mappers/format';
+import { changeTone, formatChartTick, type ChartTickUnit, type Tone } from '@/mappers';
 
 /** `time` is Unix seconds, as Lightweight Charts expects. */
 type ChartPoint = { time: number; value: number };

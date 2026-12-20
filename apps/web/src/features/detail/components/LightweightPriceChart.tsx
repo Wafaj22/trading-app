@@ -7,7 +7,7 @@ import {
   type ISeriesApi,
   type UTCTimestamp,
 } from 'lightweight-charts';
-import type { Tone } from '@/mappers/format';
+import type { Tone } from '@/mappers';
 import type { ChartVM } from '../mappers/chart';
 import { cn } from '@/lib/utils';
 

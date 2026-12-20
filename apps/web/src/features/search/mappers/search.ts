@@ -1,6 +1,5 @@
 import type { StockListItem } from '@trading/contracts';
-import { avatarTintIndex, formatPrice } from '@/mappers/format';
-import { display, type DisplayText } from '@/mappers';
+import { avatarTintIndex, formatPrice, display, type DisplayText } from '@/mappers';
 
 export type SearchFlag = 'fractionable' | 'shortable' | 'marginable' | 'tradable';
 

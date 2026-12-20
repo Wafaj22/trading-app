@@ -1,5 +1,5 @@
 import type { Device, DevicesResponse } from '@trading/contracts';
-import { formatShortDate } from '@/mappers/format';
+import { formatShortDate } from '@/mappers';
 
 export type ProfileHeaderVM = {
   name: string;

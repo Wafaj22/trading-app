@@ -29,7 +29,7 @@ export function formatMarketTime(ms: Maybe<number>): string {
 }
 
 /** "Wed, Dec 17" this year; "Tue, Jan 11, 2022" in another year (market time zone). */
-export function formatMarketDate(ms: Maybe<number>): string {
+function formatMarketDate(ms: Maybe<number>): string {
   if (!isPresent(ms)) return MISSING;
   const sameYear = yearFmt.format(ms) === yearFmt.format(Date.now());
   return (sameYear ? dateFmt : dateWithYearFmt).format(ms);

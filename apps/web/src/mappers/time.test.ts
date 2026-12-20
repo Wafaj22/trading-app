@@ -4,7 +4,6 @@ import {
   formatChartTick,
   formatShortDate,
   formatLastClose,
-  formatMarketDate,
   formatMarketTime,
   formatMarketWeekday,
 } from './time';
@@ -27,18 +26,15 @@ afterEach(() => {
 describe('time formatters', () => {
   it('formats in Eastern time', () => {
     expect(formatMarketTime(t342)).toBe('3:42 PM ET');
-    expect(formatMarketDate(t342)).toBe('Wed, Dec 17');
     expect(formatMarketWeekday(t342)).toBe('Wed');
     expect(formatAsOf(t342)).toBe('As of 3:42 PM ET');
     expect(formatLastClose(t400)).toBe('Last close · Wed, Dec 17');
     expect(formatLastClose(t400, { withTime: true })).toBe('Last close · Wed, Dec 17, 4:00 PM ET');
   });
   it('leaves out the year for a date in the current year', () => {
-    expect(formatMarketDate(t400)).toBe('Wed, Dec 17');
     expect(formatLastClose(t400)).toBe('Last close · Wed, Dec 17');
   });
   it('adds the year for a date from another year', () => {
-    expect(formatMarketDate(t2022)).toBe('Tue, Jan 11, 2022');
     expect(formatLastClose(t2022)).toBe('Last close · Tue, Jan 11, 2022');
     expect(formatLastClose(t2022, { withTime: true })).toBe(
       'Last close · Tue, Jan 11, 2022, 4:00 PM ET',
@@ -47,13 +43,12 @@ describe('time formatters', () => {
   it('compares years in market time, not UTC', () => {
     // 2:00 AM UTC on Jan 1 2026 is still Dec 31 2025 in New York.
     vi.setSystemTime(Date.UTC(2026, 0, 1, 2, 0));
-    expect(formatMarketDate(Date.UTC(2025, 11, 31, 20, 0))).toBe('Wed, Dec 31');
+    expect(formatLastClose(Date.UTC(2025, 11, 31, 20, 0))).toBe('Last close · Wed, Dec 31');
   });
   it('returns — for missing values', () => {
     expect(formatAsOf(null)).toBe('—');
     expect(formatLastClose(undefined)).toBe('—');
     expect(formatMarketTime(NaN)).toBe('—');
-    expect(formatMarketDate(null)).toBe('—');
     expect(formatMarketWeekday(null)).toBe('—');
   });
 });

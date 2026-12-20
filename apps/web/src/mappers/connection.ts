@@ -1,4 +1,5 @@
-import { formatMarketTime, isPresent } from './format';
+import { isPresent } from './missing';
+import { formatMarketTime } from './time';
 
 /** Price feed connection state, shown by ConnectionBadge and ConnectionBanner. */
 export type ConnectionState = 'live' | 'connecting' | 'offline';

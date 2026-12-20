@@ -1,6 +1,5 @@
 import type { StockMetrics } from '@trading/contracts';
-import { formatPrice, isPresent, type Maybe } from '@/mappers/format';
-import { display, type DisplayText } from '@/mappers';
+import { formatPrice, isPresent, type Maybe, display, type DisplayText } from '@/mappers';
 
 export type RangeBarVM = {
   lowLabel: string;
