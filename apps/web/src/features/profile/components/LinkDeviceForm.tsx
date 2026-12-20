@@ -1,4 +1,4 @@
-import { useId, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { InlineMessage } from '@/components/shared/InlineMessage';
 import { TextField } from '@/components/shared/TextField';
 import { Button } from '@/components/ui/button';
@@ -29,6 +29,21 @@ export function LinkDeviceForm({
 }: LinkDeviceFormProps) {
   const id = useId();
   const errorId = `${id}-error`;
+  const formRef = useRef<HTMLFormElement>(null);
+  const [focused, setFocused] = useState(false);
+  // The screen scrolls in an inner container, so the browser doesn't bring the
+  // field above the keyboard by itself: do it when the viewport shrinks.
+  useEffect(() => {
+    if (!focused) return;
+    const reveal = () => formRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const timer = window.setTimeout(reveal, 300);
+    const viewport = window.visualViewport ?? window;
+    viewport.addEventListener('resize', reveal);
+    return () => {
+      window.clearTimeout(timer);
+      viewport.removeEventListener('resize', reveal);
+    };
+  }, [focused]);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!pending && !disabled && isDeviceIdComplete(value)) onSubmit();
@@ -37,6 +52,7 @@ export function LinkDeviceForm({
     <form
       data-component="LinkDeviceForm"
       data-variant={error?.variant}
+      ref={formRef}
       onSubmit={submit}
       noValidate
       className={className}
@@ -61,6 +77,8 @@ export function LinkDeviceForm({
             value={value}
             maxLength={DEVICE_ID_LENGTH}
             onChange={(e) => onValueChange(maskDeviceId(e.target.value))}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             onPaste={(e) => {
               e.preventDefault();
               onValueChange(maskDeviceId(e.clipboardData.getData('text')));
