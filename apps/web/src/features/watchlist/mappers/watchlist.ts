@@ -15,11 +15,11 @@ export const WATCHLIST_COPY = {
 } as const;
 
 /** "1 stock", "3 stocks". */
-export function toWatchlistCountText(count: number): string {
+function toWatchlistCountText(count: number): string {
   return `${count} ${count === 1 ? 'stock' : 'stocks'}`;
 }
 
 /** "3 stocks · Source: IEX · Synced to linked devices". */
-export function toWatchlistFooterText(count: number): string {
+export function toWatchlistHeaderText(count: number): string {
   return `${toWatchlistCountText(count)} · Source: ${PRICE_SOURCE} · Synced to linked devices`;
 }

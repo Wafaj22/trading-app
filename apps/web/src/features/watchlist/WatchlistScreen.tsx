@@ -7,18 +7,13 @@ import { SectionHeader } from '@/components/shared/SectionHeader';
 import { SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
 import { VirtualList } from '@/components/shared/VirtualList';
-import { ListFooter } from '@/components/shared/ListFooter';
 import { useStockListSubscriptions } from '@/hooks/useStockListSubscriptions';
 import { StockRowView } from '@/features/stocks';
 import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
 import { useOpenSearchSheet } from '@/hooks/useSearchSheet';
 import { useToggleWatchlist, useWatchlist } from '@/hooks/useWatchlist';
-import {
-  WATCHLIST_COPY as COPY,
-  toWatchlistCountText,
-  toWatchlistFooterText,
-} from './mappers/watchlist';
+import { WATCHLIST_COPY as COPY, toWatchlistHeaderText } from './mappers/watchlist';
 import { WatchlistEmpty } from './components/WatchlistEmpty';
 import { WatchlistLayout } from './components/WatchlistLayout';
 
@@ -75,7 +70,7 @@ export function WatchlistScreen() {
           />
         }
       >
-        <SectionHeader variant="count">{toWatchlistCountText(items.length)}</SectionHeader>
+        <SectionHeader variant="count">{toWatchlistHeaderText(items.length)}</SectionHeader>
         <VirtualList
           items={items}
           getKey={(item) => item.symbol}
@@ -83,7 +78,6 @@ export function WatchlistScreen() {
           scrollElementRef={scrollRef}
           onRangeChange={onRangeChange}
           aria-label={COPY.listLabel}
-          footer={<ListFooter state="end" text={toWatchlistFooterText(items.length)} />}
           renderItem={(item) => (
             <StockRowView
               item={item}
