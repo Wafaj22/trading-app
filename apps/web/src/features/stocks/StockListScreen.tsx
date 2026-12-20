@@ -11,10 +11,10 @@ import { useMarketStatus } from '@/hooks/useMarketStatus';
 import { useOpenSearchSheet } from '@/hooks/useSearchSheet';
 import { useToggleWatchlist, useWatchlistSymbols } from '@/hooks/useWatchlist';
 import { STOCK_LIST_COPY as COPY, STOCK_LIST_EXCHANGES } from './mappers/stock-list';
-import { ListFooter } from './components/ListFooter';
+import { ListFooter } from '@/components/shared/ListFooter';
 import { StockListLayout } from './components/StockListLayout';
 import { useStockList } from './hooks/useStockList';
-import { useStockListSubscriptions } from './hooks/useStockListSubscriptions';
+import { useStockListSubscriptions } from '@/hooks/useStockListSubscriptions';
 import { StockRowView } from './StockRowView';
 
 /** Row height of StockRow (h-19). */

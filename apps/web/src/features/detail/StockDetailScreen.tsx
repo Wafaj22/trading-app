@@ -2,7 +2,7 @@ import { ConnectionBanner } from '@/components/domain/ConnectionBanner';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { SkeletonPrice } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
-import { RouterLink } from '@/features/app/components/RouterLink';
+import { RouterLink } from '@/components/shared/RouterLink';
 import { routes } from '@/routes';
 import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';

@@ -2,7 +2,7 @@ import { AsyncStateView } from '@/components/shared/AsyncStateView';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
-import { RouterLink } from '@/features/app/components/RouterLink';
+import { RouterLink } from '@/components/shared/RouterLink';
 import { routes } from '@/routes';
 import { useConnectionState } from '@/hooks/useConnectionState';
 import { useSearchSheetState } from '@/hooks/useSearchSheet';

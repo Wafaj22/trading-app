@@ -1,7 +1,7 @@
 import { ChartColumn, Star, User } from 'lucide-react';
 import { TabBar, type TabBarItem } from '@/components/shared/TabBar';
 import { useActiveTab } from './hooks/useActiveTab';
-import { RouterLink } from './components/RouterLink';
+import { RouterLink } from '@/components/shared/RouterLink';
 import { routes } from '@/routes';
 
 const ITEMS: readonly TabBarItem[] = [

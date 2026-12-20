@@ -7,14 +7,13 @@ import {
   type RouteObject,
 } from 'react-router';
 import { TabBarDock } from '@/components/shared/TabBarDock';
-import { AppTabBarView } from '@/features/app/AppTabBarView';
-import { useBackButton } from '@/features/app/hooks/useBackButton';
-import { StockDetailScreen } from '@/features/detail/StockDetailScreen';
-import { ProfileScreen } from '@/features/profile/ProfileScreen';
-import { SearchSheetView } from '@/features/search/SearchSheetView';
-import { SplashScreen } from '@/features/splash/SplashScreen';
-import { StockListScreen } from '@/features/stocks/StockListScreen';
-import { WatchlistScreen } from '@/features/watchlist/WatchlistScreen';
+import { AppTabBarView, useBackButton } from '@/features/app';
+import { StockDetailScreen } from '@/features/detail';
+import { ProfileScreen } from '@/features/profile';
+import { SearchSheetView } from '@/features/search';
+import { SplashScreen } from '@/features/splash';
+import { StockListScreen } from '@/features/stocks';
+import { WatchlistScreen } from '@/features/watchlist';
 import { routes } from '@/routes';
 
 /** Root route: native back button handling around every screen. */
