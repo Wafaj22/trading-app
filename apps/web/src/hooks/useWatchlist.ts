@@ -46,7 +46,10 @@ const watchlistMutationKey = ['watchlist', 'toggle'] as const;
  * scope so they reach the server in tap order. Server replies are applied only when
  * no newer change is pending, and a failure undoes just its own change.
  */
-export function useToggleWatchlist({ onError }: { onError?: () => void } = {}) {
+export function useToggleWatchlist({
+  onSuccess,
+  onError,
+}: { onSuccess?: (vars: ToggleVars) => void; onError?: () => void } = {}) {
   const queryClient = useQueryClient();
   const pendingCount = () => queryClient.isMutating({ mutationKey: watchlistMutationKey });
   return useMutation({
@@ -66,7 +69,8 @@ export function useToggleWatchlist({ onError }: { onError?: () => void } = {}) {
       queryClient.setQueryData<WatchlistResponse>(watchlistKey, applyToggle(current, vars));
       return { before: index >= 0 ? current.items[index]! : null, index };
     },
-    onSuccess: (data) => {
+    onSuccess: (data, vars) => {
+      onSuccess?.(vars);
       postToTabs({ type: 'watchlist.changed' });
       // This mutation still counts as pending here; > 1 means newer taps are queued.
       if (pendingCount() <= 1) queryClient.setQueryData(watchlistKey, data);

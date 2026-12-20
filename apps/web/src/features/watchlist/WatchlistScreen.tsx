@@ -1,3 +1,5 @@
+import { WatchlistToastText } from '@/components/domain/WatchlistToastText';
+import { toWatchlistToast } from '@/mappers';
 import { useMemo, useRef } from 'react';
 import { AsyncStateView } from '@/components/shared/AsyncStateView';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
@@ -30,7 +32,11 @@ export function WatchlistScreen() {
   const { status } = useMarketStatus();
   const connection = useConnectionState();
   const lastUpdatedText = useLastUpdatedText();
-  const toggle = useToggleWatchlist({ onError: () => showToast.error(COPY.watchlistError) });
+  const toggle = useToggleWatchlist({
+    onSuccess: ({ item, add }) =>
+      showToast.success(<WatchlistToastText {...toWatchlistToast(item.symbol, add)} />),
+    onError: () => showToast.error(COPY.watchlistError),
+  });
   const items = useMemo(() => watchlist.data?.items ?? [], [watchlist.data]);
   const symbols = useMemo(() => items.map((i) => i.symbol), [items]);
   const onRangeChange = useStockListSubscriptions(symbols);

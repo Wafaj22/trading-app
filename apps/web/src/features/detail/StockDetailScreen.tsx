@@ -1,3 +1,5 @@
+import { WatchlistToastText } from '@/components/domain/WatchlistToastText';
+import { toWatchlistToast } from '@/mappers';
 import { ConnectionBanner } from '@/components/domain/ConnectionBanner';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
@@ -32,7 +34,11 @@ export function StockDetailScreen() {
   const market = status ?? MARKET_FALLBACK;
   const detail = useStockDetail(symbol, range, market.phase, offline);
   const watchlist = useWatchlistSymbols();
-  const toggle = useToggleWatchlist({ onError: () => showToast.error(COPY.watchlistError) });
+  const toggle = useToggleWatchlist({
+    onSuccess: ({ item, add }) =>
+      showToast.success(<WatchlistToastText {...toWatchlistToast(item.symbol, add)} />),
+    onError: () => showToast.error(COPY.watchlistError),
+  });
 
   if (detail.notFound) {
     return (
@@ -65,7 +71,11 @@ export function StockDetailScreen() {
   );
   const overlay =
     connection === 'live' ? undefined : (
-      <ConnectionBanner state={connection} lastUpdatedText={lastUpdatedText} />
+      <ConnectionBanner
+        state={connection}
+        lastUpdatedText={lastUpdatedText}
+        className="absolute inset-x-5 bottom-tab-bar z-20"
+      />
     );
 
   if (detail.isError) {

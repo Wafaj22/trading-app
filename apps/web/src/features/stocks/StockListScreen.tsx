@@ -1,3 +1,5 @@
+import { WatchlistToastText } from '@/components/domain/WatchlistToastText';
+import { toWatchlistToast } from '@/mappers';
 import { Inbox } from 'lucide-react';
 import { useMemo, useRef } from 'react';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
@@ -28,7 +30,11 @@ export function StockListScreen() {
   const connection = useConnectionState();
   const lastUpdatedText = useLastUpdatedText();
   const watchlist = useWatchlistSymbols();
-  const toggle = useToggleWatchlist({ onError: () => showToast.error(COPY.watchlistError) });
+  const toggle = useToggleWatchlist({
+    onSuccess: ({ item, add }) =>
+      showToast.success(<WatchlistToastText {...toWatchlistToast(item.symbol, add)} />),
+    onError: () => showToast.error(COPY.watchlistError),
+  });
   const symbols = useMemo(() => list.items.map((i) => i.symbol), [list.items]);
   const onRangeChange = useStockListSubscriptions(symbols);
   const openSearch = useOpenSearchSheet();

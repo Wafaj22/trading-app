@@ -1,3 +1,5 @@
+import { WatchlistToastText } from '@/components/domain/WatchlistToastText';
+import { toWatchlistToast } from '@/mappers';
 import { AsyncStateView } from '@/components/shared/AsyncStateView';
 import { ErrorBlock } from '@/components/shared/ErrorBlock';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
@@ -51,7 +53,11 @@ function SearchSheetContent({ onClose }: { onClose: () => void }) {
   const search = useStockSearch();
   const connection = useConnectionState();
   const watchlist = useWatchlistSymbols();
-  const toggle = useToggleWatchlist({ onError: () => showToast.error(COPY.watchlistError) });
+  const toggle = useToggleWatchlist({
+    onSuccess: ({ item, add }) =>
+      showToast.success(<WatchlistToastText {...toWatchlistToast(item.symbol, add)} />),
+    onError: () => showToast.error(COPY.watchlistError),
+  });
   const showList = !search.isIdle && !search.invalid && !search.isLoading && !search.isError;
 
   return (

@@ -5,3 +5,4 @@ export * from './stock-row';
 export * from './market-status';
 export * from './connection';
 export * from './avatar';
+export * from './watchlist-toast';
