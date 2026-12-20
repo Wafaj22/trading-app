@@ -7,7 +7,7 @@ import {
   type ISeriesApi,
   type UTCTimestamp,
 } from 'lightweight-charts';
-import type { Tone } from '@trading/shared-domain';
+import type { Tone } from '@/view-models/format';
 import { cn } from '@/lib/utils';
 import type { ChartVM } from '@/view-models';
 

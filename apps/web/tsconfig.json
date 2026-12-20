@@ -7,8 +7,7 @@
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
       "@/*": ["apps/web/src/*"],
-      "@trading/contracts": ["packages/contracts/src/index.ts"],
-      "@trading/shared-domain": ["packages/shared-domain/src/index.ts"]
+      "@trading/contracts": ["packages/contracts/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts", "capacitor.config.ts"]

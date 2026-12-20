@@ -1,4 +1,4 @@
-import { MISSING } from '@trading/shared-domain';
+import { MISSING } from './format';
 
 /** A display-ready string; missing values carry a screen-reader label. */
 export type DisplayText = { text: string; ariaLabel?: string };

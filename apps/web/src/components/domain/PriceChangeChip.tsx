@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { Tone } from '@trading/shared-domain';
+import type { Tone } from '@/view-models/format';
 import { cn } from '@/lib/utils';
 import type { DisplayText } from '@/view-models';
 

@@ -1,5 +1,5 @@
 import type { StockListItem } from '@trading/contracts';
-import { avatarTintIndex, formatPrice } from '@trading/shared-domain';
+import { avatarTintIndex, formatPrice } from './format';
 import { display, type DisplayText } from './display';
 
 export type SearchFlag = 'fractionable' | 'shortable' | 'marginable' | 'tradable';

@@ -9,7 +9,7 @@ import {
   formatSignedPrice,
   isPresent,
   type Tone,
-} from '@trading/shared-domain';
+} from './format';
 import { display, type DisplayText } from './display';
 
 export type StockRowVM = {

@@ -1,5 +1,5 @@
 import type { MarketPhase, MarketStatus } from '@trading/contracts';
-import { formatMarketTime, formatMarketWeekday, isPresent } from '@trading/shared-domain';
+import { formatMarketTime, formatMarketWeekday, isPresent } from './format';
 
 export type MarketStatusVM = {
   phase: MarketPhase;

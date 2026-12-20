@@ -1,5 +1,5 @@
 import type { StockMetrics } from '@trading/contracts';
-import { formatPrice, isPresent, type Maybe } from '@trading/shared-domain';
+import { formatPrice, isPresent, type Maybe } from './format';
 import { display, type DisplayText } from './display';
 
 export type RangeBarVM = {

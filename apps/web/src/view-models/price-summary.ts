@@ -10,7 +10,7 @@ import {
   isPresent,
   MISSING,
   type Tone,
-} from '@trading/shared-domain';
+} from './format';
 import { display, type DisplayText } from './display';
 
 export const PRICE_SOURCE = 'IEX';
