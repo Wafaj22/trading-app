@@ -1,0 +1,1572 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Trading API",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/api/stocks": {
+      "get": {
+        "operationId": "listStocks",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "exchange",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "name": "tradable",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "name": "fractionable",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "name": "shortable",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "name": "marginable",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "symbol": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "exchange": {
+                            "type": "string"
+                          },
+                          "tradable": {
+                            "type": "boolean"
+                          },
+                          "fractionable": {
+                            "type": "boolean"
+                          },
+                          "shortable": {
+                            "type": "boolean"
+                          },
+                          "marginable": {
+                            "type": "boolean"
+                          },
+                          "price": {
+                            "type": ["object", "null"],
+                            "properties": {
+                              "symbol": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": ["number", "null"]
+                              },
+                              "previousClose": {
+                                "type": ["number", "null"]
+                              },
+                              "change": {
+                                "type": ["number", "null"]
+                              },
+                              "changePercent": {
+                                "type": ["number", "null"]
+                              },
+                              "volume": {
+                                "type": ["number", "null"]
+                              },
+                              "updatedAt": {
+                                "type": ["integer", "null"]
+                              },
+                              "lastCloseAt": {
+                                "type": ["integer", "null"]
+                              }
+                            },
+                            "required": [
+                              "symbol",
+                              "currency",
+                              "price",
+                              "previousClose",
+                              "change",
+                              "changePercent",
+                              "volume",
+                              "updatedAt",
+                              "lastCloseAt"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "symbol",
+                          "name",
+                          "exchange",
+                          "tradable",
+                          "fractionable",
+                          "shortable",
+                          "marginable",
+                          "price"
+                        ]
+                      }
+                    },
+                    "nextCursor": {
+                      "type": ["string", "null"]
+                    },
+                    "hasMore": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["items", "nextCursor", "hasMore"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "UPSTREAM_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stocks/{symbol}": {
+      "get": {
+        "operationId": "getStock",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "symbol",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "stock": {
+                      "type": "object",
+                      "properties": {
+                        "symbol": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "exchange": {
+                          "type": "string"
+                        },
+                        "tradable": {
+                          "type": "boolean"
+                        },
+                        "fractionable": {
+                          "type": "boolean"
+                        },
+                        "shortable": {
+                          "type": "boolean"
+                        },
+                        "marginable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "symbol",
+                        "name",
+                        "exchange",
+                        "tradable",
+                        "fractionable",
+                        "shortable",
+                        "marginable"
+                      ]
+                    },
+                    "price": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "symbol": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "currency": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": ["number", "null"]
+                        },
+                        "previousClose": {
+                          "type": ["number", "null"]
+                        },
+                        "change": {
+                          "type": ["number", "null"]
+                        },
+                        "changePercent": {
+                          "type": ["number", "null"]
+                        },
+                        "volume": {
+                          "type": ["number", "null"]
+                        },
+                        "updatedAt": {
+                          "type": ["integer", "null"]
+                        },
+                        "lastCloseAt": {
+                          "type": ["integer", "null"]
+                        }
+                      },
+                      "required": [
+                        "symbol",
+                        "currency",
+                        "price",
+                        "previousClose",
+                        "change",
+                        "changePercent",
+                        "volume",
+                        "updatedAt",
+                        "lastCloseAt"
+                      ]
+                    }
+                  },
+                  "required": ["stock", "price"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "UPSTREAM_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stocks/{symbol}/metrics": {
+      "get": {
+        "operationId": "getStockMetrics",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "symbol",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "marketCapitalization": {
+                      "type": ["number", "null"]
+                    },
+                    "peTTM": {
+                      "type": ["number", "null"]
+                    },
+                    "epsTTM": {
+                      "type": ["number", "null"]
+                    },
+                    "pbAnnual": {
+                      "type": ["number", "null"]
+                    },
+                    "weekHigh52": {
+                      "type": ["number", "null"]
+                    },
+                    "weekLow52": {
+                      "type": ["number", "null"]
+                    },
+                    "weekPriceReturnDaily52": {
+                      "type": ["number", "null"]
+                    },
+                    "beta": {
+                      "type": ["number", "null"]
+                    },
+                    "tenDayAverageTradingVolume": {
+                      "type": ["number", "null"]
+                    },
+                    "threeMonthAverageTradingVolume": {
+                      "type": ["number", "null"]
+                    },
+                    "dividendYieldIndicatedAnnual": {
+                      "type": ["number", "null"]
+                    },
+                    "netProfitMarginTTM": {
+                      "type": ["number", "null"]
+                    }
+                  },
+                  "required": [
+                    "marketCapitalization",
+                    "peTTM",
+                    "epsTTM",
+                    "pbAnnual",
+                    "weekHigh52",
+                    "weekLow52",
+                    "weekPriceReturnDaily52",
+                    "beta",
+                    "tenDayAverageTradingVolume",
+                    "threeMonthAverageTradingVolume",
+                    "dividendYieldIndicatedAnnual",
+                    "netProfitMarginTTM"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "UPSTREAM_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stocks/{symbol}/history": {
+      "get": {
+        "operationId": "getStockHistory",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "symbol",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": ["1D", "1W", "1M", "3M", "1Y", "5Y"]
+            },
+            "required": true,
+            "name": "range",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "candles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "integer"
+                          },
+                          "o": {
+                            "type": "number"
+                          },
+                          "h": {
+                            "type": "number"
+                          },
+                          "l": {
+                            "type": "number"
+                          },
+                          "c": {
+                            "type": "number"
+                          }
+                        },
+                        "required": ["t", "o", "h", "l", "c"]
+                      }
+                    },
+                    "timeframe": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["candles", "timeframe", "timezone"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_RANGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "UPSTREAM_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/market/status": {
+      "get": {
+        "operationId": "getMarketStatus",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "phase": {
+                      "type": "string",
+                      "enum": ["OPEN", "PRE", "AFTER", "CLOSED"]
+                    },
+                    "isMarketDay": {
+                      "type": "boolean"
+                    },
+                    "nextChangeAt": {
+                      "type": ["integer", "null"]
+                    }
+                  },
+                  "required": ["phase", "isMarketDay", "nextChangeAt"]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "UPSTREAM_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/watchlist": {
+      "get": {
+        "operationId": "getWatchlist",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "symbol": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "exchange": {
+                            "type": "string"
+                          },
+                          "tradable": {
+                            "type": "boolean"
+                          },
+                          "fractionable": {
+                            "type": "boolean"
+                          },
+                          "shortable": {
+                            "type": "boolean"
+                          },
+                          "marginable": {
+                            "type": "boolean"
+                          },
+                          "price": {
+                            "type": ["object", "null"],
+                            "properties": {
+                              "symbol": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": ["number", "null"]
+                              },
+                              "previousClose": {
+                                "type": ["number", "null"]
+                              },
+                              "change": {
+                                "type": ["number", "null"]
+                              },
+                              "changePercent": {
+                                "type": ["number", "null"]
+                              },
+                              "volume": {
+                                "type": ["number", "null"]
+                              },
+                              "updatedAt": {
+                                "type": ["integer", "null"]
+                              },
+                              "lastCloseAt": {
+                                "type": ["integer", "null"]
+                              }
+                            },
+                            "required": [
+                              "symbol",
+                              "currency",
+                              "price",
+                              "previousClose",
+                              "change",
+                              "changePercent",
+                              "volume",
+                              "updatedAt",
+                              "lastCloseAt"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "symbol",
+                          "name",
+                          "exchange",
+                          "tradable",
+                          "fractionable",
+                          "shortable",
+                          "marginable",
+                          "price"
+                        ]
+                      }
+                    },
+                    "updatedAt": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["items", "updatedAt"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/watchlist/items/{symbol}": {
+      "put": {
+        "operationId": "addWatchlistItem",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "symbol",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "symbol": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "exchange": {
+                            "type": "string"
+                          },
+                          "tradable": {
+                            "type": "boolean"
+                          },
+                          "fractionable": {
+                            "type": "boolean"
+                          },
+                          "shortable": {
+                            "type": "boolean"
+                          },
+                          "marginable": {
+                            "type": "boolean"
+                          },
+                          "price": {
+                            "type": ["object", "null"],
+                            "properties": {
+                              "symbol": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": ["number", "null"]
+                              },
+                              "previousClose": {
+                                "type": ["number", "null"]
+                              },
+                              "change": {
+                                "type": ["number", "null"]
+                              },
+                              "changePercent": {
+                                "type": ["number", "null"]
+                              },
+                              "volume": {
+                                "type": ["number", "null"]
+                              },
+                              "updatedAt": {
+                                "type": ["integer", "null"]
+                              },
+                              "lastCloseAt": {
+                                "type": ["integer", "null"]
+                              }
+                            },
+                            "required": [
+                              "symbol",
+                              "currency",
+                              "price",
+                              "previousClose",
+                              "change",
+                              "changePercent",
+                              "volume",
+                              "updatedAt",
+                              "lastCloseAt"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "symbol",
+                          "name",
+                          "exchange",
+                          "tradable",
+                          "fractionable",
+                          "shortable",
+                          "marginable",
+                          "price"
+                        ]
+                      }
+                    },
+                    "updatedAt": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["items", "updatedAt"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeWatchlistItem",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "symbol",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "symbol": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "exchange": {
+                            "type": "string"
+                          },
+                          "tradable": {
+                            "type": "boolean"
+                          },
+                          "fractionable": {
+                            "type": "boolean"
+                          },
+                          "shortable": {
+                            "type": "boolean"
+                          },
+                          "marginable": {
+                            "type": "boolean"
+                          },
+                          "price": {
+                            "type": ["object", "null"],
+                            "properties": {
+                              "symbol": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": ["number", "null"]
+                              },
+                              "previousClose": {
+                                "type": ["number", "null"]
+                              },
+                              "change": {
+                                "type": ["number", "null"]
+                              },
+                              "changePercent": {
+                                "type": ["number", "null"]
+                              },
+                              "volume": {
+                                "type": ["number", "null"]
+                              },
+                              "updatedAt": {
+                                "type": ["integer", "null"]
+                              },
+                              "lastCloseAt": {
+                                "type": ["integer", "null"]
+                              }
+                            },
+                            "required": [
+                              "symbol",
+                              "currency",
+                              "price",
+                              "previousClose",
+                              "change",
+                              "changePercent",
+                              "volume",
+                              "updatedAt",
+                              "lastCloseAt"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "symbol",
+                          "name",
+                          "exchange",
+                          "tradable",
+                          "fractionable",
+                          "shortable",
+                          "marginable",
+                          "price"
+                        ]
+                      }
+                    },
+                    "updatedAt": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": ["items", "updatedAt"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/devices": {
+      "post": {
+        "operationId": "registerDevice",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "deviceName": {
+                    "type": "string"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": ["ios", "android", "web"]
+                  }
+                },
+                "required": ["deviceName", "platform"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deviceId": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                    }
+                  },
+                  "required": ["deviceId"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listDevices",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "thisDevice": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": {
+                          "type": "string",
+                          "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                        },
+                        "deviceName": {
+                          "type": "string"
+                        },
+                        "platform": {
+                          "type": "string",
+                          "enum": ["ios", "android", "web"]
+                        },
+                        "createdAt": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": ["deviceId", "deviceName", "platform", "createdAt"]
+                    },
+                    "linked": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "deviceId": {
+                            "type": "string",
+                            "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                          },
+                          "deviceName": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": ["ios", "android", "web"]
+                          },
+                          "createdAt": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["deviceId", "deviceName", "platform", "createdAt"]
+                      }
+                    },
+                    "watchlistCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": ["thisDevice", "linked", "watchlistCount"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/devices/link": {
+      "post": {
+        "operationId": "linkDevice",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "deviceId": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                  }
+                },
+                "required": ["deviceId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "thisDevice": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": {
+                          "type": "string",
+                          "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                        },
+                        "deviceName": {
+                          "type": "string"
+                        },
+                        "platform": {
+                          "type": "string",
+                          "enum": ["ios", "android", "web"]
+                        },
+                        "createdAt": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": ["deviceId", "deviceName", "platform", "createdAt"]
+                    },
+                    "linked": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "deviceId": {
+                            "type": "string",
+                            "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                          },
+                          "deviceName": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": ["ios", "android", "web"]
+                          },
+                          "createdAt": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["deviceId", "deviceName", "platform", "createdAt"]
+                      }
+                    },
+                    "watchlistCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": ["thisDevice", "linked", "watchlistCount"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY | OWN_DEVICE_ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DEVICE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TOO_MANY_ATTEMPTS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/devices/{deviceId}": {
+      "delete": {
+        "operationId": "unlinkDevice",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "deviceId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "X-Device-Id",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "thisDevice": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": {
+                          "type": "string",
+                          "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                        },
+                        "deviceName": {
+                          "type": "string"
+                        },
+                        "platform": {
+                          "type": "string",
+                          "enum": ["ios", "android", "web"]
+                        },
+                        "createdAt": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": ["deviceId", "deviceName", "platform", "createdAt"]
+                    },
+                    "linked": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "deviceId": {
+                            "type": "string",
+                            "pattern": "^[A-Z0-9]{4}-[A-Z0-9]{4}$"
+                          },
+                          "deviceName": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": ["ios", "android", "web"]
+                          },
+                          "createdAt": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": ["deviceId", "deviceName", "platform", "createdAt"]
+                      }
+                    },
+                    "watchlistCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": ["thisDevice", "linked", "watchlistCount"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DEVICE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["code", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}

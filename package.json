@@ -3,7 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:mock": "VITE_DATA_SOURCE=mock pnpm --filter @trading/web dev",
+    "dev:api": "pnpm --filter @trading/api dev",
+    "dev:web": "pnpm --filter @trading/web dev",
+    "ios": "bash scripts/ios.sh",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . && prettier --check .",
@@ -12,6 +16,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10",
     "eslint-plugin-react-hooks": "^5",
