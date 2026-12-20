@@ -7,7 +7,11 @@ import { SkeletonPrice } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
 import { RouterLink } from '@/components/shared/RouterLink';
 import { routes } from '@/routes';
-import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
+import {
+  useConnectionBannerState,
+  useConnectionState,
+  useLastUpdatedText,
+} from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
 import { useToggleWatchlist, useWatchlistSymbols } from '@/hooks/useWatchlist';
 import { STOCK_DETAIL_COPY as COPY } from './mappers/stock-detail';
@@ -29,6 +33,7 @@ export function StockDetailScreen() {
   const { symbol, range, setRange, goBack } = useStockRoute();
   const { status } = useMarketStatus();
   const connection = useConnectionState();
+  const banner = useConnectionBannerState(connection);
   const lastUpdatedText = useLastUpdatedText();
   const offline = connection === 'offline';
   const market = status ?? MARKET_FALLBACK;
@@ -69,14 +74,13 @@ export function StockDetailScreen() {
       onBack={goBack}
     />
   );
-  const overlay =
-    connection === 'live' ? undefined : (
-      <ConnectionBanner
-        state={connection}
-        lastUpdatedText={lastUpdatedText}
-        className="absolute inset-x-5 bottom-tab-bar z-20"
-      />
-    );
+  const overlay = banner && (
+    <ConnectionBanner
+      state={banner}
+      lastUpdatedText={lastUpdatedText}
+      className="absolute inset-x-5 bottom-tab-bar z-20"
+    />
+  );
 
   if (detail.isError) {
     return (

@@ -27,7 +27,10 @@ export function startLifecycle({
   const handleOffline = () => store().setOnline(false);
   const handleActive = (active: boolean) => {
     wsClient.setVisible(active);
-    if (active) onResume?.();
+    if (!active) return;
+    // The OS may have killed the socket while the app was suspended without a close event yet.
+    if (isNative) wsClient.reconnect();
+    onResume?.();
   };
 
   if (isNative) {

@@ -15,6 +15,8 @@ type WatchlistLayoutProps = {
   onAdd: () => void;
   market?: MarketStatusVM;
   connection: ConnectionState;
+  /** Connection banner to show, or null for none. */
+  banner: Exclude<ConnectionState, 'live'> | null;
   /** Time of the last prices, for the offline banner. */
   lastUpdatedText?: string;
   scrollRef?: Ref<HTMLDivElement>;
@@ -29,6 +31,7 @@ export function WatchlistLayout({
   onAdd,
   market,
   connection,
+  banner,
   lastUpdatedText,
   scrollRef,
   children,
@@ -65,9 +68,9 @@ export function WatchlistLayout({
         </TopBar>
       }
       overlay={
-        connection !== 'live' && (
+        banner && (
           <ConnectionBanner
-            state={connection}
+            state={banner}
             lastUpdatedText={lastUpdatedText}
             className="absolute inset-x-5 bottom-tab-bar z-20"
           />

@@ -17,6 +17,8 @@ type StockListLayoutProps<T extends string> = {
   onSearch: () => void;
   market?: MarketStatusVM;
   connection: ConnectionState;
+  /** Connection banner to show, or null for none. */
+  banner: Exclude<ConnectionState, 'live'> | null;
   /** Time of the last prices, for the offline banner. */
   lastUpdatedText?: string;
   sectionTitle: string;
@@ -36,6 +38,7 @@ export function StockListLayout<T extends string>({
   onSearch,
   market,
   connection,
+  banner,
   lastUpdatedText,
   sectionTitle,
   sectionMeta,
@@ -75,9 +78,9 @@ export function StockListLayout<T extends string>({
         </TopBar>
       }
       overlay={
-        connection !== 'live' && (
+        banner && (
           <ConnectionBanner
-            state={connection}
+            state={banner}
             lastUpdatedText={lastUpdatedText}
             className="absolute inset-x-5 bottom-tab-bar z-20"
           />

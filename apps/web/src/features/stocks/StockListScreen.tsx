@@ -8,7 +8,11 @@ import { AsyncStateView } from '@/components/shared/AsyncStateView';
 import { SkeletonRowList } from '@/components/shared/SkeletonPresets';
 import { showToast } from '@/components/shared/showToast';
 import { VirtualList } from '@/components/shared/VirtualList';
-import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
+import {
+  useConnectionBannerState,
+  useConnectionState,
+  useLastUpdatedText,
+} from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
 import { useOpenSearchSheet } from '@/hooks/useSearchSheet';
 import { useToggleWatchlist, useWatchlistSymbols } from '@/hooks/useWatchlist';
@@ -28,6 +32,7 @@ export function StockListScreen() {
   const list = useStockList();
   const { status } = useMarketStatus();
   const connection = useConnectionState();
+  const banner = useConnectionBannerState(connection);
   const lastUpdatedText = useLastUpdatedText();
   const watchlist = useWatchlistSymbols();
   const toggle = useToggleWatchlist({
@@ -55,6 +60,7 @@ export function StockListScreen() {
       onSearch={openSearch}
       market={status}
       connection={connection}
+      banner={banner}
       lastUpdatedText={lastUpdatedText}
       sectionTitle={COPY.sectionTitle}
       sectionMeta={COPY.sectionMeta}

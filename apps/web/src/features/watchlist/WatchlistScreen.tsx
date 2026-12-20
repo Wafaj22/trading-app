@@ -9,7 +9,11 @@ import { showToast } from '@/components/shared/showToast';
 import { VirtualList } from '@/components/shared/VirtualList';
 import { useStockListSubscriptions } from '@/hooks/useStockListSubscriptions';
 import { StockRowView } from '@/features/stocks';
-import { useConnectionState, useLastUpdatedText } from '@/hooks/useConnectionState';
+import {
+  useConnectionBannerState,
+  useConnectionState,
+  useLastUpdatedText,
+} from '@/hooks/useConnectionState';
 import { useMarketStatus } from '@/hooks/useMarketStatus';
 import { useOpenSearchSheet } from '@/hooks/useSearchSheet';
 import { useToggleWatchlist, useWatchlist } from '@/hooks/useWatchlist';
@@ -26,6 +30,7 @@ export function WatchlistScreen() {
   const watchlist = useWatchlist();
   const { status } = useMarketStatus();
   const connection = useConnectionState();
+  const banner = useConnectionBannerState(connection);
   const lastUpdatedText = useLastUpdatedText();
   const toggle = useToggleWatchlist({
     onSuccess: ({ item, add }) =>
@@ -45,6 +50,7 @@ export function WatchlistScreen() {
       onAdd={openSearch}
       market={status}
       connection={connection}
+      banner={banner}
       lastUpdatedText={lastUpdatedText}
       scrollRef={scrollRef}
     >
