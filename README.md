@@ -63,6 +63,28 @@ pnpm install && pnpm dev:mock   # http://localhost:5173, scenario panel to switc
 
 Keys stay on the server.
 
+## AI setup (Claude Code)
+
+The app was built with Claude Code, one planned step at a time. The setup is checked in, so you can see how the work was steered and check it.
+
+| File | Role |
+| --- | --- |
+| [`CLAUDE.md`](CLAUDE.md) | Main instructions: how to work (one step per session, one commit), web layers and imports, backend layers, checks, commit format |
+| [`.claude/rules/`](.claude/rules) | Rules that load only for matching paths: `web.md` (design tokens, components, motion, accessibility), `api.md` (validation, layers, logging), `packages.md` (contracts) |
+| [`.claude/commands/step.md`](.claude/commands/step.md) | `/step <n>`: builds one step of the plan |
+| [`docs/ui/PLAN.md`](docs/ui/PLAN.md) | Frontend build plan, steps 0–17 |
+| [`docs/api/BACKEND.md`](docs/api/BACKEND.md) | Backend design that the API steps follow |
+| [`docs/ui/TOKENS.md`](docs/ui/TOKENS.md), `docs/design/` | Design tokens and the design handoff (components tagged `data-component`) |
+
+### How a step runs
+
+1. `/step <n>` reads the step and finds its components in `docs/design/`.
+2. Claude lists what it found (component → design file, variants, any conflicts) and **waits for approval**.
+3. It builds the step, runs `pnpm typecheck && pnpm lint` and any tests the step names.
+4. It makes **one commit**, containing only that step's files, then reports what to review and stops.
+
+Fixes, reviews and cleanups outside a step are never committed by Claude.
+
 ## Known limitations
 
 - **IEX feed only:** Alpaca's free feed covers one exchange, not the consolidated tape, so prices and volumes can differ slightly from other sites.
