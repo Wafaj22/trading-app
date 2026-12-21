@@ -11,6 +11,27 @@ Web app (React) and iOS/Android shell (Capacitor), with a thin Node.js backend.
 - **Watchlist:** star a stock to add it. Link devices with a device ID to share one watchlist.
 - **Market status and connection:** market phase pill (open, pre, after, closed), Live / Connecting… / Offline badge, last prices kept when offline.
 
+## Stack
+
+| Part | Tech |
+| --- | --- |
+| Web | React 19, Vite, TypeScript, Tailwind 4, shadcn/ui, TanStack Query + Virtual, Zustand, Lightweight Charts |
+| Mobile | Capacitor (iOS, Android) |
+| API | Node.js, Fastify (REST), `ws` (WebSockets), SQLite via Knex |
+| Contracts | Zod schemas shared by web and API; `apps/api/openapi.json` is generated from them |
+| Deploy | Docker compose: API + nginx (serves the web app, proxies `/api` and `/ws`) |
+
+## Repo structure
+
+```
+apps/web            React app + Capacitor (ios/, android/)
+apps/api            Fastify REST API + WebSocket gateway
+packages/contracts  Zod schemas and the API definition (single source for web and API)
+docs/               Design hand-off and build plan
+```
+
+The API reference is `packages/contracts/src/api.ts` and `apps/api/openapi.json`.
+
 ## Quick start (Docker)
 
 ```sh
@@ -41,27 +62,6 @@ pnpm install && pnpm dev:mock   # http://localhost:5173, scenario panel to switc
 - **Finnhub** (<https://finnhub.io/register>): `FINNHUB_API_KEY`, used for key stats.
 
 Keys stay on the server.
-
-## Stack
-
-| Part | Tech |
-| --- | --- |
-| Web | React 19, Vite, TypeScript, Tailwind 4, shadcn/ui, TanStack Query + Virtual, Zustand, Lightweight Charts |
-| Mobile | Capacitor (iOS, Android) |
-| API | Node.js, Fastify (REST), `ws` (WebSockets), SQLite via Knex |
-| Contracts | Zod schemas shared by web and API; `apps/api/openapi.json` is generated from them |
-| Deploy | Docker compose: API + nginx (serves the web app, proxies `/api` and `/ws`) |
-
-## Repo structure
-
-```
-apps/web            React app + Capacitor (ios/, android/)
-apps/api            Fastify REST API + WebSocket gateway
-packages/contracts  Zod schemas and the API definition (single source for web and API)
-docs/               Design hand-off and build plan
-```
-
-The API reference is `packages/contracts/src/api.ts` and `apps/api/openapi.json`.
 
 ## Known limitations
 
